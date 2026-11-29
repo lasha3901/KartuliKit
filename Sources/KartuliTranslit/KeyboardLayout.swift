@@ -8,8 +8,11 @@ import KartuliCore
 
 /// A Georgian keyboard layout. / ქართული კლავიატურის განლაგება.
 public enum KeyboardLayout: Sendable, Hashable, CaseIterable {
-    /// The standard phonetic layout on top of US QWERTY (macOS "Georgian - QWERTY", Windows "Georgian (QWERTY)").
-    /// სტანდარტული ფონეტიკური განლაგება US QWERTY-ზე (macOS "Georgian - QWERTY", Windows "Georgian (QWERTY)").
+    /// The standard phonetic layout on top of US QWERTY, the same on macOS and iOS.
+    /// Shift gives a different letter on seven keys: R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ.
+    ///
+    /// სტანდარტული ფონეტიკური განლაგება US QWERTY-ზე, ერთნაირი macOS-ზე და iOS-ზე.
+    /// Shift სხვა ასოს შვიდ კლავიშზე იძლევა: R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ.
     case georgianQWERTY
 
     /// Keys that give a different letter with Shift. / კლავიშები, რომლებიც Shift-ით სხვა ასოს იძლევა.

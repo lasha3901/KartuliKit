@@ -73,8 +73,8 @@ KartuliText("შენახვა Save")
 import KartuliTranslit
 
 "თბილისი".romanized()                                    // "tbilisi"
-"წყალტუბო".romanized()                                   // "ts'q'alt'ubo"
-"წყალტუბო".romanized(.nationalWithoutApostrophes)        // "tsqaltubo"
+"წყალტუბო".romanized()                                   // "tsqaltubo"
+"წყალტუბო".romanized(.nationalWithApostrophes)           // "ts'q'alt'ubo"
 ```
 
 ### Wrong keyboard layout

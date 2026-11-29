@@ -105,8 +105,8 @@ List section headers that are uppercased by default.
 public struct Romanization: Sendable {
     enum EjectiveMark { case apostrophe, typographicApostrophe, none }
     var ejectiveMark: EjectiveMark
-    static let national                    // k', p', t', q', ts', ch'
-    static let nationalWithoutApostrophes
+    static let national                    // default, no ejective marks: "tsqaltubo"
+    static let nationalWithApostrophes     // as published: "ts'q'alt'ubo"
     func latin(for letter: Unicode.Scalar) -> String?
 }
 
@@ -132,7 +132,7 @@ extension StringProtocol {
 "gamarjoba".convertingKeyboardLayout(.latinToGeorgian)  // "გამარჯობა"
 ```
 
-Mapping: the 26 lowercase keys + Shift on W R T S J Z C (ჭ ღ თ შ ჟ ძ ჩ). ❓ See question T5.
+Mapping: the 26 lowercase keys + Shift on R W T S J Z C (ღ ჭ თ შ ჟ ძ ჩ), the same on macOS and iOS (confirmed by Lasha). Other Shift + letter keys are read as the unshifted letter.
 
 ### 3.3 Informal Latin → Georgian 📝 ❓
 
@@ -203,13 +203,11 @@ Vigesimal structure I plan to implement (please confirm, N1): / ოცობი�
 
 ### Translit / ტრანსლიტერაცია
 
-- **T1.** რომანიზაციის ნაგულისხმევი: აპოსტროფებით (როგორც ბრძანებულებაშია, `ts'q'alt'ubo`) თუ მის გარეშე
-  (როგორც აბრებსა და პასპორტებზე ხშირად, `tsqaltubo`)? ახლა: აპოსტროფებით.
+- **T1.** ✅ გადაწყდა: ნაგულისხმევად აპოსტროფების გარეშე (`tsqaltubo`), აპოსტროფით - `.nationalWithApostrophes`.
 - **T2.** აპოსტროფის სიმბოლო: ASCII `'` თუ `’` (U+2019)? ახლა: ASCII.
 - **T3.** არქაული ასოები (ჱ ჲ ჳ ჴ ჵ ჶ ჷ ჸ ჹ ჺ): ეროვნულ სისტემაში არ არის. ახლა უცვლელად რჩება. გადავიყვანოთ რამეში?
 - **T4.** მთავრული → UPPERCASE ლათინური (`ᲗᲑᲘᲚᲘᲡᲘ` → `TBILISI`). სწორია? საჭიროა `Tbilisi` ფორმა (პირველი ასო დიდი)?
-- **T5.** ქართული QWERTY: Shift + დანარჩენი ასოები (A, B, E, F, Y...) რას იძლევა macOS-ზე და Windows-ზე?
-  ახლა Shift-ის გარეშე ასოდ ითვლება (`A` → `ა`).
+- **T5.** ✅ გადაწყდა: Shift მხოლოდ რ→ღ, წ→ჭ, ტ→თ, ს→შ, ჯ→ჟ, ზ→ძ, ც→ჩ; ერთნაირია macOS-ზე და iOS-ზე.
 - **T6.** არაფორმალური ლათინური: რომელი წესები გინდა? მაგალითად `t` → თ თუ ტ, `k` → ქ თუ კ, `p` → ფ თუ პ,
   `ch` → ჩ თუ ჭ, `ts` → ც თუ წ, `q` → ქ თუ ყ, `x`/`kh` → ხ, `gh`/`R` → ღ, `w` → წ, ციფრები (`4` = ჩ?) და სხვა.
 

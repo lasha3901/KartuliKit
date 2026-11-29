@@ -18,14 +18,14 @@ public struct Romanization: Sendable, Hashable {
     /// How ejective consonants (კ პ ტ ყ წ ჭ) are marked.
     /// როგორ აღინიშნება მკვეთრი თანხმოვნები (კ პ ტ ყ წ ჭ).
     public enum EjectiveMark: Sendable, Hashable {
-        /// `k'`, `ts'` with an ASCII apostrophe (U+0027). As in the standard.
-        /// `k'`, `ts'` ASCII აპოსტროფით (U+0027). როგორც სტანდარტშია.
+        /// `k'`, `ts'` with an ASCII apostrophe (U+0027), as in the published standard.
+        /// `k'`, `ts'` ASCII აპოსტროფით (U+0027), როგორც გამოქვეყნებულ სტანდარტშია.
         case apostrophe
         /// `k’`, `ts’` with a typographic apostrophe (U+2019).
         /// `k’`, `ts’` ტიპოგრაფიული აპოსტროფით (U+2019).
         case typographicApostrophe
-        /// No mark: `კ` and `ქ` both become `k`. Common on signs and in URLs, but loses information.
-        /// ნიშნის გარეშე: `კ` და `ქ` ორივე `k` ხდება. ხშირია აბრებსა და URL-ებში, მაგრამ ინფორმაცია იკარგება.
+        /// No mark: `კ` and `ქ` both become `k`. The KartuliKit default, as on signs and in URLs.
+        /// ნიშნის გარეშე: `კ` და `ქ` ორივე `k` ხდება. KartuliKit-ის ნაგულისხმევი, როგორც აბრებსა და URL-ებში.
         case none
     }
 
@@ -33,17 +33,17 @@ public struct Romanization: Sendable, Hashable {
     public var ejectiveMark: EjectiveMark
 
     /// Creates settings. / ქმნის პარამეტრებს.
-    public init(ejectiveMark: EjectiveMark = .apostrophe) {
+    public init(ejectiveMark: EjectiveMark = .none) {
         self.ejectiveMark = ejectiveMark
     }
 
+    /// The National System (2002) without ejective marks. This is the default.
+    /// ეროვნული სისტემა (2002) მკვეთრების აღნიშვნის გარეშე. ნაგულისხმევი.
+    public static let national = Romanization(ejectiveMark: .none)
+
     /// The National System (2002) as published, with apostrophes for ejectives.
     /// ეროვნული სისტემა (2002), როგორც გამოქვეყნდა, მკვეთრებზე აპოსტროფით.
-    public static let national = Romanization()
-
-    /// The National System (2002) without ejective marks.
-    /// ეროვნული სისტემა (2002) მკვეთრების აღნიშვნის გარეშე.
-    public static let nationalWithoutApostrophes = Romanization(ejectiveMark: .none)
+    public static let nationalWithApostrophes = Romanization(ejectiveMark: .apostrophe)
 
     /// The romanization of one Mkhedruli letter, or `nil` if the letter is not in the table.
     /// ერთი მხედრული ასოს რომანიზაცია, ან `nil`, თუ ასო ცხრილში არ არის.
@@ -110,8 +110,8 @@ extension StringProtocol {
     ///
     /// ```swift
     /// "თბილისი".romanized()                          // "tbilisi"
-    /// "წყალტუბო".romanized()                         // "ts'q'alt'ubo"
-    /// "წყალტუბო".romanized(.nationalWithoutApostrophes) // "tsqaltubo"
+    /// "წყალტუბო".romanized()                         // "tsqaltubo"
+    /// "წყალტუბო".romanized(.nationalWithApostrophes)  // "ts'q'alt'ubo"
     /// "ᲗᲑᲘᲚᲘᲡᲘ".romanized()                          // "TBILISI"
     /// ```
     ///

@@ -9,8 +9,15 @@ struct RomanizationTests {
     @Test("Full alphabet table / სრული ანბანი")
     func alphabet() {
         let georgian = "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ"
-        let expected = "abgdevztik'lmnop'zhrst'upkghq'shchtsdzts'ch'khjh"
-        #expect(georgian.romanized() == expected)
+        #expect(georgian.romanized() == "abgdevztiklmnopzhrstupkghqshchtsdztschkhjh")
+        #expect(georgian.romanized(.nationalWithApostrophes)
+            == "abgdevztik'lmnop'zhrst'upkghq'shchtsdzts'ch'khjh")
+    }
+
+    @Test("Default is without apostrophes / ნაგულისხმევი აპოსტროფების გარეშეა")
+    func defaultHasNoApostrophes() {
+        #expect("წყალტუბო".romanized() == "tsqaltubo")
+        #expect(Romanization() == .national)
     }
 
     @Test("Place names / გეოგრაფიული სახელები",
@@ -22,8 +29,8 @@ struct RomanizationTests {
               ("ზუგდიდი", "zugdidi"),
               ("მცხეთა", "mtskheta"),
               ("საქართველო", "sakartvelo"),
-              ("წყალტუბო", "ts'q'alt'ubo"),
-              ("ჭიათურა", "ch'iatura"),
+              ("წყალტუბო", "tsqaltubo"),
+              ("ჭიათურა", "chiatura"),
               ("ღვინო", "ghvino"),
               ("ჟინვალი", "zhinvali"),
           ])
@@ -31,15 +38,15 @@ struct RomanizationTests {
         #expect(georgian.romanized() == latin)
     }
 
-    @Test("Without apostrophes / აპოსტროფების გარეშე",
+    @Test("With apostrophes / აპოსტროფებით",
           arguments: [
-              ("წყალტუბო", "tsqaltubo"),
-              ("ჭიათურა", "chiatura"),
-              ("კახეთი", "kakheti"),
+              ("წყალტუბო", "ts'q'alt'ubo"),
+              ("ჭიათურა", "ch'iatura"),
+              ("კახეთი", "k'akheti"),
               ("გურჯაანი", "gurjaani"),
           ])
-    func withoutApostrophes(georgian: String, latin: String) {
-        #expect(georgian.romanized(.nationalWithoutApostrophes) == latin)
+    func withApostrophes(georgian: String, latin: String) {
+        #expect(georgian.romanized(.nationalWithApostrophes) == latin)
     }
 
     @Test("Typographic apostrophe / ტიპოგრაფიული აპოსტროფი")
