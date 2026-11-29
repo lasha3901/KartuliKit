@@ -1,0 +1,166 @@
+# KartuliKit
+
+**Georgian language support for Swift.** Script detection, casing without unwanted Mtavruli,
+official romanization, keyboard layout fixes, and (soon) numbers in words, dates, grammar
+and a linter for your `.xcstrings`.
+
+**ქართული ენის მხარდაჭერა Swift-ისთვის.** [ქართული სექცია ↓](#ქართულად)
+
+> [!WARNING]
+> **Experimental.** KartuliKit is below 1.0. The API can change in any minor release.
+>
+> **ექსპერიმენტული.** 1.0-მდე API შეიძლება შეიცვალოს ნებისმიერ minor ვერსიაში.
+
+- Swift 6, Swift Package Manager, **zero dependencies**
+- iOS 15+, macOS 12+, Linux
+- One target per module: import only what you need
+- Every language rule has tests with real Georgian examples
+- Apache-2.0
+
+## Installation
+
+```swift
+// Package.swift
+dependencies: [
+    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "0.1.0"),
+],
+targets: [
+    .target(name: "MyApp", dependencies: [
+        .product(name: "KartuliCasing", package: "KartuliKit"),
+        .product(name: "KartuliTranslit", package: "KartuliKit"),
+    ]),
+]
+```
+
+## Modules
+
+| Module | What it does | Status |
+|---|---|---|
+| `KartuliCore` | Script detection (Mkhedruli, Mtavruli, Asomtavruli, Nuskhuri, Latin, Cyrillic), mixed-script words, normalization | v0.1, in progress |
+| `KartuliCasing` | Uppercasing that keeps Georgian readable, SwiftUI `KartuliText` | v0.1, in progress |
+| `KartuliTranslit` | National romanization (2002), keyboard layout fix, informal Latin → Georgian | v0.1, in progress |
+| `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1, API in review |
+| `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), fuzzy matching | v0.2 |
+| `KartuliTypography` | „Quotes“, hyphen/dash, word count | v0.2 |
+| `kartuli-lint` | CLI for `.xcstrings` / `.strings` / `.json`: glossary, em dash, quotes, mixed scripts, untranslated strings, placeholders | v0.2 (CLI), v0.3 (build plugin) |
+| `KartuliDates` | Months and weekdays in the right case, relative time | v0.3 |
+| `KartuliFormat` | Phone numbers (+995), prices in lari (₾) | v0.3 |
+| `KartuliGrammar` | Number + noun, basic cases, postpositions with stem changes | v0.4 |
+| `KartuliUI` | Font fallback, line height, language switcher (optional) | v1.0 |
+
+## Quick tour
+
+### Casing: no surprise Mtavruli
+
+Since Unicode 11, `"შენახვა".uppercased()` returns `"ᲨᲔᲜᲐᲮᲕᲐ"` (Mtavruli). Everyday Georgian has
+no letter case, many fonts lack Mtavruli, and UI that uppercases labels changes Georgian text.
+
+```swift
+import KartuliCasing
+
+"Save შენახვა".uppercased()                              // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
+"Save შენახვა".kartuliUppercased()                       // "SAVE შენახვა"
+"Save შენახვა".kartuliUppercased(georgian: .mtavruli)    // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
+
+// SwiftUI: respects .textCase, keeps Georgian as it is
+KartuliText("შენახვა Save")
+    .textCase(.uppercase)                                // "შენახვა SAVE"
+```
+
+### Romanization: National System (2002)
+
+```swift
+import KartuliTranslit
+
+"თბილისი".romanized()                                    // "tbilisi"
+"წყალტუბო".romanized()                                   // "ts'q'alt'ubo"
+"წყალტუბო".romanized(.nationalWithoutApostrophes)        // "tsqaltubo"
+```
+
+### Wrong keyboard layout
+
+```swift
+"gamarjoba".convertingKeyboardLayout(.latinToGeorgian)  // "გამარჯობა"
+"ჰელლო".convertingKeyboardLayout(.georgianToLatin)      // "hello"
+```
+
+### Scripts
+
+```swift
+import KartuliCore
+
+"Hello გამარჯობა".kartuliScripts                         // [.latin, .mkhedruli]
+"თბილისი და ქუთaისი".mixedScriptWords                    // ["ქუთaისი"]  (Latin "a")
+"ᲗᲑᲘᲚᲘᲡᲘ".kartuliNormalized()                            // "თბილისი"
+```
+
+## Roadmap
+
+- **v0.1** - Core, Casing, Translit, Numbers
+- **v0.2** - Search, Typography, `kartuli-lint` CLI
+- **v0.3** - Dates, Format, lint build plugin
+- **v0.4** - Grammar
+- **v1.0** - Stable API, full DocC, KartuliUI
+
+The v0.1 API design is in [docs/API-v0.1.md](docs/API-v0.1.md).
+
+## Contributing
+
+Issues and pull requests are welcome. Language rules are reviewed by a native speaker before
+they are merged: please include real examples and, if possible, a source. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+Made by Lasha Gogsadze ([LashaSoft](https://github.com/lasha3901)), author of Tvali.
+
+---
+
+## ქართულად
+
+**KartuliKit** - ღია კოდის Swift პაკეტი ქართული ენის მხარდაჭერისთვის Apple-ის და სერვერული
+Swift-ის დეველოპერებისთვის. ის ერთ ადგილას აგროვებს იმ კოდს, რომელსაც ყოველ ქართულ აპში
+თავიდან ვწერთ: დამწერლობის ამოცნობა, uppercase მთავრულის გარეშე, ოფიციალური რომანიზაცია,
+კლავიატურის განლაგების გასწორება, რიცხვები სიტყვებით, თარიღები, გრამატიკა და linter
+ლოკალიზაციის ფაილებისთვის.
+
+> **ექსპერიმენტული:** 1.0-მდე API შეიძლება შეიცვალოს.
+
+### რატომ
+
+- `"შენახვა".uppercased()` აბრუნებს `"ᲨᲔᲜᲐᲮᲕᲐ"`-ს (მთავრული). ღილაკები და სექციის სათაურები, რომლებიც
+  ტექსტს uppercase-ით აჩვენებს, ქართულს მთავრულად აქცევს. `kartuliUppercased()` მხედრულს უცვლელად ტოვებს.
+- რომანიზაცია ეროვნული სისტემით (2002): `"თბილისი".romanized()` → `"tbilisi"`.
+- ინგლისურ განლაგებაზე აკრეფილი ქართული: `"gamarjoba"` → `"გამარჯობა"`.
+
+### პრინციპები
+
+- Swift 6, არცერთი გარე dependency, iOS / macOS / Linux
+- თითოეული მოდული ცალკე target-ია
+- ყველა ენობრივ წესს აქვს ტესტი რეალური ქართული მაგალითებით
+- ენობრივ წესებს ქართულენოვანი ავტორი ამოწმებს; წესები არ „იგონება“
+- კოდის კომენტარები ორ ენაზეა: ინგლისურად და ქართულად
+
+### ინსტალაცია
+
+Swift Package Manager: `https://github.com/lasha3901/KartuliKit.git`, ვერსია `0.1.0`-დან.
+შემდეგ დაამატე საჭირო მოდული, მაგალითად `KartuliCasing`.
+
+### გეგმა
+
+- **v0.1** - Core, Casing, Translit, Numbers
+- **v0.2** - Search, Typography, `kartuli-lint` CLI
+- **v0.3** - Dates, Format, lint build plugin
+- **v0.4** - Grammar
+- **v1.0** - სტაბილური API, DocC, KartuliUI
+
+### წვლილის შეტანა
+
+Issue-ები და pull request-ები მისასალმებელია. ენობრივი წესის დამატებისას მიუთითე რეალური
+მაგალითები და, თუ შესაძლებელია, წყარო.
+
+### ლიცენზია
+
+Apache-2.0. ავტორი: ლაშა გოგსაძე (LashaSoft).

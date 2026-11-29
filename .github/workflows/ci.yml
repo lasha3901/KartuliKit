@@ -1,0 +1,51 @@
+# CI: build and test on macOS and Linux.
+# CI: build და ტესტები macOS-სა და Linux-ზე.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS (Xcode 16)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+      - name: Swift version
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+      # Build for iOS to compile the SwiftUI helpers too.
+      # iOS-ისთვის build, რომ SwiftUI კოდიც შემოწმდეს.
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild build -scheme KartuliKit-Package \
+            -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation | tail -20
+
+  linux:
+    name: Linux (Swift ${{ matrix.swift }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        swift: ["6.0", "6.1"]
+    container: swift:${{ matrix.swift }}-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test

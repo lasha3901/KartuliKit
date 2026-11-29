@@ -1,0 +1,44 @@
+// swift-tools-version: 6.0
+// KartuliKit - Georgian language support for Swift.
+// KartuliKit - ქართული ენის მხარდაჭერა Swift-ისთვის.
+//
+// Each module is a separate target and library product, so apps import only what they need.
+// თითოეული მოდული ცალკე target-ია და ცალკე library, რომ აპმა მხოლოდ საჭირო შემოიტანოს.
+
+import PackageDescription
+
+let package = Package(
+    name: "KartuliKit",
+    platforms: [
+        .iOS(.v15),
+        .macOS(.v12),
+    ],
+    products: [
+        .library(name: "KartuliCore", targets: ["KartuliCore"]),
+        .library(name: "KartuliCasing", targets: ["KartuliCasing"]),
+        .library(name: "KartuliTranslit", targets: ["KartuliTranslit"]),
+        .library(name: "KartuliNumbers", targets: ["KartuliNumbers"]),
+    ],
+    targets: [
+        // Script detection, mixed-script search, normalization.
+        // დამწერლობის ამოცნობა, შერეული დამწერლობა, ნორმალიზაცია.
+        .target(name: "KartuliCore"),
+
+        // Uppercasing without unwanted Mtavruli, SwiftUI helpers.
+        // uppercase მთავრულის კონტროლით, SwiftUI დამხმარეები.
+        .target(name: "KartuliCasing", dependencies: ["KartuliCore"]),
+
+        // Official romanization (2002), keyboard layout fixes, informal translit.
+        // ოფიციალური რომანიზაცია (2002), კლავიატურის განლაგება, არაფორმალური translit.
+        .target(name: "KartuliTranslit", dependencies: ["KartuliCore"]),
+
+        // Numbers in words (vigesimal), ordinals, money, alphabetic numerals.
+        // რიცხვები სიტყვებით (ოცობითი), რიგობითი, ფული, ანბანური რიცხვები.
+        .target(name: "KartuliNumbers", dependencies: ["KartuliCore"]),
+
+        .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
+        .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
+        .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit"]),
+    ],
+    swiftLanguageModes: [.v6]
+)
