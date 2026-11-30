@@ -2,6 +2,8 @@
 
 ## Unreleased (0.2.0)
 
+- `KartuliFormat`: prices „1 234.50 ₾“ (point before tetri, no-break space between thousands, sign after the number for ₾ $ €, whole amounts „5 ₾“), Georgian phone numbers (mobile „+995 555 12 34 56“, landline „+995 32 2 12 34 56“, local forms; accepts +995/00995, spaces, dashes, brackets; output never has dashes).
+
 - `KartuliDates`: month forms (-ის, -ს, -ში, -მდე, -დან) and weekday forms (-ის, -ს, -ობით, -მდე, -დან), „2026 წლის 30 ნოემბერი“ (and „30 ნოემბერი, 2026“), 24-hour time „09:05“, relative time („5 წუთის წინ“, „გუშინ“, „2 წელიწადში“), durations („1 საათი, 5 წუთი და 30 წამი“, „1 სთ 5 წთ 30 წმ“). Works on Linux.
 
 - `KartuliSearch`: search keys, Georgian keyboard layout and informal habits (x, g, dj, y, w), prefix and typo-tolerant matching, ranked `kartuliSearch`.

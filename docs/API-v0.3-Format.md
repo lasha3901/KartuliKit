@@ -1,6 +1,6 @@
 # KartuliFormat v0.3 - design / დიზაინი
 
-Status: **draft, questions F1-F5 open** / სტატუსი: **დრაფტი, კითხვები F1-F5 ღიაა**
+Status: **decided and implemented** (F1-F5 answered 2026-11-30) / სტატუსი: **გადაწყვეტილია და დაწერილია**
 
 Goal: Georgian phone numbers (+995) and prices in lari (₾), the same on Apple platforms and Linux.
 მიზანი: ქართული ტელეფონის ნომრები (+995) და ფასები ლარში (₾), ერთნაირად Apple-სა და Linux-ზე.
@@ -18,18 +18,19 @@ Goal: Georgian phone numbers (+995) and prices in lari (₾), the same on Apple 
 ```swift
 import KartuliFormat
 
-Money(1234, 50, .lari).kartuliFormatted()          // "1 234,50 ₾"  ❓ F1, F2
-KartuliPhoneNumber("555123456")?.formatted()       // "+995 555 12 34 56"  ❓ F3
-KartuliPhoneNumber("+995 32 2 12 34 56")?.kind     // .landline  ❓ F4
-KartuliPhoneNumber("555 12 34")                    // nil (too short)  ❓ F5
+Money(1234, 50, .lari).kartuliFormatted()          // "1 234.50 ₾"
+Money(5, 0, .dollar).kartuliFormatted()            // "5 $"
+KartuliPhoneNumber("555-12-34-56")?.formatted()    // "+995 555 12 34 56"
+KartuliPhoneNumber("+995 32 2 12 34 56")?.kind     // .landline
+KartuliPhoneNumber("555 12 34")                    // nil (too short)
 ```
 
 `Money` comes from KartuliNumbers (lari, dollar, euro).
 
-## Questions / კითხვები (one at a time / სათითაოდ)
+## Decisions / გადაწყვეტილებები (Lasha, 2026-11-30)
 
-- **F1.** Price format: `1 234,50 ₾` (Apple), or another (`1234.50 ₾`, `₾1,234.50`, `1 234.50 ლარი`)?
-- **F2.** Whole lari: `5 ₾` or `5,00 ₾`? Dollar and euro: `$5`, `5 $`, `€5`?
-- **F3.** Mobile numbers: `+995 555 12 34 56`, local `555 12 34 56`?
-- **F4.** Landlines (Tbilisi 32, regions): grouping?
-- **F5.** Which input to accept: with/without +995, 00995, spaces, dashes, brackets?
+- **F1.** `1 234.50 ₾`: a point before the tetri (not Apple's comma), a no-break space between thousands.
+- **F2.** The sign after the number for every currency (`5 $`, `5 €`); whole amounts `5 ₾`, option `5.00 ₾`.
+- **F3.** Mobile `+995 555 12 34 56`, local `555 12 34 56`; never dashes (systems don't read them as numbers).
+- **F4.** Landlines: Tbilisi `+995 32 2 12 34 56` / `032 2 12 34 56`; regions `+995 422 27 12 34` / `0422 27 12 34`.
+- **F5.** Accept +995, 995, 00995, spaces, dashes, brackets, dots, landline 0; output never has dashes.
