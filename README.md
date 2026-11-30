@@ -37,7 +37,7 @@ targets: [
 | Module | What it does | Status |
 |---|---|---|
 | `KartuliCore` | Script detection (Mkhedruli, Mtavruli, Asomtavruli, Nuskhuri, Latin, Cyrillic), mixed-script words, normalization | v0.1, in progress |
-| `KartuliCasing` | Uppercasing that keeps Georgian readable, SwiftUI `KartuliText` | v0.1, in progress |
+| `KartuliCasing` | Uppercasing with control over Mtavruli, SwiftUI `KartuliText` | v0.1, in progress |
 | `KartuliTranslit` | National romanization (2002), keyboard layout fix, informal Latin → Georgian | v0.1, in progress |
 | `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1, in progress |
 | `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), fuzzy matching | v0.2 |
@@ -50,21 +50,22 @@ targets: [
 
 ## Quick tour
 
-### Casing: no surprise Mtavruli
+### Casing: Mtavruli when you want it
 
-Since Unicode 11, `"შენახვა".uppercased()` returns `"ᲨᲔᲜᲐᲮᲕᲐ"` (Mtavruli). Everyday Georgian has
-no letter case, many fonts lack Mtavruli, and UI that uppercases labels changes Georgian text.
+Since Unicode 11, `"შენახვა".uppercased()` returns `"ᲨᲔᲜᲐᲮᲕᲐ"` (Mtavruli). Mtavruli is used for whole
+words or phrases to emphasize them (headings), never for a first letter only. Uppercasing gives Mtavruli
+by default; `.preserve` keeps Mkhedruli when a font has no Mtavruli or the UI uppercases labels by itself.
 
 ```swift
 import KartuliCasing
 
-"Save შენახვა".uppercased()                              // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
-"Save შენახვა".kartuliUppercased()                       // "SAVE შენახვა"
-"Save შენახვა".kartuliUppercased(georgian: .mtavruli)    // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
+"Save შენახვა".kartuliUppercased()                       // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
+"Save შენახვა".kartuliUppercased(georgian: .preserve)    // "SAVE შენახვა"
 
-// SwiftUI: respects .textCase, keeps Georgian as it is
+// SwiftUI: keep Mkhedruli where the system uppercases labels (List section headers, buttons)
 KartuliText("შენახვა Save")
-    .textCase(.uppercase)                                // "შენახვა SAVE"
+    .textCase(.uppercase)
+    .georgianUppercasing(.preserve)                      // "შენახვა SAVE"
 ```
 
 ### Romanization: National System (2002)
@@ -143,8 +144,9 @@ Swift-ის დეველოპერებისთვის. ის ერ�
 
 ### რატომ
 
-- `"შენახვა".uppercased()` აბრუნებს `"ᲨᲔᲜᲐᲮᲕᲐ"`-ს (მთავრული). ღილაკები და სექციის სათაურები, რომლებიც
-  ტექსტს uppercase-ით აჩვენებს, ქართულს მთავრულად აქცევს. `kartuliUppercased()` მხედრულს უცვლელად ტოვებს.
+- `"შენახვა".uppercased()` აბრუნებს `"ᲨᲔᲜᲐᲮᲕᲐ"`-ს (მთავრული). მთავრული მთლიან სიტყვას ან ფრაზას გამოკვეთს.
+  `kartuliUppercased(georgian: .preserve)` მხედრულს უცვლელად ტოვებს იქ, სადაც შრიფტს მთავრული არ აქვს
+  ან სისტემა წარწერას თავად ადიდებს.
 - რომანიზაცია ეროვნული სისტემით (2002): `"თბილისი".romanized()` → `"tbilisi"`.
 - ინგლისურ განლაგებაზე აკრეფილი ქართული: `"gamarjoba"` → `"გამარჯობა"`.
 

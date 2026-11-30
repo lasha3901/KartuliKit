@@ -13,7 +13,7 @@
 
 extension GeorgianNumerals {
     static func ordinal(_ n: Int) -> String {
-        precondition(n >= 1 && n < 1_000_000_000_000)
+        precondition(n >= 1 && n < 1_000_000_000_000_000)
         if n == 1 { return "პირველი" }
         for (value, stem) in scales where n >= value {
             let count = n / value, rest = n % value

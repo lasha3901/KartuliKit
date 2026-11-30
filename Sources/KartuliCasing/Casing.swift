@@ -1,13 +1,13 @@
-// Case conversion that keeps Georgian text readable.
-// რეგისტრის გადაყვანა, რომელიც ქართულ ტექსტს კითხვადს ტოვებს.
+// Case conversion with control over Georgian letters.
+// რეგისტრის გადაყვანა ქართული ასოების კონტროლით.
 //
-// Since Unicode 11, `"ქართული".uppercased()` returns Mtavruli ("ᲥᲐᲠᲗᲣᲚᲘ").
-// Georgian has no letter case in everyday writing, many fonts lack Mtavruli,
-// and UI that uppercases labels (buttons, section headers) turns Georgian into Mtavruli.
+// Since Unicode 11, `"ქართული".uppercased()` returns Mtavruli ("ᲥᲐᲠᲗᲣᲚᲘ"). Mtavruli is used for whole
+// words or phrases to emphasize them (headings), so uppercasing to Mtavruli is the default. Some fonts
+// lack Mtavruli, and some UI uppercases labels on its own; `.preserve` keeps Mkhedruli for those cases.
 //
-// Unicode 11-დან `"ქართული".uppercased()` მთავრულს აბრუნებს ("ᲥᲐᲠᲗᲣᲚᲘ").
-// ქართულ ყოველდღიურ წერაში რეგისტრი არ არის, ბევრ შრიფტს მთავრული არ აქვს,
-// და UI, რომელიც წარწერებს uppercase-ით აჩვენებს, ქართულს მთავრულად აქცევს.
+// Unicode 11-დან `"ქართული".uppercased()` მთავრულს აბრუნებს ("ᲥᲐᲠᲗᲣᲚᲘ"). მთავრულით მთლიანი სიტყვა ან
+// ფრაზა იწერება გამოსაკვეთად (სათაურები), ამიტომ ნაგულისხმევად uppercase მთავრულს იძლევა. ზოგ შრიფტს
+// მთავრული არ აქვს და ზოგი UI წარწერებს თავად ადიდებს; ასეთ დროს `.preserve` მხედრულს ტოვებს.
 
 import KartuliCore
 
@@ -15,12 +15,16 @@ import KartuliCore
 ///
 /// რას აკეთებს uppercase ქართულ (მხედრულ) ასოებთან.
 public enum GeorgianUppercasing: Sendable, Hashable {
-    /// Keep Mkhedruli as it is. Other scripts are uppercased normally. This is the default.
-    /// მხედრული რჩება უცვლელი. სხვა დამწერლობები ჩვეულებრივ გადადის. ნაგულისხმევი.
-    case preserve
-    /// Convert Mkhedruli to Mtavruli, like `String.uppercased()` does.
-    /// მხედრული გადადის მთავრულში, როგორც `String.uppercased()`.
+    /// Convert Mkhedruli to Mtavruli, like `String.uppercased()` does. This is the default:
+    /// when Latin is uppercased, Georgian is too.
+    /// მხედრული გადადის მთავრულში, როგორც `String.uppercased()`. ნაგულისხმევი:
+    /// როცა ლათინური uppercase-ში გადადის, ქართულიც გადადის.
     case mtavruli
+    /// Keep Mkhedruli as it is; other scripts are uppercased normally. Use it when the font has no
+    /// Mtavruli or when the system uppercases a label you did not mean to emphasize.
+    /// მხედრული რჩება უცვლელი, სხვა დამწერლობები ჩვეულებრივ გადადის. გამოიყენე, როცა შრიფტს
+    /// მთავრული არ აქვს ან სისტემა ისეთ წარწერას ადიდებს, რომლის გამოკვეთაც არ გინდოდა.
+    case preserve
 }
 
 extension StringProtocol {
@@ -29,13 +33,13 @@ extension StringProtocol {
     /// uppercase, სადაც ქართული ასოების ქცევას თავად აკონტროლებ.
     ///
     /// ```swift
-    /// "Tbilisi თბილისი".kartuliUppercased()               // "TBILISI თბილისი"
-    /// "Tbilisi თბილისი".kartuliUppercased(georgian: .mtavruli) // "TBILISI ᲗᲑᲘᲚᲘᲡᲘ"
+    /// "Tbilisi თბილისი".kartuliUppercased()                    // "TBILISI ᲗᲑᲘᲚᲘᲡᲘ"
+    /// "Tbilisi თბილისი".kartuliUppercased(georgian: .preserve) // "TBILISI თბილისი"
     /// ```
     ///
     /// Asomtavruli and Nuskhuri (Khutsuri) keep their standard Unicode casing in both modes.
     /// ასომთავრული და ნუსხური (ხუცური) ორივე რეჟიმში Unicode-ის სტანდარტულ რეგისტრს იცავს.
-    public func kartuliUppercased(georgian: GeorgianUppercasing = .preserve) -> String {
+    public func kartuliUppercased(georgian: GeorgianUppercasing = .mtavruli) -> String {
         switch georgian {
         case .mtavruli:
             return uppercased()
