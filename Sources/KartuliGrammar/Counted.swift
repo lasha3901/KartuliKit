@@ -21,17 +21,10 @@ extension BinaryInteger {
         return Self.agreeing(words, with: form) + " " + nounForm
     }
 
-    /// A number word before a noun ends like an adjective: a final ი drops in the dative, the adverbial and
-    /// the postpositions built on them, and becomes -მა in the ergative. Words ending in ა (რვა) stay.
-    /// რიცხვითი სახელი არსებითის წინ ზედსართავივით იცვლება: ბოლო ი იკვეცება მიცემითში, ვითარებითში და
-    /// მათზე აგებულ თანდებულებში, მოთხრობითში კი -მა ემატება. ა-ზე დაბოლოებული (რვა) არ იცვლება.
+    /// A number word before a noun ends like an adjective (`kartuliAdjective(_:)`):
+    /// „ხუთ ფაილში“, „ხუთმა ფაილმა“, „რვა ფაილში“.
+    /// რიცხვითი სახელი არსებითის წინ ზედსართავივით იცვლება: „ხუთ ფაილში“, „ხუთმა ფაილმა“, „რვა ფაილში“.
     static func agreeing(_ words: String, with form: KartuliNounForm) -> String {
-        guard words.hasSuffix("ი") else { return words }
-        let stem = String(words.dropLast())
-        switch form {
-        case .nominative, .genitive, .instrumental, .from, .for: return words
-        case .ergative: return stem + "მა"
-        case .dative, .adverbial, .inside, .on, .at, .until: return stem
-        }
+        words.kartuliAdjective(form)
     }
 }

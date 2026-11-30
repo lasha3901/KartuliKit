@@ -47,6 +47,7 @@ public enum KartuliNounForm: Sendable, Hashable, CaseIterable {
 /// KartuliNoun("ნოემბერი").form(.genitive)                          // "ნოემბრის" (built-in list)
 /// KartuliNoun("ფანჯარა", syncopatedStem: "ფანჯრ").form(.genitive)  // "ფანჯრის"
 /// KartuliNoun("ფაილი").plural.form(.inside)                        // "ფაილებში"
+/// KartuliNoun("ფაილი", adjectives: ["დიდი"]).form(.inside)         // "დიდ ფაილში"
 /// ```
 public struct KartuliNoun: Sendable, Hashable {
     /// The nominative form. / სახელობითი ფორმა.
@@ -54,14 +55,25 @@ public struct KartuliNoun: Sendable, Hashable {
     /// The stem before endings that start with a vowel, when it loses a vowel (ნოემბრ).
     /// ფუძე ხმოვნით დაწყებული დაბოლოებების წინ, თუ ხმოვანი იკვეცება (ნოემბრ).
     public let syncopatedStem: String?
+    /// Adjectives before the noun, in the nominative (დიდი, მწვანე). They agree with the form (A1-A3).
+    /// ზედსართავები სახელის წინ, სახელობითში (დიდი, მწვანე). ფორმას ეთანხმებიან (A1-A3).
+    public let adjectives: [String]
 
-    public init(_ word: String, syncopatedStem: String? = nil) {
+    public init(_ word: String, syncopatedStem: String? = nil, adjectives: [String] = []) {
         self.word = word
         self.syncopatedStem = syncopatedStem ?? KartuliNoun.knownStems[word]
+        self.adjectives = adjectives
     }
 
-    /// The noun in `form`. / სახელი `form` ფორმაში.
+    /// The noun in `form`, with its adjectives: „დიდ ფაილში“. / სახელი `form` ფორმაში, ზედსართავებით.
     public func form(_ form: KartuliNounForm) -> String {
+        let noun = nounForm(form)
+        guard !adjectives.isEmpty else { return noun }
+        return (adjectives.map { $0.kartuliAdjective(form) } + [noun]).joined(separator: " ")
+    }
+
+    /// The noun alone in `form`. / მხოლოდ სახელი `form` ფორმაში.
+    private func nounForm(_ form: KartuliNounForm) -> String {
         guard let last = word.last else { return word }
         switch last {
         case "ი":
@@ -121,14 +133,18 @@ public struct KartuliNoun: Sendable, Hashable {
     }
 
     /// The plural with -ები, as a noun that can be declined again: ფაილები, ფაილებში.
+    /// Adjectives stay singular (A3): „დიდი ფაილები“.
     /// მრავლობითი -ები-თი, როგორც სახელი, რომელიც ისევ იბრუნვის: ფაილები, ფაილებში.
+    /// ზედსართავი მხოლობითში რჩება (A3): „დიდი ფაილები“.
     public var plural: KartuliNoun {
         guard let last = word.last else { return self }
+        let pluralWord: String
         switch last {
-        case "ი", "ა": return KartuliNoun((syncopatedStem ?? String(word.dropLast())) + "ები")
-        case "ე", "ო", "უ": return KartuliNoun(word + "ები")
-        default: return KartuliNoun(word + "-ები")
+        case "ი", "ა": pluralWord = (syncopatedStem ?? String(word.dropLast())) + "ები"
+        case "ე", "ო", "უ": pluralWord = word + "ები"
+        default: pluralWord = word + "-ები"
         }
+        return KartuliNoun(pluralWord, adjectives: adjectives)
     }
 
     /// Stems confirmed by a native speaker (months). / დადასტურებული ფუძეები (თვეები).
