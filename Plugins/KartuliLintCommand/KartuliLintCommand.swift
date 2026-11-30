@@ -11,11 +11,7 @@ import PackagePlugin
 struct KartuliLintCommand: CommandPlugin {
     func performCommand(context: PluginContext, arguments: [String]) async throws {
         let tool = try context.tool(named: "kartuli-lint").url
-        #if compiler(>=6.1)
-        let packageDirectory = context.package.directoryURL
-        #else
         let packageDirectory = URL(fileURLWithPath: context.package.directory.string)
-        #endif
         var arguments = arguments
         if !arguments.contains(where: { !$0.hasPrefix("-") }) {
             arguments.append(packageDirectory.path)

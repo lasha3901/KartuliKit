@@ -14,11 +14,9 @@ struct KartuliLintPlugin: BuildToolPlugin {
     func createBuildCommands(context: PluginContext, target: Target) async throws -> [Command] {
         guard let target = target as? SourceModuleTarget else { return [] }
         let files = target.sourceFiles.map(\.url)
-        #if compiler(>=6.1)
-        let configs = [target.directoryURL, context.package.directoryURL]
-        #else
+        // `directoryURL` needs tools version 6.1; the package uses 6.0, so read the `Path`.
+        // `directoryURL`-ს tools 6.1 სჭირდება; პაკეტი 6.0-ზეა, ამიტომ `Path`-ს ვკითხულობთ.
         let configs = [URL(fileURLWithPath: target.directory.string), URL(fileURLWithPath: context.package.directory.string)]
-        #endif
         return try Self.commands(
             tool: context.tool(named: "kartuli-lint").url,
             files: files,
@@ -65,7 +63,7 @@ import XcodeProjectPlugin
 extension KartuliLintPlugin: XcodeBuildToolPlugin {
     func createBuildCommands(context: XcodePluginContext, target: XcodeTarget) throws -> [Command] {
         let files = target.inputFiles.map(\.url)
-        let root = context.xcodeProject.directoryURL
+        let root = URL(fileURLWithPath: context.xcodeProject.directory.string)
         return try Self.commands(
             tool: context.tool(named: "kartuli-lint").url,
             files: files,
