@@ -3,6 +3,7 @@
 ## Unreleased (0.2.0)
 
 - `KartuliSearch`: search keys, Georgian keyboard layout and informal habits (x, g, dj, y, w), prefix and typo-tolerant matching, ranked `kartuliSearch`.
+- `KartuliLint` and the `kartuli-lint` CLI: checks Georgian translations in `.xcstrings` and `<language>.lproj/*.strings` (glossary with stems like `ავარი*`, quotes, mixed scripts, untranslated strings, placeholders as errors, em dash opt-in). Glossary in JSON or YAML, `.kartuli-lint.json` configuration, small opt-in built-in glossary. Output in Xcode's format or JSON.
 - `KartuliTypography`: Georgian quotes „…“ (fixes "…", “…”, «…» around Georgian text), word count, `TypographyIssue` for `kartuli-lint`.
 
 ## 0.1.0 - 2026-11-30

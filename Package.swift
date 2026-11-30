@@ -20,6 +20,8 @@ let package = Package(
         .library(name: "KartuliNumbers", targets: ["KartuliNumbers"]),
         .library(name: "KartuliSearch", targets: ["KartuliSearch"]),
         .library(name: "KartuliTypography", targets: ["KartuliTypography"]),
+        .library(name: "KartuliLint", targets: ["KartuliLint"]),
+        .executable(name: "kartuli-lint", targets: ["kartuli-lint"]),
     ],
     targets: [
         // Script detection, mixed-script search, normalization.
@@ -45,12 +47,18 @@ let package = Package(
         // ქართული ბრჭყალები, სიტყვების თვლა, შეცდომები kartuli-lint-ისთვის.
         .target(name: "KartuliTypography", dependencies: ["KartuliCore"]),
 
+        // Checks Georgian translations (.xcstrings, .strings): glossary, quotes, placeholders.
+        // ქართული თარგმანების შემოწმება (.xcstrings, .strings): გლოსარი, ბრჭყალები, placeholder-ები.
+        .target(name: "KartuliLint", dependencies: ["KartuliCore", "KartuliTypography"]),
+        .executableTarget(name: "kartuli-lint", dependencies: ["KartuliLint"]),
+
         .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
         .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
         .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore"]),
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers"]),
         .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch"]),
         .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography"]),
+        .testTarget(name: "KartuliLintTests", dependencies: ["KartuliLint"]),
     ],
     swiftLanguageModes: [.v6]
 )
