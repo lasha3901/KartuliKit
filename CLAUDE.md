@@ -47,6 +47,7 @@ Sources/KartuliTranslit   National romanization 2002, Georgian QWERTY layout fix
 Sources/KartuliNumbers    words (vigesimal), ordinals, Money, alphabetic numerals
 Sources/KartuliSearch     search keys, keyboard-layout queries, prefix + typos, ranking (v0.2)
 Sources/KartuliTypography quotes „…“, word count, TypographyIssue (v0.2)
+Sources/KartuliDates      month/weekday forms, long date, 24h time, relative time, durations (v0.3)
 Sources/KartuliLint       readers (.xcstrings, .strings), rules, glossary JSON/YAML, config (v0.2)
 Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
@@ -81,4 +82,11 @@ docs/HANDOFF.md           status and next steps
   untranslated = empty/missing, or letters but no Georgian letter (except no letters, or `allow` words);
   only placeholders are errors; Foundation allowed in KartuliLint; JSON translation files postponed
   (Lasha has some, ask for a sample); built-in glossary opt-in, starting list approved by Lasha (Glossary.builtin).
+- Dates (v0.3, D1-D6 on 2026-11-30): long date „2026 წლის 30 ნოემბერი“ (option „30 ნოემბერი, 2026“);
+  month forms -ის -ს -ში -მდე -დან (ნოემბრის ნოემბერს ნოემბერში ნოემბრამდე ნოემბრიდან; აგვისტოს = -ის and -ს);
+  weekday forms -ის -ს -ობით -მდე -დან, no -ში (კვირა: კვირის კვირას კვირაობით კვირამდე კვირიდან);
+  relative: ახლახან/ახლავე, N წუთის წინ/წუთში, საათის, გუშინ/ხვალ, გუშინწინ/ზეგ, დღის/დღეში, კვირის/კვირაში,
+  თვის/თვეში, წლის წინ / წელიწადში; „1 საათის წინ“ with the digit; digits default, words option
+  (past „ხუთი წუთის წინ“, future drops final ი: „ორ წელიწადში“, „ხუთ წუთში“, „რვა წუთში“);
+  durations „1 საათი, 5 წუთი და 30 წამი“, zero parts omitted, short „1 სთ 5 წთ 30 წმ“, „2 დღ“; 24h „09:05“, no AM/PM.
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.
