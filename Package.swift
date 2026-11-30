@@ -18,6 +18,7 @@ let package = Package(
         .library(name: "KartuliCasing", targets: ["KartuliCasing"]),
         .library(name: "KartuliTranslit", targets: ["KartuliTranslit"]),
         .library(name: "KartuliNumbers", targets: ["KartuliNumbers"]),
+        .library(name: "KartuliTypography", targets: ["KartuliTypography"]),
     ],
     targets: [
         // Script detection, mixed-script search, normalization.
@@ -36,10 +37,15 @@ let package = Package(
         // რიცხვები სიტყვებით (ოცობითი), რიგობითი, ფული, ანბანური რიცხვები.
         .target(name: "KartuliNumbers", dependencies: ["KartuliCore"]),
 
+        // Georgian quotes, dashes, word count, issues for kartuli-lint.
+        // ქართული ბრჭყალები, ტირე, სიტყვების თვლა, შეცდომები kartuli-lint-ისთვის.
+        .target(name: "KartuliTypography", dependencies: ["KartuliCore"]),
+
         .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
         .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
         .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore"]),
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers"]),
+        .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography"]),
     ],
     swiftLanguageModes: [.v6]
 )

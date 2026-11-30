@@ -1,6 +1,6 @@
 # KartuliTypography v0.2 - API design / API დიზაინი
 
-Status: **draft for review** / სტატუსი: **განსახილველი დრაფტი**
+Status: **implemented** (en dash rule provisional) / სტატუსი: **დაწერილია** (en dash - წინასწარი)
 
 Goal: check and fix Georgian typography in UI strings - quotes, hyphen/dash, word count - and report issues in a form
 that `kartuli-lint` (v0.2) can reuse.
@@ -76,32 +76,29 @@ public struct TypographyOptions: OptionSet { static let quotes, dashes; static l
 
 ---
 
-## Questions / კითხვები ❓
+## Decisions (Lasha, 2026-11-29) / გადაწყვეტილებები
 
-### Quotes / ბრჭყალები
+- **Q1-Q2.** Quotes „ (U+201E) and “ (U+201C); nested quotes use the same pair.
+- **Q3-Q4.** `"…"`, `“…”`, `«…»` are fixed; `'…'` stays. Quotes around text with no Georgian letters stay unchanged;
+  mixed text gets Georgian quotes. / არაქართული შიგთავსი უცვლელი, შერეულს ქართული ბრჭყალი.
+- **Q5, Q10.** Not a grammar or spelling tool. Only Georgian-specific rules; nothing about spacing or punctuation
+  that is the same as in English. / ეს არ არის გრამატიკის ინსტრუმენტი, მხოლოდ ქართულთან დაკავშირებული წესები.
+- **Q6-Q8.** Em dash `—` → hyphen `-` (project rule). ⚠️ En dash `–` → hyphen too, provisional (option `.enDash`).
+  Spacing is never changed. / em dash → დეფისი; en dash - წინასწარი; ჰარებს არ ვცვლით.
+- **Q9.** Word count as in English: whitespace separates words, a hyphen does not, a number in digits is one word.
 
-- **Q1.** ბრჭყალები: გამხსნელი „ (U+201E, ქვედა) და დამხურავი “ (U+201C, ზედა). სწორია?
-- **Q2.** ბრჭყალი ბრჭყალში (ჩადგმული ციტატა): რომელი? მაგალითად „... ‚...‘ ...“, «...» თუ სხვა?
-- **Q3.** რომელი უნდა გასწორდეს ქართულ ტექსტში: `"..."`, `“...”`, `«...»`? და ერთმაგი `'...'`? (აპოსტროფს
-  სიტყვის შიგნით, მაგალითად `ts'q'alt'ubo`-ში, არ შევეხებით.)
-- **Q4.** შერეულ ტექსტში (მაგალითად „Save“ ღილაკი, ან ინგლისური ციტატა ქართულ წინადადებაში) ქართული ბრჭყალები
-  ყველგან, თუ მხოლოდ მაშინ, როცა ბრჭყალებს შიგნით ქართული ტექსტია?
-- **Q5.** პუნქტუაცია დამხურავ ბრჭყალთან: „თბილისი“. თუ „თბილისი.“? ამაზე შემოწმება გინდა?
+## Implemented API / დაწერილი API
 
-### Hyphen and dash / დეფისი და ტირე
+```swift
+extension StringProtocol {
+    func kartuliQuoted() -> String
+    var kartuliTypographyIssues: [TypographyIssue]
+    func kartuliTypographyFixed(_ options: TypographyOptions = .default) -> String
+    var kartuliWordCount: Int
+}
+public struct TypographyIssue { kind (.nonGeorgianQuotes, .unbalancedQuote, .emDash, .enDash), offset, found, suggestion }
+public struct TypographyOptions: OptionSet { .quotes, .emDash, .enDash; .default = all }
+```
 
-- **Q6.** em dash (—) → დეფისი ჰარებით (` - `). en dash (–)-იც იგივე წესით?
-- **Q7.** რიცხვების დიაპაზონი: `2020–2026` → `2020-2026` (ჰარების გარეშე)? `10–15 ლარი` → `10-15 ლარი`?
-- **Q8.** დეფისი, როგორც ტირე, ყოველთვის ჰარებით (`სიტყვა - სიტყვა`)? გავასწოროთ `სიტყვა -სიტყვა` და `სიტყვა- სიტყვა`?
-  რთულ სიტყვებში (`ქართულ-ინგლისური`, `iPhone-ის`, `მე-5`) ჰარები არ არის - სწორია?
-
-### Word count / სიტყვების თვლა
-
-- **Q9.** რა არის ერთი სიტყვა? `iPhone-ის` (1?), `ქართულ-ინგლისური` (1?), `მე-5` (1?), `2026` (ვთვლით?), `6.1` (1?),
-  `₾` (არა?). მე ვგეგმავ: სიტყვაა ასოების ან ციფრების მწკრივი, დეფისით ან აპოსტროფით გაერთიანებული; ცალკე
-  სიმბოლოები (₾, %, -) არ ითვლება.
-
-### Scope / მოცულობა
-
-- **Q10.** სხვა რამე, რაც v0.2-ში გინდა? მაგალითად `...` → `…`, ზედმეტი ჰარი პუნქტუაციის წინ (`სიტყვა ,`),
-  ორმაგი ჰარი, non-breaking space რიცხვსა და ერთეულს შორის (`5 ₾`)?
+Dashes are fixed only in strings that contain Georgian. Issue offsets count `Character`s.
+ტირე სწორდება მხოლოდ სტრიქონებში, სადაც ქართული ტექსტია.
