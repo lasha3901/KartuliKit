@@ -1,0 +1,28 @@
+{
+  "function": "uppercase",
+  "description": {
+    "en": "input uppercased. options.georgian: mtavruli (default: Mkhedruli becomes Mtavruli, as Unicode does) or preserve (Mkhedruli stays). Latin is always uppercased; Khutsuri keeps Unicode casing (Nuskhuri → Asomtavruli).",
+    "ka": "input uppercase-ში. options.georgian: mtavruli (ნაგულისხმევი: მხედრული ხდება მთავრული, როგორც Unicode-ში) ან preserve (მხედრული რჩება). ლათინური ყოველთვის დიდდება; ხუცური Unicode-ის რეგისტრს მისდევს (ნუსხური → ასომთავრული)."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "შენახვა", "options": {"georgian": "preserve"}, "expected": "შენახვა"},
+    {"input": "Save", "options": {"georgian": "preserve"}, "expected": "SAVE"},
+    {"input": "Tbilisi თბილისი", "options": {"georgian": "preserve"}, "expected": "TBILISI თბილისი"},
+    {"input": "iPhone-ის ეკრანი", "options": {"georgian": "preserve"}, "expected": "IPHONE-ის ეკრანი"},
+    {"input": "Right of Way: საგზაო ნიშნები", "options": {"georgian": "preserve"}, "expected": "RIGHT OF WAY: საგზაო ნიშნები"},
+    {"input": "straße და ქუჩა", "options": {"georgian": "preserve"}, "expected": "STRASSE და ქუჩა"},
+    {"input": "", "options": {"georgian": "preserve"}, "expected": ""},
+
+    {"input": "Save შენახვა", "expected": "SAVE ᲨᲔᲜᲐᲮᲕᲐ", "note": "default: Georgian becomes Mtavruli, like Latin"},
+    {"input": "Tbilisi თბილისი", "expected": "TBILISI ᲗᲑᲘᲚᲘᲡᲘ", "note": "default: Georgian becomes Mtavruli, like Latin"},
+    {"input": "საგზაო ნიშნები", "expected": "ᲡᲐᲒᲖᲐᲝ ᲜᲘᲨᲜᲔᲑᲘ", "note": "default: Georgian becomes Mtavruli, like Latin"},
+    {"input": "შენახვა", "expected": "ᲨᲔᲜᲐᲮᲕᲐ", "note": "default: Georgian becomes Mtavruli, like Latin"},
+
+    {"input": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ", "expected": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ"},
+    {"input": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ", "options": {"georgian": "preserve"}, "expected": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ"},
+
+    {"input": "ⴕⴀⴐⴇⴅⴄⴊⴈ", "expected": "ႵႠႰႧႥႤႪႨ", "note": "Khutsuri keeps Unicode casing"},
+    {"input": "ⴕⴀⴐⴇⴅⴄⴊⴈ", "options": {"georgian": "preserve"}, "expected": "ႵႠႰႧႥႤႪႨ"}
+  ]
+}

@@ -48,6 +48,8 @@ extension Unicode.Scalar {
     /// ("1" as Unicode.Scalar).kartuliScript  // nil
     /// ```
     public var kartuliScript: Script? {
+        // Shared source for the ranges: `rules/data/core/scripts.json`; a test checks every range.
+        // დიაპაზონების საერთო წყარო: `rules/data/core/scripts.json`; ტესტი ყველა დიაპაზონს ამოწმებს.
         switch value {
         // Mkhedruli letters. U+10FB (paragraph separator) is punctuation, U+10FC is a modifier letter.
         // მხედრული ასოები. U+10FB (აბზაცის ნიშანი) პუნქტუაციაა, U+10FC - მოდიფიკატორი.

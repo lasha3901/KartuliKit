@@ -1,0 +1,19 @@
+{
+  "function": "wordCount",
+  "description": {
+    "en": "Words in input, counted as in English: a hyphen joins, a number is one word, punctuation and signs are not words.",
+    "ka": "input-ის სიტყვები, დათვლილი როგორც ინგლისურში: დეფისი აერთებს, რიცხვი ერთი სიტყვაა, პუნქტუაცია და ნიშნები სიტყვა არაა."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "საგზაო შემთხვევა", "expected": 2},
+    {"input": "iPhone-ის ეკრანი 6.1 დიუმია", "expected": 4},
+    {"input": "ქართულ-ინგლისური ლექსიკონი", "expected": 2},
+    {"input": "მე-5 კლასი", "expected": 2},
+    {"input": "2026 წელი", "expected": 2},
+    {"input": "ფასი: 25 ₾ - ფასდაკლებით", "expected": 3},
+    {"input": "  ", "expected": 0},
+    {"input": "", "expected": 0},
+    {"input": "თბილისი,ქუთაისი", "expected": 1}
+  ]
+}

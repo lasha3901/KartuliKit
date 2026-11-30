@@ -84,12 +84,12 @@ let package = Package(
         // საერთო JSON ტესტებისა და ცხრილების ჩატვირთვა `rules/`-დან (მხოლოდ ტესტებისთვის, Foundation დასაშვებია).
         .target(name: "KartuliTestSupport", path: "Tests/KartuliTestSupport"),
 
-        .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
-        .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
+        .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore", "KartuliTestSupport"]),
+        .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing", "KartuliTestSupport"]),
         .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore", "KartuliTestSupport"]),
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers", "KartuliTestSupport"]),
         .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch", "KartuliTestSupport"]),
-        .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography"]),
+        .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography", "KartuliTestSupport"]),
         .testTarget(name: "KartuliDatesTests", dependencies: ["KartuliDates", "KartuliTestSupport"]),
         .testTarget(name: "KartuliFormatTests", dependencies: ["KartuliFormat", "KartuliTestSupport"]),
         .testTarget(name: "KartuliGrammarTests", dependencies: ["KartuliGrammar", "KartuliTestSupport"]),

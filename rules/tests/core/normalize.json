@@ -1,0 +1,16 @@
+{
+  "function": "normalize",
+  "description": {
+    "en": "input normalized with options.options (a list; missing = default [mtavruliToMkhedruli, removeInvisibles]). Options: mtavruliToMkhedruli, khutsuriToMkhedruli, removeInvisibles (U+200B, U+200C, U+200D, U+2060, U+FEFF, U+00AD), collapseWhitespace (runs of whitespace become one space, trimmed).",
+    "ka": "input ნორმალიზებული options.options-ით (სია; თუ არ არის - ნაგულისხმევი [mtavruliToMkhedruli, removeInvisibles]). პარამეტრები: mtavruliToMkhedruli, khutsuriToMkhedruli, removeInvisibles (U+200B, U+200C, U+200D, U+2060, U+FEFF, U+00AD), collapseWhitespace (ჰარების ჯგუფი ერთ ჰარად, კიდეები იშლება)."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "ᲗᲑᲘᲚᲘ\u200bᲡᲘ", "expected": "თბილისი"},
+    {"input": "\ufeffგამარ\u00adჯობა", "expected": "გამარჯობა"},
+    {"input": "ႵႠႰႧႥႤႪႨ", "expected": "ႵႠႰႧႥႤႪႨ", "note": "Khutsuri is kept by default"},
+    {"input": "  საგზაო \n\t შემთხვევა  ", "options": {"options": ["collapseWhitespace"]}, "expected": "საგზაო შემთხვევა"},
+    {"input": "ႵႠႰႧႥႤႪႨ", "options": {"options": ["khutsuriToMkhedruli"]}, "expected": "ქართველი"},
+    {"input": "ᲗᲑᲘᲚᲘᲡᲘ", "options": {"options": []}, "expected": "ᲗᲑᲘᲚᲘᲡᲘ"}
+  ]
+}

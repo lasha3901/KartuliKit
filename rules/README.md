@@ -56,6 +56,16 @@ rules/
 | `tests/search/key.json` | `KartuliSearch.key(for:)` |
 | `tests/search/matches.json`, `score.json` | `KartuliSearch.matches(_:in:)`, `score(_:in:)` |
 | `tests/search/rank.json` | `kartuliSearch(_:using:by:)` |
+| `data/typography/quotes.json` | `GeorgianQuotes` |
+| `tests/typography/fix.json`, `issues.json` | `kartuliTypographyFixed(_:)`, `kartuliTypographyIssues` |
+| `tests/typography/quoted.json`, `word-count.json` | `kartuliQuoted()`, `kartuliWordCount` |
+| `tests/casing/uppercase.json`, `lowercase.json`, `contains-mtavruli.json` | `kartuliUppercased(georgian:)`, `kartuliLowercased()`, `containsMtavruli` |
+| `data/core/scripts.json` | `Unicode.Scalar.kartuliScript` ranges, normalization invisibles |
+| `tests/core/scripts.json`, `contains-georgian.json`, `mixed-script-words.json` | `kartuliScripts`, `dominantKartuliScript`, `containsGeorgian`, `mixedScriptWords` |
+| `tests/core/convert-script.json`, `normalize.json` | script conversions, `kartuliNormalized(_:)` |
+
+`KartuliLint` stays Swift-only for now: its rules read files and configuration, not language data.
+`KartuliLint` ჯერ მხოლოდ Swift-შია: მისი წესები ფაილებსა და კონფიგურაციას კითხულობს და არა ენის მონაცემებს.
 
 ## Test case files / ტესტების ფაილები
 

@@ -1,0 +1,21 @@
+{
+  "function": "scripts",
+  "description": {
+    "en": "The set of scripts of input's letters (order does not matter), and the dominant one (most letters; a tie goes to the earlier script in the list below). Digits, punctuation and spaces have no script. Scripts: mkhedruli, mtavruli, asomtavruli, nuskhuri, latin, cyrillic.",
+    "ka": "input-ის ასოების დამწერლობების სიმრავლე (რიგს მნიშვნელობა არ აქვს) და დომინანტური (ყველაზე მეტი ასო; თანაბრობისას - ქვემოთ სიაში უფრო ადრე მყოფი). ციფრებს, პუნქტუაციას და ჰარს დამწერლობა არ აქვს. დამწერლობები: mkhedruli, mtavruli, asomtavruli, nuskhuri, latin, cyrillic."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "ქართული", "expected": {"dominant": "mkhedruli", "scripts": ["mkhedruli"]}},
+    {"input": "ᲥᲐᲠᲗᲣᲚᲘ", "expected": {"dominant": "mtavruli", "scripts": ["mtavruli"]}},
+    {"input": "ႵႠႰႧႳႪႨ", "expected": {"dominant": "asomtavruli", "scripts": ["asomtavruli"]}},
+    {"input": "ⴕⴀⴐⴇⴓⴊⴈ", "expected": {"dominant": "nuskhuri", "scripts": ["nuskhuri"]}},
+    {"input": "Kartuli", "expected": {"dominant": "latin", "scripts": ["latin"]}},
+    {"input": "Картули", "expected": {"dominant": "cyrillic", "scripts": ["cyrillic"]}},
+
+    {"input": "2026, ₾ 15", "expected": {"dominant": null, "scripts": []}},
+    {"input": "0123456789 .,;:!?-–„“\u10fb", "expected": {"dominant": null, "scripts": []}},
+    {"input": "Hello გამარჯობა", "expected": {"dominant": "mkhedruli", "scripts": ["latin", "mkhedruli"]}},
+    {"input": "Right of Way - საგზაო წესები", "expected": {"dominant": "mkhedruli"}}
+  ]
+}

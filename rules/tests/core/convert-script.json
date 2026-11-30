@@ -1,0 +1,17 @@
+{
+  "function": "convertScript",
+  "description": {
+    "en": "input converted by options.conversion: mtavruliToMkhedruli, mkhedruliToMtavruli, mkhedruliToAsomtavruli, toMkhedruli (from Mtavruli, Asomtavruli and Nuskhuri). Other characters are unchanged.",
+    "ka": "input გადაყვანილი options.conversion-ით: mtavruliToMkhedruli, mkhedruliToMtavruli, mkhedruliToAsomtavruli, toMkhedruli (მთავრულიდან, ასომთავრულიდან, ნუსხურიდან). სხვა სიმბოლოები უცვლელია."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "ᲗᲑᲘᲚᲘᲡᲘ", "options": {"conversion": "mtavruliToMkhedruli"}, "expected": "თბილისი"},
+    {"input": "ᲗᲑᲘᲚᲘᲡᲘ Tbilisi", "options": {"conversion": "mtavruliToMkhedruli"}, "expected": "თბილისი Tbilisi"},
+    {"input": "საქართველო", "options": {"conversion": "mkhedruliToMtavruli"}, "expected": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ"},
+    {"input": "\u10fc\u10fb", "options": {"conversion": "mkhedruliToMtavruli"}, "expected": "\u10fc\u10fb", "note": "letters without a Mtavruli form stay"},
+    {"input": "ქართველი", "options": {"conversion": "mkhedruliToAsomtavruli"}, "expected": "ႵႠႰႧႥႤႪႨ"},
+    {"input": "ႵႠႰႧႥႤႪႨ", "options": {"conversion": "toMkhedruli"}, "expected": "ქართველი"},
+    {"input": "ⴕⴀⴐⴇⴅⴄⴊⴈ", "options": {"conversion": "toMkhedruli"}, "expected": "ქართველი"}
+  ]
+}

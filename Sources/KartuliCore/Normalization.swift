@@ -57,7 +57,9 @@ extension StringProtocol {
         return String(scalars)
     }
 
-    private static var invisibles: Set<UInt32> {
+    /// Shared source: `rules/data/core/scripts.json` (`invisibles`); a test compares them.
+    /// საერთო წყარო: `rules/data/core/scripts.json` (`invisibles`); ტესტი ადარებს.
+    static var invisibles: Set<UInt32> {
         [0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, 0x00AD]
     }
 }

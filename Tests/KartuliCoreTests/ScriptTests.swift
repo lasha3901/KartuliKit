@@ -1,23 +1,42 @@
 // Tests for script detection, conversion and normalization.
 // ტესტები: დამწერლობის ამოცნობა, გადაყვანა, ნორმალიზაცია.
+//
+// Examples live in `rules/tests/core/*.json`, ranges in `rules/data/core/scripts.json`,
+// shared with the other language ports.
+// მაგალითები `rules/tests/core/*.json`-შია, დიაპაზონები `rules/data/core/scripts.json`-ში,
+// საერთო სხვა ენების ვერსიებთან.
 
 import Testing
+import KartuliTestSupport
 @testable import KartuliCore
 
-@Suite("Script detection / დამწერლობის ამოცნობა")
-struct ScriptDetectionTests {
-    @Test("Each Georgian script is recognized / ყველა ქართული დამწერლობა ამოიცნობა",
-          arguments: [
-              ("ქართული", Script.mkhedruli),
-              ("ᲥᲐᲠᲗᲣᲚᲘ", .mtavruli),
-              ("ႵႠႰႧႳႪႨ", .asomtavruli),
-              ("ⴕⴀⴐⴇⴓⴊⴈ", .nuskhuri),
-              ("Kartuli", .latin),
-              ("Картули", .cyrillic),
-          ])
-    func dominantScript(text: String, expected: Script) {
-        #expect(text.dominantKartuliScript == expected)
-        #expect(text.kartuliScripts == [expected])
+let scriptIDs: [String: Script] = [
+    "mkhedruli": .mkhedruli, "mtavruli": .mtavruli, "asomtavruli": .asomtavruli, "nuskhuri": .nuskhuri,
+    "latin": .latin, "cyrillic": .cyrillic,
+]
+
+@Suite("Scripts / დამწერლობები")
+struct ScriptTests {
+    @Test("Detection / ამოცნობა", arguments: SharedRules.cases("core/scripts"))
+    func scripts(_ example: SharedCase) throws {
+        let text = try #require(example.input.string)
+        if let dominant = example.expected["dominant"] {
+            #expect(text.dominantKartuliScript == dominant.string.flatMap { scriptIDs[$0] })
+        }
+        if let scripts = example.expected["scripts"]?.array {
+            #expect(text.kartuliScripts == Set(scripts.compactMap { $0.string.flatMap { scriptIDs[$0] } }))
+        }
+    }
+
+    @Test("containsGeorgian", arguments: SharedRules.cases("core/contains-georgian"))
+    func containsGeorgian(_ example: SharedCase) throws {
+        #expect(try #require(example.input.string).containsGeorgian == example.expected.bool)
+    }
+
+    @Test("Mixed-script words / შერეული სიტყვები", arguments: SharedRules.cases("core/mixed-script-words"))
+    func mixedScriptWords(_ example: SharedCase) throws {
+        let words = try #require(example.input.string).mixedScriptWords.map(String.init)
+        #expect(words == example.expected.array?.compactMap(\.string))
     }
 
     @Test("Digits and punctuation have no script / ციფრებს და პუნქტუაციას დამწერლობა არ აქვს")
@@ -25,30 +44,44 @@ struct ScriptDetectionTests {
         for character in "0123456789 .,;:!?-–„“\u{10FB}" {
             #expect(character.kartuliScript == nil, "\(character)")
         }
-        #expect("2026, ₾ 15".dominantKartuliScript == nil)
     }
 
-    @Test("Mixed strings / შერეული სტრიქონები")
-    func mixed() {
-        #expect("Hello გამარჯობა".kartuliScripts == [.latin, .mkhedruli])
-        #expect("Right of Way - საგზაო წესები".dominantKartuliScript == .mkhedruli)
-        #expect("iPhone 17".containsGeorgian == false)
-        #expect("iPhone-ის ეკრანი".containsGeorgian)
-    }
-
-    @Test("Mixed-script words: Latin look-alikes in Georgian words / შერეული სიტყვები")
-    func mixedScriptWords() {
-        // Latin "a" inside "ქუთაისი". / ლათინური "a" სიტყვაში „ქუთაისი“.
-        #expect("თბილისი და ქუთaისი".mixedScriptWords == ["ქუთaისი"])
-        // Brand + Georgian suffix with a hyphen is also reported: the caller decides.
-        // ბრენდი + ქართული სუფიქსი დეფისით ასევე ჩანს: გადაწყვეტს გამომძახებელი.
-        #expect("iPhone-ის".mixedScriptWords == ["iPhone-ის"])
-        #expect("Apple და Google".mixedScriptWords.isEmpty)
+    @Test("Swift ranges = shared JSON / Swift-ის დიაპაზონები = საერთო JSON")
+    func rangesMatchSharedData() throws {
+        let data = SharedRules.json("data/core/scripts")
+        for (name, ranges) in try #require(data["scripts"]?.object) {
+            let script = try #require(scriptIDs[name])
+            for range in try #require(ranges.array) {
+                let bounds = try #require(range.array).compactMap { $0.string.flatMap { UInt32($0, radix: 16) } }
+                try #require(bounds.count == 2)
+                for value in bounds[0]...bounds[1] {
+                    guard let scalar = Unicode.Scalar(value) else { continue }
+                    // Latin and Cyrillic count only letters. / ლათინური და კირილიცა მხოლოდ ასოებს ითვლის.
+                    if script == .latin || script == .cyrillic, !scalar.properties.isAlphabetic { continue }
+                    #expect(scalar.kartuliScript == script, "U+\(String(value, radix: 16, uppercase: true))")
+                }
+            }
+        }
+        let invisibles = try #require(data["invisibles"]?.array).compactMap { $0.string.flatMap { UInt32($0, radix: 16) } }
+        #expect(Set(invisibles) == String.invisibles)
     }
 }
 
 @Suite("Script conversion / დამწერლობის გადაყვანა")
 struct ScriptConversionTests {
+    @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("core/convert-script"))
+    func convert(_ example: SharedCase) throws {
+        let text = try #require(example.input.string)
+        let result: String? = switch example.options["conversion"]?.string {
+        case "mtavruliToMkhedruli": text.mtavruliToMkhedruli()
+        case "mkhedruliToMtavruli": text.mkhedruliToMtavruli()
+        case "mkhedruliToAsomtavruli": text.mkhedruliToAsomtavruli()
+        case "toMkhedruli": text.toMkhedruli()
+        default: nil
+        }
+        #expect(result == example.expected.string)
+    }
+
     @Test("Mtavruli ↔ Mkhedruli round trip for all letters / მთავრული ↔ მხედრული ყველა ასოსთვის")
     func roundTrip() {
         let mkhedruli = (0x10D0...0x10FA).compactMap(Unicode.Scalar.init).map(String.init).joined()
@@ -58,44 +91,24 @@ struct ScriptConversionTests {
         #expect(mtavruli.mtavruliToMkhedruli() == mkhedruli)
         // Must match Unicode's own case mapping. / უნდა ემთხვეოდეს Unicode-ის რეგისტრს.
         #expect(mtavruli == mkhedruli.uppercased())
-    }
-
-    @Test("Real words / რეალური სიტყვები")
-    func words() {
-        #expect("ᲗᲑᲘᲚᲘᲡᲘ".mtavruliToMkhedruli() == "თბილისი")
-        #expect("საქართველო".mkhedruliToMtavruli() == "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ")
-        #expect("ᲗᲑᲘᲚᲘᲡᲘ Tbilisi".mtavruliToMkhedruli() == "თბილისი Tbilisi")
-    }
-
-    @Test("Khutsuri → Mkhedruli / ხუცური → მხედრული")
-    func khutsuri() {
-        #expect("ႵႠႰႧႥႤႪႨ".toMkhedruli() == "ქართველი")
-        #expect("ⴕⴀⴐⴇⴅⴄⴊⴈ".toMkhedruli() == "ქართველი")
-        #expect("ქართველი".mkhedruliToAsomtavruli() == "ႵႠႰႧႥႤႪႨ")
         #expect("ქართველი".mkhedruliToAsomtavruli().toMkhedruli() == "ქართველი")
-    }
-
-    @Test("Letters without a Mtavruli form stay / ასოები მთავრულის გარეშე რჩება")
-    func noMtavruliForm() {
-        // U+10FC MODIFIER LETTER GEORGIAN NAR, U+10FB paragraph separator.
-        #expect("\u{10FC}\u{10FB}".mkhedruliToMtavruli() == "\u{10FC}\u{10FB}")
     }
 }
 
 @Suite("Normalization / ნორმალიზაცია")
 struct NormalizationTests {
-    @Test("Default: Mtavruli and invisibles / ნაგულისხმევი: მთავრული და უხილავი სიმბოლოები")
-    func defaults() {
-        #expect("ᲗᲑᲘᲚᲘ\u{200B}ᲡᲘ".kartuliNormalized() == "თბილისი")
-        #expect("\u{FEFF}გამარ\u{00AD}ჯობა".kartuliNormalized() == "გამარჯობა")
-        // Khutsuri is kept by default. / ხუცური ნაგულისხმევად რჩება.
-        #expect("ႵႠႰႧႥႤႪႨ".kartuliNormalized() == "ႵႠႰႧႥႤႪႨ")
-    }
-
-    @Test("Whitespace and Khutsuri options / ჰარისა და ხუცურის პარამეტრები")
-    func options() {
-        #expect("  საგზაო \n\t შემთხვევა  ".kartuliNormalized(.collapseWhitespace) == "საგზაო შემთხვევა")
-        #expect("ႵႠႰႧႥႤႪႨ".kartuliNormalized(.khutsuriToMkhedruli) == "ქართველი")
-        #expect("ᲗᲑᲘᲚᲘᲡᲘ".kartuliNormalized([]) == "ᲗᲑᲘᲚᲘᲡᲘ")
+    @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("core/normalize"))
+    func normalize(_ example: SharedCase) throws {
+        let text = try #require(example.input.string)
+        let ids: [String: NormalizationOptions] = [
+            "mtavruliToMkhedruli": .mtavruliToMkhedruli, "khutsuriToMkhedruli": .khutsuriToMkhedruli,
+            "removeInvisibles": .removeInvisibles, "collapseWhitespace": .collapseWhitespace,
+        ]
+        let options: NormalizationOptions = if let list = example.options["options"]?.array {
+            NormalizationOptions(list.compactMap { $0.string.flatMap { ids[$0] } })
+        } else {
+            .default
+        }
+        #expect(text.kartuliNormalized(options) == example.expected.string)
     }
 }

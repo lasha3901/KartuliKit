@@ -1,0 +1,13 @@
+{
+  "function": "mixedScriptWords",
+  "description": {
+    "en": "Words of input that mix Georgian with another script (for example a Latin look-alike letter). A brand with a Georgian ending is reported too: the caller decides.",
+    "ka": "input-ის სიტყვები, რომლებშიც ქართული სხვა დამწერლობასთანაა შერეული (მაგ. ლათინური მსგავსი ასო). ბრენდი ქართული დაბოლოებით ასევე ჩანს: გადაწყვეტს გამომძახებელი."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "თბილისი და ქუთaისი", "expected": ["ქუთaისი"]},
+    {"input": "iPhone-ის", "expected": ["iPhone-ის"]},
+    {"input": "Apple და Google", "expected": []}
+  ]
+}

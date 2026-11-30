@@ -1,0 +1,13 @@
+{
+  "function": "containsMtavruli",
+  "description": {
+    "en": "Whether input has a Mtavruli letter.",
+    "ka": "აქვს თუ არა input-ს მთავრული ასო."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "ᲗᲑᲘᲚᲘᲡᲘ", "expected": true},
+    {"input": "თბილისი", "expected": false},
+    {"input": "TBILISI", "expected": false}
+  ]
+}
