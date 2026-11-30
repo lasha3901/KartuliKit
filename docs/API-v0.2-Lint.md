@@ -1,8 +1,8 @@
 # kartuli-lint v0.2 - design / დიზაინი
 
-Status: **draft for review** / სტატუსი: **განსახილველი დრაფტი**
+Status: **decided and implemented** (L1-L8 answered 2026-11-30) / სტატუსი: **გადაწყვეტილია და დაწერილია**
 
-Goal: check Georgian translations in `.xcstrings`, `.strings` and `.json` files - only Georgian-specific rules,
+Goal: check Georgian translations in `.xcstrings` and `.strings` files (`.json` later) - only Georgian-specific rules,
 not grammar or spelling. v0.2 is a CLI; v0.3 adds a SwiftPM build plugin that shows the same warnings in Xcode.
 მიზანი: ქართული თარგმანების შემოწმება - მხოლოდ ქართულთან დაკავშირებული წესები, არა გრამატიკა ან ორთოგრაფია.
 v0.2-ში CLI; v0.3-ში build plugin, რომელიც იგივე გაფრთხილებებს Xcode-ში აჩვენებს.
@@ -10,7 +10,7 @@ v0.2-ში CLI; v0.3-ში build plugin, რომელიც იგივე
 ## 1. Targets / target-ები
 
 - `KartuliLint` (library): file readers, rules, report. Testable without the CLI. Depends on KartuliCore and
-  KartuliTypography. ❓ L7 Foundation for JSON and files.
+  KartuliTypography. Uses Foundation for JSON and files (L7).
 - `kartuli-lint` (executable): argument parsing by hand (no swift-argument-parser, zero dependencies).
 
 ## 2. Usage / გამოყენება
@@ -38,18 +38,18 @@ Exit code: 0 no errors, 1 errors found, 2 bad input. / გასვლის კ
 |---|---|---|
 | `.xcstrings` | `strings[key].localizations["ka"]` (incl. plural/device variations) | `sourceLanguage` value or the key |
 | `.strings` | `ka.lproj/*.strings` | the same file in `en.lproj` (or `Base.lproj`) if present |
-| `.json` | ❓ L5 | ❓ L5 |
+| `.json` | postponed after v0.2 (L5): key → text, nested groups, path `settings.title` | - |
 
 ## 4. Rules / წესები
 
 | id | what | default |
 |---|---|---|
-| `glossary` | a term to avoid → the preferred term (from the glossary) | warning |
+| `glossary` | a term to avoid → the term to use; `ავარი*` = every word starting with `ავარი`, no `*` = exact word; never rewrites (L2) | warning |
 | `quotes` | `kartuliTypographyIssues`: "…", “…”, «…» around Georgian → „…“; unbalanced quotes | warning |
 | `mixed-script` | `mixedScriptWords` (Latin/Cyrillic letters inside a Georgian word), with an allow-list (`iPhone`) | warning |
-| `untranslated` | no Georgian value, or ❓ L4 | warning |
+| `untranslated` | missing or empty, or letters but no Georgian letter; not when there are no letters (`%d / %d`) or only `allow` words (L4) | warning |
 | `placeholders` | `%@ %d %lld %1$@ {name}` differ between source and Georgian (count, type, order of positional ones) | error |
-| `em-dash` | ❓ L3 | off |
+| `em-dash` | `—` in Georgian text → short hyphen; opt-in (L3) | off |
 
 ## 5. Config / კონფიგურაცია (`.kartuli-lint.json`)
 
@@ -59,31 +59,39 @@ Exit code: 0 no errors, 1 errors found, 2 bad input. / გასვლის კ
   "rules": { "glossary": "warning", "quotes": "warning", "mixed-script": "warning",
              "untranslated": "warning", "placeholders": "error", "em-dash": "off" },
   "allow": ["iPhone", "iPad", "App Store", "Right of Way"],
+  "builtinGlossary": true,
+  "glossaryFiles": ["kartuli-glossary.yaml"],
   "glossary": [
-    { "avoid": ["ავარია"], "prefer": "საგზაო შემთხვევა", "note": "DMV terminology" }
+    { "avoid": ["ავარი*"], "use": "საგზაო შემთხვევა", "note": "DMV terminology" }
   ]
 }
 ```
 
-Glossary matching uses ❓ L2. The starting glossary comes from Lasha. / საწყის გლოსარიუმს Lasha მოგვცემს.
+Glossary file (`.json` or `.yaml`) / გლოსარის ფაილი:
+
+```yaml
+- avoid: "ავარი*"
+  use: "საგზაო შემთხვევა"
+- avoid: [დასეივებ*, სეივ*]
+  use: შენახვა
+```
+
+The built-in glossary (`"builtinGlossary": true` or `--builtin-glossary`) is a small starting list of
+very general pairs approved by Lasha: დასეივება → შენახვა, დადილითება → წაშლა, დაქენსელება → გაუქმება,
+დაშეარება → გაზიარება, დალოგინება → შესვლა, დაუნლოადი → ჩამოტვირთვა, აფლოადი → ატვირთვა,
+აფდეითი → განახლება, სეთინგები → პარამეტრები. Each project brings its own glossary for everything else.
 
 ---
 
-## Questions / კითხვები ❓
+## Decisions / გადაწყვეტილებები (Lasha, 2026-11-30)
 
-- **L1.** გლოსარიუმის ფორმატი: მხოლოდ JSON (dependency-ის გარეშე ყველაზე მარტივია), თუ YAML-იც გინდა? YAML-ისთვის
-  dependency-ის გარეშე პატარა parser-ის დაწერა მომიწევს (მხოლოდ მარტივი სიები და key: value).
-- **L2.** ქართული სიტყვები ბრუნვით იცვლება: „ავარია“, „ავარიის“, „ავარიაში“, „ავარიით“. როგორ ვიპოვოთ?
-  შემოთავაზება: გლოსარიუმის ჩანაწერი სიტყვის დასაწყისად (ფუძედ) ითვლება - `ავარი` იპოვის ყველა ფორმას; ან
-  ჩანაწერში ყველა ფორმა ჩამოთვლი. რომელი გირჩევნია?
-- **L3.** em dash: შენი ტექსტებისთვის lint-მა გააფრთხილოს (ნაგულისხმევად გამორთული), თუ საერთოდ არ შევამოწმოთ?
-- **L4.** „გაუთარგმნელი“ რას ნიშნავს: (ა) ქართული მნიშვნელობა არ არის; (ბ) ინგლისურის იდენტურია;
-  (გ) ქართული ასო საერთოდ არ აქვს (მაგალითად „OK“). რომელი ჩავთვალოთ და რა გამონაკლისები?
-- **L5.** `.json` ლოკალიზაციის ფაილები შენს აპებში როგორი სტრუქტურისაა? ბრტყელი (`{"key": "მნიშვნელობა"}`),
-  ჩადგმული (`{"screen": {"title": "..."}}`), თუ სხვა? მაგალითი რომ მომცე, საუკეთესო იქნება.
-- **L6.** რომელი წესი იყოს error (build-ს აჩერებს v0.3-ში) და რომელი warning? შემოთავაზება: placeholders - error,
-  დანარჩენი - warning.
-- **L7.** KartuliLint-ში Foundation (JSON-ისა და ფაილების წასაკითხად) დასაშვებია? Foundation toolchain-ის ნაწილია
-  და არა გარე dependency; ბიბლიოთეკის სხვა მოდულები Foundation-ის გარეშე რჩება.
-- **L8.** გლოსარიუმის საწყისი წესები: რამდენიმე წყვილი („ავარია“ → „საგზაო შემთხვევა“ და სხვა), რომ ტესტებში
-  რეალური მაგალითები ჩავწერო.
+- **L1.** Glossary in JSON and YAML (small built-in YAML subset, no dependency).
+- **L2.** `ავარი*` matches every word that starts with the stem; without `*` only the exact word. Warn only:
+  the right case form of the replacement needs Grammar (v0.4).
+- **L3.** em-dash rule exists, off by default, opt-in warning.
+- **L4.** Untranslated: missing, empty, or letters without any Georgian letter. Exceptions: no letters at all,
+  `allow` words (brands).
+- **L5.** `.json` translation files postponed after v0.2; Lasha will share a sample.
+- **L6.** Only `placeholders` is an error; every level can be changed in `.kartuli-lint.json`.
+- **L7.** Foundation is allowed in KartuliLint.
+- **L8.** Each project brings its own glossary; a small opt-in built-in glossary of very general pairs (above).

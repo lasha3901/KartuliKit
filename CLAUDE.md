@@ -47,6 +47,8 @@ Sources/KartuliTranslit   National romanization 2002, Georgian QWERTY layout fix
 Sources/KartuliNumbers    words (vigesimal), ordinals, Money, alphabetic numerals
 Sources/KartuliSearch     search keys, keyboard-layout queries, prefix + typos, ranking (v0.2)
 Sources/KartuliTypography quotes „…“, word count, TypographyIssue (v0.2)
+Sources/KartuliLint       readers (.xcstrings, .strings), rules, glossary JSON/YAML, config (v0.2)
+Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps
 ```
@@ -74,4 +76,9 @@ docs/HANDOFF.md           status and next steps
   dashes are never changed (an em dash in original text stays); never change spacing. Not a grammar tool:
   only Georgian-specific rules. The "no em dash" rule is for text we write ourselves.
   Word count as in English (hyphen joins, digits = one word).
+- Lint (v0.2, L1-L8 on 2026-11-30): glossary in JSON and YAML; `ავარი*` = stem prefix, no `*` = exact word;
+  glossary only warns, never rewrites (case forms need v0.4); em-dash rule off by default (opt-in warning);
+  untranslated = empty/missing, or letters but no Georgian letter (except no letters, or `allow` words);
+  only placeholders are errors; Foundation allowed in KartuliLint; JSON translation files postponed
+  (Lasha has some, ask for a sample); built-in glossary opt-in, starting list approved by Lasha (Glossary.builtin).
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.
