@@ -24,6 +24,8 @@ let package = Package(
         .library(name: "KartuliFormat", targets: ["KartuliFormat"]),
         .library(name: "KartuliLint", targets: ["KartuliLint"]),
         .executable(name: "kartuli-lint", targets: ["kartuli-lint"]),
+        .plugin(name: "KartuliLintPlugin", targets: ["KartuliLintPlugin"]),
+        .plugin(name: "KartuliLintCommand", targets: ["KartuliLintCommand"]),
     ],
     targets: [
         // Script detection, mixed-script search, normalization.
@@ -61,6 +63,17 @@ let package = Package(
         // ქართული თარგმანების შემოწმება (.xcstrings, .strings): გლოსარი, ბრჭყალები, placeholder-ები.
         .target(name: "KartuliLint", dependencies: ["KartuliCore", "KartuliTypography"]),
         .executableTarget(name: "kartuli-lint", dependencies: ["KartuliLint"]),
+
+        // Shows kartuli-lint warnings in Xcode and SwiftPM builds; `swift package kartuli-lint` runs it by hand.
+        // kartuli-lint-ის გაფრთხილებები Xcode-სა და SwiftPM-ის build-ში; `swift package kartuli-lint` - ხელით.
+        .plugin(name: "KartuliLintPlugin", capability: .buildTool(), dependencies: ["kartuli-lint"]),
+        .plugin(
+            name: "KartuliLintCommand",
+            capability: .command(
+                intent: .custom(verb: "kartuli-lint", description: "Check Georgian translations / ქართული თარგმანების შემოწმება")
+            ),
+            dependencies: ["kartuli-lint"]
+        ),
 
         .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
         .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),

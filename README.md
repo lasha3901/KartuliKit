@@ -42,7 +42,7 @@ targets: [
 | `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1, in progress |
 | `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), keyboard layout, prefix and typo-tolerant matching | v0.2, in progress |
 | `KartuliTypography` | „Quotes“, word count, issues for the linter | v0.2, in progress |
-| `KartuliLint`, `kartuli-lint` | Checks `.xcstrings` / `.strings`: glossary, quotes, mixed scripts, untranslated strings, placeholders, em dash (opt-in) | v0.2 (CLI), v0.3 (build plugin) |
+| `KartuliLint`, `kartuli-lint` | Checks `.xcstrings` / `.strings`: glossary, quotes, mixed scripts, untranslated strings, placeholders, em dash (opt-in) | v0.2 (CLI), v0.3 (build and command plugins) |
 | `KartuliDates` | Month and weekday forms, „2026 წლის 30 ნოემბერი“, relative time, durations | v0.3, in progress |
 | `KartuliFormat` | Prices „1 234.50 ₾“, phone numbers „+995 555 12 34 56“ | v0.3, in progress |
 | `KartuliGrammar` | Number + noun, basic cases, postpositions with stem changes | v0.4 |
@@ -131,6 +131,15 @@ Resources/ka.lproj/Localizable.strings:2: error: [placeholders] placeholders dif
 
 Only placeholder mistakes are errors (they can crash the app); everything else is a warning.
 Configure rules, brand names and your glossary (JSON or YAML) in `.kartuli-lint.json`.
+
+In your build: add the plugin to a target, or in Xcode to *Build Phases → Run Build Tool Plug-ins*.
+Warnings show in Xcode next to the file; placeholder errors fail the build.
+
+```swift
+.target(name: "MyApp", plugins: [.plugin(name: "KartuliLintPlugin", package: "KartuliKit")])
+```
+
+By hand: `swift package kartuli-lint` (checks the whole package).
 See [docs/API-v0.2-Lint.md](docs/API-v0.2-Lint.md).
 
 ### Scripts
@@ -155,7 +164,8 @@ screen per module: type something and see every result live. Open
 - **v0.2** - Search, Typography, `kartuli-lint` CLI
 - **v0.3** - Dates, Format, lint build plugin
 - **v0.4** - Grammar
-- **v1.0** - Stable API, full DocC, KartuliUI
+- **v1.0** - Stable API, full DocC, KartuliUI; language rules, data and test cases in shared JSON
+- **After 1.0** - TypeScript, then Kotlin ports built from the same JSON
 
 The v0.1 API design is in [docs/API-v0.1.md](docs/API-v0.1.md); status and next steps in [docs/HANDOFF.md](docs/HANDOFF.md).
 
@@ -216,7 +226,8 @@ Swift Package Manager: `https://github.com/lasha3901/KartuliKit.git`, ვერ�
 - **v0.2** - Search, Typography, `kartuli-lint` CLI
 - **v0.3** - Dates, Format, lint build plugin
 - **v0.4** - Grammar
-- **v1.0** - სტაბილური API, DocC, KartuliUI
+- **v1.0** - სტაბილური API, DocC, KartuliUI; ენის წესები, მონაცემები და ტესტები საერთო JSON-ში
+- **1.0-ის შემდეგ** - TypeScript, მერე Kotlin, იმავე JSON-იდან
 
 ### წვლილის შეტანა
 

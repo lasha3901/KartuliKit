@@ -51,6 +51,9 @@ Sources/KartuliDates      month/weekday forms, long date, 24h time, relative tim
 Sources/KartuliFormat     prices „1 234.50 ₾“, KartuliPhoneNumber (v0.3)
 Sources/KartuliLint       readers (.xcstrings, .strings), rules, glossary JSON/YAML, config (v0.2)
 Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
+Plugins/KartuliLintPlugin build tool plugin (SwiftPM + Xcode), stamp file output (v0.3)
+Plugins/KartuliLintCommand `swift package kartuli-lint` (v0.3)
+Examples/LintPluginSample sample package that CI builds to check the plugin
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps
 ```

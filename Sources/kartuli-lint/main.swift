@@ -16,6 +16,7 @@ let usage = """
       --config <path>     configuration file (default: .kartuli-lint.json in the current folder, if present)
       --format text|json  output format (default: text, in Xcode's format)
       --builtin-glossary  also use the built-in glossary
+      --stamp <path>      write this file when there are no errors (used by the build plugin)
       --version           print the version
       -h, --help          print this help
 
@@ -31,6 +32,7 @@ var paths: [String] = []
 var configPath: String?
 var format = "text"
 var builtinGlossary = false
+var stampPath: String?
 var arguments = CommandLine.arguments.dropFirst()
 while let argument = arguments.popFirst() {
     switch argument {
@@ -50,6 +52,9 @@ while let argument = arguments.popFirst() {
         format = value
     case "--builtin-glossary":
         builtinGlossary = true
+    case "--stamp":
+        guard let value = arguments.popFirst() else { fail("--stamp needs a path") }
+        stampPath = value
     default:
         if argument.hasPrefix("-") { fail("unknown option \(argument)\n\n\(usage)") }
         paths.append(argument)
@@ -106,4 +111,10 @@ if format == "json" {
     let warnings = diagnostics.filter { $0.severity == .warning }.count
     FileHandle.standardError.write(Data("kartuli-lint: \(errors) error(s), \(warnings) warning(s)\n".utf8))
 }
-exit(diagnostics.contains { $0.severity == .error } ? 1 : 0)
+let hasErrors = diagnostics.contains { $0.severity == .error }
+if let stampPath, !hasErrors {
+    // Lets the build system skip the check until a localization file changes.
+    // build სისტემა შემოწმებას გამოტოვებს, სანამ ლოკალიზაციის ფაილი არ შეიცვლება.
+    FileManager.default.createFile(atPath: stampPath, contents: Data("ok\n".utf8))
+}
+exit(hasErrors ? 1 : 0)

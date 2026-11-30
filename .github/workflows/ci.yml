@@ -25,6 +25,13 @@ jobs:
         run: swift build
       - name: Test
         run: swift test
+      # The sample package uses KartuliLintPlugin; the build must show the glossary warning.
+      # სანიმუშო პაკეტი KartuliLintPlugin-ს იყენებს; build-მა გლოსარის გაფრთხილება უნდა აჩვენოს.
+      - name: Lint plugin sample
+        shell: bash
+        run: |
+          swift build --package-path Examples/LintPluginSample 2>&1 | tee plugin.log
+          grep -q "\[glossary\]" plugin.log
       # Build for iOS to compile the SwiftUI helpers too.
       # iOS-ისთვის build, რომ SwiftUI კოდიც შემოწმდეს.
       - name: Build for iOS Simulator
@@ -93,3 +100,10 @@ jobs:
         run: swift build
       - name: Test
         run: swift test
+      # The sample package uses KartuliLintPlugin; the build must show the glossary warning.
+      # სანიმუშო პაკეტი KartuliLintPlugin-ს იყენებს; build-მა გლოსარის გაფრთხილება უნდა აჩვენოს.
+      - name: Lint plugin sample
+        shell: bash
+        run: |
+          swift build --package-path Examples/LintPluginSample 2>&1 | tee plugin.log
+          grep -q "\[glossary\]" plugin.log
