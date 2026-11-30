@@ -16,7 +16,7 @@ jobs:
     name: macOS (Xcode 16)
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_16.4.app
       - name: Swift version
@@ -28,6 +28,9 @@ jobs:
       # Build for iOS to compile the SwiftUI helpers too.
       # iOS-ისთვის build, რომ SwiftUI კოდიც შემოწმდეს.
       - name: Build for iOS Simulator
+        # `shell: bash` adds `-o pipefail`, so a failed xcodebuild fails the job even through `tail`.
+        # `shell: bash` ამატებს `-o pipefail`-ს, ამიტომ xcodebuild-ის შეცდომა `tail`-ის მიუხედავად ჩანს.
+        shell: bash
         run: |
           xcodebuild build -scheme KartuliKit-Package \
             -destination 'generic/platform=iOS Simulator' \
@@ -42,7 +45,7 @@ jobs:
         swift: ["6.0", "6.1"]
     container: swift:${{ matrix.swift }}-noble
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Swift version
         run: swift --version
       - name: Build
