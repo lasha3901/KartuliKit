@@ -18,6 +18,7 @@ let package = Package(
         .library(name: "KartuliCasing", targets: ["KartuliCasing"]),
         .library(name: "KartuliTranslit", targets: ["KartuliTranslit"]),
         .library(name: "KartuliNumbers", targets: ["KartuliNumbers"]),
+        .library(name: "KartuliSearch", targets: ["KartuliSearch"]),
         .library(name: "KartuliTypography", targets: ["KartuliTypography"]),
     ],
     targets: [
@@ -37,14 +38,18 @@ let package = Package(
         // რიცხვები სიტყვებით (ოცობითი), რიგობითი, ფული, ანბანური რიცხვები.
         .target(name: "KartuliNumbers", dependencies: ["KartuliCore"]),
 
-        // Georgian quotes, dashes, word count, issues for kartuli-lint.
-        // ქართული ბრჭყალები, ტირე, სიტყვების თვლა, შეცდომები kartuli-lint-ისთვის.
+        // Search normalization (tbilisi = თბილისი), prefix and typo-tolerant matching.
+        // ძებნის ნორმალიზაცია (tbilisi = თბილისი), prefix და შეცდომების მიმტევებელი ძებნა.
+        .target(name: "KartuliSearch", dependencies: ["KartuliCore", "KartuliTranslit"]),
+        // Georgian quotes, word count, issues for kartuli-lint.
+        // ქართული ბრჭყალები, სიტყვების თვლა, შეცდომები kartuli-lint-ისთვის.
         .target(name: "KartuliTypography", dependencies: ["KartuliCore"]),
 
         .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
         .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
         .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore"]),
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers"]),
+        .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch"]),
         .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography"]),
     ],
     swiftLanguageModes: [.v6]
