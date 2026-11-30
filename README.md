@@ -143,6 +143,12 @@ import KartuliCore
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliNormalized()                            // "თბილისი"
 ```
 
+## Demo app
+
+[Examples/KartuliKitDemo](Examples/KartuliKitDemo) is a small SwiftUI app for iPhone, iPad and Mac with one
+screen per module: type something and see every result live. Open
+`Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj` in Xcode 16 or later and press ⌘R.
+
 ## Roadmap
 
 - **v0.1** - Core, Casing, Translit, Numbers
@@ -197,6 +203,12 @@ Swift-ის დეველოპერებისთვის. ის ერ�
 
 Swift Package Manager: `https://github.com/lasha3901/KartuliKit.git`, ვერსია `0.1.0`-დან.
 შემდეგ დაამატე საჭირო მოდული, მაგალითად `KartuliCasing`.
+
+### დემო აპი
+
+[Examples/KartuliKitDemo](Examples/KartuliKitDemo) - პატარა SwiftUI აპი iPhone-ის, iPad-ის და Mac-ისთვის,
+თითო ეკრანი თითო მოდულზე: აკრიფე ტექსტი და შედეგს მაშინვე ნახავ. გახსენი
+`Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj` Xcode 16-ში (ან უფრო ახალში) და დააჭირე ⌘R.
 
 ### გეგმა
 

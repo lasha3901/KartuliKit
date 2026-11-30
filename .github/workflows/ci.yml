@@ -36,6 +36,28 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -skipPackagePluginValidation | tail -20
 
+  demo:
+    name: Demo app (macOS + iOS Simulator)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+      # Builds Examples/KartuliKitDemo for both platforms, without signing.
+      # Examples/KartuliKitDemo-ს build ორივე პლატფორმისთვის, ხელმოწერის გარეშე.
+      - name: Build for macOS
+        shell: bash
+        run: |
+          xcodebuild build -project Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj \
+            -scheme KartuliKitDemo -destination 'generic/platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO | tail -30
+      - name: Build for iOS Simulator
+        shell: bash
+        run: |
+          xcodebuild build -project Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj \
+            -scheme KartuliKitDemo -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO | tail -30
+
   docs:
     name: DocC
     runs-on: macos-15
