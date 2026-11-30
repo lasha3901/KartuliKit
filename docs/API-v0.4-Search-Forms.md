@@ -1,7 +1,7 @@
 # KartuliSearch: word forms (v0.4, G8) / სიტყვის ფორმები ძებნაში
 
-Status: **design draft**, questions S1-S4 for Lasha. No code until they are answered.
-სტატუსი: **დიზაინის პროექტი**, კითხვები S1-S4. კოდი პასუხების შემდეგ.
+Status: **confirmed** (S1-S4 answered, see below).
+სტატუსი: **დადასტურებულია**.
 
 ## Problem / პრობლემა
 
@@ -45,3 +45,4 @@ G8 answer: built on the confirmed Grammar rules (G1-G6), not a free-form stemmer
 - S1: on by default („იყოს ჩართული“).
 - S2: stem at least 3 letters („კი მინიმუმ 3 ასო“).
 - S3: Latin queries use word forms too („კი“).
+- S4: plural too („კი“). Status: confirmed.
