@@ -48,6 +48,7 @@ Sources/KartuliNumbers    words (vigesimal), ordinals, Money, alphabetic numeral
 Sources/KartuliSearch     search keys, keyboard-layout queries, prefix + typos, ranking (v0.2)
 Sources/KartuliTypography quotes „…“, word count, TypographyIssue (v0.2)
 Sources/KartuliDates      month/weekday forms, long date, 24h time, relative time, durations (v0.3)
+Sources/KartuliFormat     prices „1 234.50 ₾“, KartuliPhoneNumber (v0.3)
 Sources/KartuliLint       readers (.xcstrings, .strings), rules, glossary JSON/YAML, config (v0.2)
 Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
@@ -89,4 +90,8 @@ docs/HANDOFF.md           status and next steps
   თვის/თვეში, წლის წინ / წელიწადში; „1 საათის წინ“ with the digit; digits default, words option
   (past „ხუთი წუთის წინ“, future drops final ი: „ორ წელიწადში“, „ხუთ წუთში“, „რვა წუთში“);
   durations „1 საათი, 5 წუთი და 30 წამი“, zero parts omitted, short „1 სთ 5 წთ 30 წმ“, „2 დღ“; 24h „09:05“, no AM/PM.
+- Format (v0.3, F1-F5 on 2026-11-30): prices „1 234.50 ₾“ (point, no-break space, sign after for ₾ $ €),
+  whole „5 ₾“ (option „5.00 ₾“); mobile „+995 555 12 34 56“ / „555 12 34 56“; Tbilisi „+995 32 2 12 34 56“ /
+  „032 2 12 34 56“; regions „+995 422 27 12 34“ / „0422 27 12 34“; input with dashes is accepted,
+  output NEVER has dashes (systems don't read them as phone numbers).
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.

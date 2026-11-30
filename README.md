@@ -44,7 +44,7 @@ targets: [
 | `KartuliTypography` | „Quotes“, word count, issues for the linter | v0.2, in progress |
 | `KartuliLint`, `kartuli-lint` | Checks `.xcstrings` / `.strings`: glossary, quotes, mixed scripts, untranslated strings, placeholders, em dash (opt-in) | v0.2 (CLI), v0.3 (build plugin) |
 | `KartuliDates` | Month and weekday forms, „2026 წლის 30 ნოემბერი“, relative time, durations | v0.3, in progress |
-| `KartuliFormat` | Phone numbers (+995), prices in lari (₾) | v0.3 |
+| `KartuliFormat` | Prices „1 234.50 ₾“, phone numbers „+995 555 12 34 56“ | v0.3, in progress |
 | `KartuliGrammar` | Number + noun, basic cases, postpositions with stem changes | v0.4 |
 | `KartuliUI` | Font fallback, line height, language switcher (optional) | v1.0 |
 
@@ -107,6 +107,15 @@ KartuliMonth.november.name(.genitive)                    // "ნოემბრ�
 date.kartuliFormatted(includesTime: true)                // "2026 წლის 30 ნოემბერი, 14:30"
 date.kartuliRelative(to: now)                            // "5 წუთის წინ"
 kartuliDuration(seconds: 3930)                           // "1 საათი, 5 წუთი და 30 წამი"
+```
+
+### Prices and phone numbers
+
+```swift
+import KartuliFormat
+
+Money(1234, 50, .lari).kartuliFormatted()                // "1 234.50 ₾"
+KartuliPhoneNumber("555-12-34-56")?.formatted()          // "+995 555 12 34 56"
 ```
 
 ### Checking translations: kartuli-lint
