@@ -8,8 +8,17 @@ import Testing
 struct UppercasingTests {
     @Test("Standard library turns Georgian into Mtavruli / სტანდარტული ბიბლიოთეკა ქართულს მთავრულად აქცევს")
     func standardLibraryBehavior() {
-        // This is the problem KartuliCasing solves. / ეს არის პრობლემა, რომელსაც KartuliCasing აგვარებს.
+        // Unicode 11+ behavior; the KartuliCasing default matches it, `.preserve` is the alternative.
+        // Unicode 11+-ის ქცევა; KartuliCasing-ის ნაგულისხმევი მას ემთხვევა, `.preserve` - ალტერნატივაა.
         #expect("შენახვა".uppercased() == "ᲨᲔᲜᲐᲮᲕᲐ")
+    }
+
+    @Test("Khutsuri: Nuskhuri ↔ Asomtavruli is a Unicode case pair / ხუცური: ნუსხური ↔ ასომთავრული რეგისტრის წყვილია")
+    func khutsuri() {
+        // Unicode: Asomtavruli U+10A0-10CD (uppercase), Nuskhuri U+2D00-2D2D (lowercase).
+        #expect("ⴕⴀⴐⴇⴅⴄⴊⴈ".kartuliUppercased() == "ႵႠႰႧႥႤႪႨ")
+        #expect("ⴕⴀⴐⴇⴅⴄⴊⴈ".kartuliUppercased(georgian: .preserve) == "ႵႠႰႧႥႤႪႨ")
+        #expect("ႵႠႰႧႥႤႪႨ".kartuliLowercased() == "ⴕⴀⴐⴇⴅⴄⴊⴈ")
     }
 
     @Test("Preserve keeps Mkhedruli, uppercases Latin / preserve მხედრულს იცავს, ლათინურს ადიდებს",
@@ -23,25 +32,33 @@ struct UppercasingTests {
               ("", ""),
           ])
     func preserve(input: String, expected: String) {
-        #expect(input.kartuliUppercased() == expected)
         #expect(input.kartuliUppercased(georgian: .preserve) == expected)
     }
 
-    @Test("Mtavruli mode matches uppercased() / mtavruli რეჟიმი უდრის uppercased()-ს")
-    func mtavruliMode() {
-        #expect("Tbilisi თბილისი".kartuliUppercased(georgian: .mtavruli) == "TBILISI ᲗᲑᲘᲚᲘᲡᲘ")
+    @Test("Default: when Latin is uppercased, Georgian becomes Mtavruli / ნაგულისხმევი: ლათინურთან ერთად ქართულიც მთავრულდება",
+          arguments: [
+              ("Save შენახვა", "SAVE ᲨᲔᲜᲐᲮᲕᲐ"),
+              ("Tbilisi თბილისი", "TBILISI ᲗᲑᲘᲚᲘᲡᲘ"),
+              ("საგზაო ნიშნები", "ᲡᲐᲒᲖᲐᲝ ᲜᲘᲨᲜᲔᲑᲘ"),
+          ])
+    func defaultIsMtavruli(input: String, expected: String) {
+        #expect(input.kartuliUppercased() == expected)
+        #expect(input.kartuliUppercased(georgian: .mtavruli) == expected)
+        #expect(input.kartuliUppercased() == input.uppercased())
     }
 
     @Test("Existing Mtavruli stays Mtavruli / არსებული მთავრული მთავრულად რჩება")
     func existingMtavruli() {
         #expect("ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ".kartuliUppercased() == "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ")
+        #expect("ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ".kartuliUppercased(georgian: .preserve) == "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ")
     }
 
     @Test("Substrings work too / Substring-ებიც მუშაობს")
     func substring() {
         let text = "ღილაკი: button"
         let tail = text[text.firstIndex(of: "b")!...]
-        #expect(tail.kartuliUppercased() == "BUTTON")
+        #expect(tail.kartuliUppercased(georgian: .preserve) == "BUTTON")
+        #expect(text.dropLast(8).kartuliUppercased() == "ᲦᲘᲚᲐᲙᲘ")
     }
 }
 

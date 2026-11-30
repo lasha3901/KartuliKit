@@ -3,17 +3,17 @@
 //
 // SwiftUI's `.textCase(.uppercase)` (also applied by default to some List section headers)
 // turns Georgian into Mtavruli. `KartuliText` reads the same environment value and applies
-// `kartuliUppercased(georgian:)` instead.
+// `kartuliUppercased(georgian:)`, so `.georgianUppercasing(.preserve)` can keep Mkhedruli.
 //
 // SwiftUI-ის `.textCase(.uppercase)` (ზოგ List-ის სექციის სათაურზე ნაგულისხმევად ჩართულია)
-// ქართულს მთავრულად აქცევს. `KartuliText` იმავე environment-ს კითხულობს და მის ნაცვლად
-// `kartuliUppercased(georgian:)`-ს იყენებს.
+// ქართულს მთავრულად აქცევს. `KartuliText` იმავე environment-ს კითხულობს და
+// `kartuliUppercased(georgian:)`-ს იყენებს, ამიტომ `.georgianUppercasing(.preserve)` მხედრულს დატოვებს.
 
 #if canImport(SwiftUI)
 import SwiftUI
 
 private struct GeorgianUppercasingKey: EnvironmentKey {
-    static let defaultValue: GeorgianUppercasing = .preserve
+    static let defaultValue: GeorgianUppercasing = .mtavruli
 }
 
 extension EnvironmentValues {
@@ -43,13 +43,16 @@ extension View {
     }
 }
 
-/// A `Text` replacement that respects `.textCase` without turning Georgian into Mtavruli.
+/// A `Text` replacement whose `.textCase` handling of Georgian you control with
+/// `georgianUppercasing(_:)`. By default it uppercases Georgian to Mtavruli, like `Text`.
 ///
-/// `Text`-ის შემცვლელი, რომელიც `.textCase`-ს იცავს, ოღონდ ქართულს მთავრულად არ აქცევს.
+/// `Text`-ის შემცვლელი, სადაც `.textCase`-ის დროს ქართულის ქცევას `georgianUppercasing(_:)`-ით
+/// აკონტროლებ. ნაგულისხმევად ქართულს მთავრულად აქცევს, როგორც `Text`.
 ///
 /// ```swift
 /// KartuliText("შენახვა Save")
-///     .textCase(.uppercase)  // shows "შენახვა SAVE" / აჩვენებს "შენახვა SAVE"
+///     .textCase(.uppercase)              // "ᲨᲔᲜᲐᲮᲕᲐ SAVE"
+///     .georgianUppercasing(.preserve)    // "შენახვა SAVE"
 /// ```
 public struct KartuliText: View {
     private let content: String

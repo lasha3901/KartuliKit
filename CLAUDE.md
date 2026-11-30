@@ -35,7 +35,8 @@ swift test --filter KartuliNumbersTests
 docker run --rm -v "$PWD":/w -w /w swift:6.0-noble swift test
 ```
 
-CI: `.github/workflows/ci.yml` (macOS 15 + Xcode 16.4 incl. iOS Simulator build; Linux Swift 6.0 and 6.1).
+CI: `.github/workflows/ci.yml` (macOS 15 + Xcode 16.4 incl. iOS Simulator build; DocC build that fails on
+broken links; Linux Swift 6.0 and 6.1). GitHub: `lasha3901/KartuliKit`. PRs via `gh api` REST (GraphQL is blocked).
 
 ## Layout
 
@@ -55,12 +56,14 @@ docs/HANDOFF.md           status and next steps
 - No Georgian letter may remain in romanized output. Archaic letters by pronunciation (⚠️ provisional):
   ჱ ey, ჲ y, ჳ w, ჴ q, ჵ o, ჶ f, ჷ e, ჹ g, ჼ n; ჸ ჺ ჽ ჾ ჿ dropped. Khutsuri romanized like Mkhedruli.
 - Mtavruli is never a "first capital letter". Whole words/phrases only, for emphasis (headings): ᲗᲑᲘᲚᲘᲡᲘ.
-  Mtavruli → whole-word uppercase Latin (`TBILISI`). Uppercasing keeps Mkhedruli by default (`.preserve`).
+  Mtavruli → whole-word uppercase Latin (`TBILISI`). `kartuliUppercased()` gives Mtavruli by default
+  (when Latin is uppercased, Georgian is too); `.preserve` keeps Mkhedruli. Khutsuri keeps Unicode casing (ⴀ ↔ Ⴀ).
 - Georgian QWERTY: Shift changes only რ→ღ, წ→ჭ, ტ→თ, ს→შ, ჯ→ჟ, ზ→ძ, ც→ჩ; same on macOS and iOS.
 - Informal Latin → Georgian needs a word list (`kudi` = ქუდი or კუდი). Postponed until a licensed list is found.
-- Numbers: ნული; ოცდაერთი; ოცდათხუთმეტი; ას ერთი; ათას ცხრაას ოთხმოცდახუთი; ათასი; ორი ათასი; მილიონი; მინუს ხუთი.
+- Numbers: ნული; ოცდაერთი; ოცდათხუთმეტი; ას ერთი; ათას ცხრაას ოთხმოცდახუთი; ათასი; ორი ათასი; მილიონი;
+  მილიარდი; ტრილიონი (max 999 999 999 999 999); მინუს ხუთი.
 - Ordinals: პირველი, მეორე, ოცდამეერთე, მეასე, ას პირველი, მეათასე, მეორიათასე, მესამიათასე, მეოცდაერთიათასე,
   მემილიონე, მეორიმილიონე. Short: 1-ლი, მე-2, 21-ე (not მე-21), 101-ე.
 - Money: a zero part is omitted by default ("ხუთი ლარი", "ოცდაათი თეთრი"); `includeZeroMajor` / `includeZeroMinor`.
   Singular noun after a number (ხუთი ლარი).
-- Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option. Karagma: character unknown yet.
+- Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.

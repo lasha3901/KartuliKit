@@ -16,14 +16,14 @@ enum GeorgianNumerals {
     static let twentiesStems = ["ოც", "ორმოც", "სამოც", "ოთხმოც"]
     /// Stems of 100...900. / 100...900-ის ფუძეები.
     static let hundredsStems = ["ას", "ორას", "სამას", "ოთხას", "ხუთას", "ექვსას", "შვიდას", "რვაას", "ცხრაას"]
-    /// Scale words, stems: thousand, million, billion. / თანრიგები, ფუძეები: ათასი, მილიონი, მილიარდი.
+    /// Scale words, stems: thousand ... trillion. / თანრიგები, ფუძეები: ათასი, მილიონი, მილიარდი, ტრილიონი.
     static let scales: [(value: Int, stem: String)] = [
-        (1_000_000_000, "მილიარდ"), (1_000_000, "მილიონ"), (1_000, "ათას"),
+        (1_000_000_000_000, "ტრილიონ"), (1_000_000_000, "მილიარდ"), (1_000_000, "მილიონ"), (1_000, "ათას"),
     ]
 
-    /// Words for 0...999 999 999 999. / სიტყვები 0...999 999 999 999-ისთვის.
+    /// Words for 0...999 999 999 999 999. / სიტყვები 0...999 999 999 999 999-ისთვის.
     static func words(_ n: Int) -> String {
-        precondition(n >= 0 && n < 1_000_000_000_000)
+        precondition(n >= 0 && n < 1_000_000_000_000_000)
         if n < 1000 { return belowThousand(n) }
         for (value, stem) in scales where n >= value {
             let count = n / value, rest = n % value

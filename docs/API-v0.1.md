@@ -70,7 +70,7 @@ Notes / შენიშვნები:
 public enum GeorgianUppercasing: Sendable { case preserve, mtavruli }
 
 extension StringProtocol {
-    func kartuliUppercased(georgian: GeorgianUppercasing = .preserve) -> String
+    func kartuliUppercased(georgian: GeorgianUppercasing = .mtavruli) -> String
     func kartuliLowercased() -> String     // Mtavruli → Mkhedruli
     var containsMtavruli: Bool
 }
@@ -87,8 +87,9 @@ extension View {
 ```
 
 ```swift
-"Save შენახვა".kartuliUppercased()        // "SAVE შენახვა"
-KartuliText("შენახვა Save").textCase(.uppercase)   // "შენახვა SAVE"
+"Save შენახვა".kartuliUppercased()                     // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
+"Save შენახვა".kartuliUppercased(georgian: .preserve)  // "SAVE შენახვა"
+KartuliText("შენახვა Save").textCase(.uppercase).georgianUppercasing(.preserve)   // "შენახვა SAVE"
 ```
 
 Why a view and not a modifier: SwiftUI's `Text` applies `.textCase` itself and a modifier cannot change
@@ -154,7 +155,7 @@ public struct InformalTransliteration: Sendable {
 
 ```swift
 extension BinaryInteger {
-    var kartuliWords: String?              // 21 → "ოცდაერთი", -5 → "მინუს ხუთი"; |n| < 10¹²
+    var kartuliWords: String?              // 21 → "ოცდაერთი", -5 → "მინუს ხუთი"; |n| < 10¹⁵
     var kartuliOrdinalWords: String?       // 1 → "პირველი", 21 → "ოცდამეერთე", 2000 → "მეორიათასე"
     var kartuliOrdinalShort: String?       // "1-ლი", "მე-2", "21-ე"
     func georgianAlphabeticNumeral(_ script: AlphabeticNumeralScript = .mkhedruli) -> String?  // 2026 → "ცკვ"
@@ -182,11 +183,11 @@ Confirmed rules (Lasha) / დადასტურებული წესე�
 |---|---|
 | 0-19 | ნული, ერთი ... ათი, თერთმეტი ... ცხრამეტი |
 | 20-99 | ოცი, ოცდაერთი, ოცდათხუთმეტი, ორმოცი, სამოცი, ოთხმოცი, ოთხმოცდაცხრამეტი |
-| 100+ | ასი, ას ერთი, ორასი, ათასი, ათას ცხრაას ოთხმოცდახუთი, ორი ათასი, მილიონი, მილიარდი |
+| 100+ | ასი, ას ერთი, ორასი, ათასი, ათას ცხრაას ოთხმოცდახუთი, ორი ათასი, მილიონი, მილიარდი, ტრილიონი |
 | ordinals | პირველი, მეორე, ოცდამეერთე, მეასე, ას პირველი, მეათასე, მეორიათასე, მესამიათასე, მეოცდაერთიათასე, მემილიონე, მეორიმილიონე |
 | short | 1-ლი, მე-2, 21-ე (not მე-21), 101-ე (101-ლი is also correct) |
 | money | a zero part (lari or tetri) is omitted by default; `includeZeroMajor` / `includeZeroMinor` show it |
-| alphabetic | Mkhedruli default, Asomtavruli option; 1...10 000 (ა ... ჵ) is enough |
+| alphabetic | Mkhedruli default, Asomtavruli option; 1...10 000 (ა ... ჵ) is enough; no karagma |
 
 ---
 
@@ -205,9 +206,14 @@ Confirmed rules (Lasha) / დადასტურებული წესე�
   ლათინურ შედეგში ქართული ასო არ რჩება. არქაული ასოები გამოთქმით; ⚠️ წინასწარია, გადასამოწმებელი.
 - **N1-N5.** See the table above.
 
-## Open questions / ღია კითხვები ❓
+- **C1.** `kartuliUppercased()` gives Mtavruli by default (same as `uppercased()`): when Latin is uppercased,
+  Georgian is too. `.preserve` keeps Mkhedruli (fonts without Mtavruli, labels the system uppercases).
+  ნაგულისხმევად მთავრული; `.preserve` მხედრულს ტოვებს.
+- **C2.** Unicode has Nuskhuri (Georgian Supplement, U+2D00-U+2D2D) as the lowercase pair of Asomtavruli
+  (U+10A0-U+10CD), so Khutsuri keeps Unicode casing: ⴀ ↔ Ⴀ. / ნუსხური Unicode-შია, ხუცური Unicode-ის რეგისტრით.
+- **N5c.** Alphabetic numerals are written without karagma. / ანბანური რიცხვები ქარაგმის გარეშე.
+- **N6.** ტრილიონი added; the maximum is 999 999 999 999 999. / ტრილიონი დაემატა.
 
-- **C1.** uppercase-ისას ნაგულისხმევი `.preserve` (მხედრული უცვლელი), ხოლო სათაურებისთვის `.mtavruli` - სწორია?
-- **C2.** ხუცური: ნუსხური ↔ ასომთავრული Unicode-ში რეგისტრის წყვილია (`"ⴀ".uppercased()` = `"Ⴀ"`). ასე დავტოვოთ?
-- **N5c.** ქარაგმის სიმბოლო: Lasha მოიძიებს. მანამდე ქარაგმა არ არის.
-- **N6.** ტრილიონი (10¹²) დავამატოთ? ახლა მაქსიმუმი 999 999 999 999-ია.
+## Open questions / ღია კითხვები
+
+None for v0.1. / v0.1-ისთვის არ არის.
