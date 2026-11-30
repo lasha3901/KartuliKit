@@ -5,7 +5,7 @@ import KartuliNumbers
 import SwiftUI
 
 struct NumbersScreen: View {
-    @State private var numberText = "1985"
+    @State private var numberText = "1984"
     @State private var amountText = "5.30"
     @State private var currency = Money.Currency.lari
     @State private var includeZeroMajor = false

@@ -5,7 +5,7 @@ import KartuliCore
 import SwiftUI
 
 struct CoreScreen: View {
-    @State private var text = "თბილისი და ქუთaისი"
+    @State private var text = "ბაღდათი და ქუთaისი"
 
     private var scripts: String {
         let names = text.kartuliScripts.map(\.rawValue).sorted()
@@ -37,7 +37,7 @@ struct CoreScreen: View {
                 )
             }
             DemoSection("მაგალითები") {
-                ForEach(["თბილისი და ქუთaისი", "ᲗᲑᲘᲚᲘᲡᲘ", "ႧႡႨႪႨႱႨ", "Tbilisi"], id: \.self) { sample in
+                ForEach(["ბაღდათი და ქუთaისი", "ᲑᲐᲦᲓᲐᲗᲘ", "ႡႠႶႣႠႧႨ", "Baghdati"], id: \.self) { sample in
                     Button(sample) { text = sample }
                 }
             }
