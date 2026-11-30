@@ -1,0 +1,69 @@
+{
+  "description": {
+    "en": "National System of romanization (2002). Ejective letters get a mark only when the ejectiveMark option asks for it.",
+    "ka": "ეროვნული რომანიზაციის სისტემა (2002). მკვეთრებს ნიშანი მხოლოდ ejectiveMark პარამეტრით ემატება."
+  },
+  "source": "National System 2002; confirmed by Lasha 2026-11-29",
+  "ejectiveMarks": {
+    "none": "",
+    "apostrophe": "'",
+    "typographicApostrophe": "’"
+  },
+  "defaultEjectiveMark": "none",
+  "letters": [
+    { "georgian": "ა", "latin": "a" },
+    { "georgian": "ბ", "latin": "b" },
+    { "georgian": "გ", "latin": "g" },
+    { "georgian": "დ", "latin": "d" },
+    { "georgian": "ე", "latin": "e" },
+    { "georgian": "ვ", "latin": "v" },
+    { "georgian": "ზ", "latin": "z" },
+    { "georgian": "თ", "latin": "t" },
+    { "georgian": "ი", "latin": "i" },
+    { "georgian": "კ", "latin": "k", "ejective": true },
+    { "georgian": "ლ", "latin": "l" },
+    { "georgian": "მ", "latin": "m" },
+    { "georgian": "ნ", "latin": "n" },
+    { "georgian": "ო", "latin": "o" },
+    { "georgian": "პ", "latin": "p", "ejective": true },
+    { "georgian": "ჟ", "latin": "zh" },
+    { "georgian": "რ", "latin": "r" },
+    { "georgian": "ს", "latin": "s" },
+    { "georgian": "ტ", "latin": "t", "ejective": true },
+    { "georgian": "უ", "latin": "u" },
+    { "georgian": "ფ", "latin": "p" },
+    { "georgian": "ქ", "latin": "k" },
+    { "georgian": "ღ", "latin": "gh" },
+    { "georgian": "ყ", "latin": "q", "ejective": true },
+    { "georgian": "შ", "latin": "sh" },
+    { "georgian": "ჩ", "latin": "ch" },
+    { "georgian": "ც", "latin": "ts" },
+    { "georgian": "ძ", "latin": "dz" },
+    { "georgian": "წ", "latin": "ts", "ejective": true },
+    { "georgian": "ჭ", "latin": "ch", "ejective": true },
+    { "georgian": "ხ", "latin": "kh" },
+    { "georgian": "ჯ", "latin": "j" },
+    { "georgian": "ჰ", "latin": "h" }
+  ],
+  "archaic": [
+    { "georgian": "ჱ", "latin": "ey", "name": "he", "provisional": true },
+    { "georgian": "ჲ", "latin": "y", "name": "hie", "provisional": true },
+    { "georgian": "ჳ", "latin": "w", "name": "vie", "provisional": true },
+    { "georgian": "ჴ", "latin": "q", "name": "har", "provisional": true },
+    { "georgian": "ჵ", "latin": "o", "name": "hoe", "provisional": true },
+    { "georgian": "ჶ", "latin": "f", "name": "fi", "provisional": true },
+    { "georgian": "ჷ", "latin": "e", "name": "yn", "provisional": true },
+    { "georgian": "ჸ", "latin": "", "name": "elifi", "provisional": true },
+    { "georgian": "ჹ", "latin": "g", "name": "turned gan", "provisional": true },
+    { "georgian": "ჺ", "latin": "", "name": "ain", "provisional": true },
+    { "georgian": "ჽ", "latin": "", "name": "aen", "provisional": true },
+    { "georgian": "ჾ", "latin": "", "name": "hard sign", "provisional": true },
+    { "georgian": "ჿ", "latin": "", "name": "labial sign", "provisional": true },
+    { "georgian": "ჼ", "latin": "n", "name": "modifier letter nar", "provisional": true }
+  ],
+  "otherScripts": {
+    "mtavruli": "romanize the Mkhedruli equivalent, then uppercase the Latin",
+    "asomtavruli": "romanize the Mkhedruli equivalent",
+    "nuskhuri": "romanize the Mkhedruli equivalent"
+  }
+}

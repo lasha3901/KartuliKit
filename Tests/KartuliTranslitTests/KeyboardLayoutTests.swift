@@ -1,43 +1,36 @@
 // Tests for keyboard layout fixes.
 // ტესტები: კლავიატურის განლაგების გასწორება.
+//
+// Examples live in `rules/tests/translit/convert-keyboard-layout.json`, shared with the other language ports.
+// მაგალითები `rules/tests/translit/convert-keyboard-layout.json`-შია, საერთო სხვა ენების ვერსიებთან.
 
 import Testing
 import KartuliCore
+import KartuliTestSupport
 @testable import KartuliTranslit
 
 @Suite("Keyboard layout / კლავიატურის განლაგება")
 struct KeyboardLayoutTests {
-    @Test("Latin layout → Georgian / ლათინური განლაგება → ქართული",
-          arguments: [
-              ("gamarjoba", "გამარჯობა"),
-              ("Tbilisi", "თბილისი"),
-              ("saqarTvelo", "საქართველო"),
-              ("Cemi", "ჩემი"),
-              ("Wiqa", "ჭიქა"),
-              ("wyali", "წყალი"),
-              ("Rvino", "ღვინო"),
-              ("Jangi", "ჟანგი"),
-              ("Zma", "ძმა"),
-              ("Sen", "შენ"),
-              ("xelSekruleba", "ხელშეკრულება"),
-          ])
-    func latinToGeorgian(typed: String, meant: String) {
-        #expect(typed.convertingKeyboardLayout(.latinToGeorgian) == meant)
+    @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("translit/convert-keyboard-layout"))
+    func shared(_ example: SharedCase) throws {
+        let direction = try #require(example.options["direction"]?.string)
+        let conversion: LayoutConversion = direction == "georgianToLatin" ? .georgianToLatin : .latinToGeorgian
+        let input = try #require(example.input.string)
+        #expect(input.convertingKeyboardLayout(conversion) == example.expected.string)
     }
 
-    @Test("Georgian layout → Latin / ქართული განლაგება → ლათინური",
-          arguments: [
-              ("ჰელლო", "hello"),
-              ("ცარ", "car"),
-              ("თბილისი", "Tbilisi"),
-          ])
-    func georgianToLatin(typed: String, meant: String) {
-        #expect(typed.convertingKeyboardLayout(.georgianToLatin) == meant)
-    }
-
-    @Test("Digits, spaces and punctuation are kept / ციფრები, ჰარი და პუნქტუაცია რჩება")
-    func passthrough() {
-        #expect("gamarjoba, 2026!".convertingKeyboardLayout(.latinToGeorgian) == "გამარჯობა, 2026!")
+    @Test("Swift table = shared JSON table / Swift-ის ცხრილი = საერთო JSON ცხრილი")
+    func tableMatchesSharedData() throws {
+        let data = SharedRules.json("data/translit/keyboard-georgian-qwerty")
+        func table(_ key: String) throws -> [Character: Character] {
+            var result: [Character: Character] = [:]
+            for (key, letter) in try #require(data[key]?.object) {
+                result[try #require(key.first)] = try #require(letter.string?.first)
+            }
+            return result
+        }
+        #expect(try table("unshifted") == KeyboardLayout.unshifted)
+        #expect(try table("shifted") == KeyboardLayout.shifted)
     }
 
     @Test("Round trip for every key / ორმხრივი გადაყვანა ყველა კლავიშისთვის")

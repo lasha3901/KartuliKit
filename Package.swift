@@ -80,9 +80,13 @@ let package = Package(
             dependencies: ["kartuli-lint"]
         ),
 
+        // Loads the shared JSON test cases and tables from `rules/` (tests only, Foundation allowed).
+        // საერთო JSON ტესტებისა და ცხრილების ჩატვირთვა `rules/`-დან (მხოლოდ ტესტებისთვის, Foundation დასაშვებია).
+        .target(name: "KartuliTestSupport", path: "Tests/KartuliTestSupport"),
+
         .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
         .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
-        .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore"]),
+        .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore", "KartuliTestSupport"]),
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers"]),
         .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch"]),
         .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography"]),
