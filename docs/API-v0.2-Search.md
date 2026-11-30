@@ -1,6 +1,6 @@
 # KartuliSearch v0.2 - API design / API დიზაინი
 
-Status: **draft for review** / სტატუსი: **განსახილველი დრაფტი**
+Status: **implemented** / სტატუსი: **დაწერილია**
 
 Goal: find Georgian text however the user types the query: Georgian, Mtavruli, official Latin (`tbilisi`),
 chat Latin on the Georgian keyboard layout (`saqartvelo`, `wyali`), with small typos.
@@ -81,15 +81,21 @@ Fuzzy matching: Damerau-Levenshtein distance on keys (a swap of two letters coun
 
 ---
 
-## Questions / კითხვები ❓
+## Decisions (Lasha, 2026-11-29) / გადაწყვეტილებები
 
-- **S1.** ძებნაში თ=ტ, ქ=კ, ფ=პ, ჩ=ჭ, ც=წ ერთნაირად ჩაითვალოს? ანუ „ტბილისი“-თ ძებნამ „თბილისი“ იპოვოს?
-  ჩემი აზრით ეს ძებნისთვის კარგია (მომხმარებელი ხშირად ცდება), მაგრამ შენი გადაწყვეტილებაა.
-- **S2.** prefix-ით ძებნა ნაგულისხმევად ჩართული იყოს (`tbil` → თბილისი)?
-- **S3.** რამდენი შეცდომა ვაპატიოთ? ჩემი შემოთავაზება: 1-3 ასოიან სიტყვაში 0, 4-7 ასოიანში 1, 8+ ასოიანში 2.
-- **S4.** ბრუნვები: „თბილისში“ ტექსტში „თბილისი“-ს ძებნამ იპოვოს? ეს Grammar-ის (v0.4) საქმეა; v0.2-ში prefix
-  ნაწილობრივ ფარავს („თბილის“). საკმარისია ახლა?
-- **S5.** არაფორმალური ლათინურის რომელი ჩვევები დავამატოთ, რომ fuzzy-ის გარეშე იპოვოს? მაგალითად:
-  `x` = ხ (`xachapuri`), `g` = ღ (`gvino`), `dj`/`dzh` = ჯ (`djavakheti`), `y` = ყ, `j` = ჟ, `c` = ც, `4` = ჩ.
-  მხოლოდ ის, რასაც შენ დაადასტურებ.
-- **S6.** რუსული კირილიცით ძებნა (`Тбилиси`) v0.2-ში საჭიროა, თუ მოგვიანებით?
+- **S1.** Telling თ/ტ, ქ/კ, ფ/პ, ჩ/ჭ, ც/წ apart needs a word list (`tbilisi` is თბილისი because we know the word).
+  Until there is one, both match. Later: an optional dictionary to rank the known word first.
+  წყვილების გასარჩევად სიტყვების ბაზაა საჭირო; მანამდე ორივე ემთხვევა.
+- **S2.** Prefix on by default. / prefix ნაგულისხმევად ჩართულია.
+- **S3.** Typos: 1-3 letters 0, 4-7 letters 1, 8+ letters 2. / შეცდომები: 0 / 1 / 2.
+- **S4.** Grammatical cases wait for KartuliGrammar (v0.4). / ბრუნვები - v0.4.
+- **S5.** Query letters follow the Georgian keyboard layout, Shift included (R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ),
+  plus x = ხ, g = ღ, dj = ჯ, y = ყ, w = წ or ჭ. A capital letter may also be just a capital (`Zugdidi`).
+  მოთხოვნა მიჰყვება ქართულ განლაგებას (Shift-ითაც) და x = ხ, g = ღ, dj = ჯ, y = ყ, w = წ/ჭ.
+- **S6.** No Cyrillic. / კირილიცა არ გვინდა.
+
+## Implementation notes / შენიშვნები
+
+- A query word expands to at most 64 keys (each ambiguous letter doubles them); the best match counts.
+- Scores: exact 1.0, prefix 0.9, typo 0.8 / 0.7 (one / two typos), typo inside a prefix 0.6 / 0.5.
+- Words are runs of letters and digits; a hyphen splits words for search (`iPhone-ის` → `iphone`, `is`).

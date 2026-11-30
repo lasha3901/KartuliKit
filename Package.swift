@@ -18,6 +18,7 @@ let package = Package(
         .library(name: "KartuliCasing", targets: ["KartuliCasing"]),
         .library(name: "KartuliTranslit", targets: ["KartuliTranslit"]),
         .library(name: "KartuliNumbers", targets: ["KartuliNumbers"]),
+        .library(name: "KartuliSearch", targets: ["KartuliSearch"]),
     ],
     targets: [
         // Script detection, mixed-script search, normalization.
@@ -36,10 +37,15 @@ let package = Package(
         // რიცხვები სიტყვებით (ოცობითი), რიგობითი, ფული, ანბანური რიცხვები.
         .target(name: "KartuliNumbers", dependencies: ["KartuliCore"]),
 
+        // Search normalization (tbilisi = თბილისი), prefix and typo-tolerant matching.
+        // ძებნის ნორმალიზაცია (tbilisi = თბილისი), prefix და შეცდომების მიმტევებელი ძებნა.
+        .target(name: "KartuliSearch", dependencies: ["KartuliCore", "KartuliTranslit"]),
+
         .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
         .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
         .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore"]),
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers"]),
+        .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch"]),
     ],
     swiftLanguageModes: [.v6]
 )

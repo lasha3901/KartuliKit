@@ -40,7 +40,7 @@ targets: [
 | `KartuliCasing` | Uppercasing with control over Mtavruli, SwiftUI `KartuliText` | v0.1, in progress |
 | `KartuliTranslit` | National romanization (2002), keyboard layout fix, informal Latin → Georgian | v0.1, in progress |
 | `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1, in progress |
-| `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), fuzzy matching | v0.2 |
+| `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), keyboard layout, prefix and typo-tolerant matching | v0.2, in progress |
 | `KartuliTypography` | „Quotes“, hyphen/dash, word count | v0.2 |
 | `kartuli-lint` | CLI for `.xcstrings` / `.strings` / `.json`: glossary, em dash, quotes, mixed scripts, untranslated strings, placeholders | v0.2 (CLI), v0.3 (build plugin) |
 | `KartuliDates` | Months and weekdays in the right case, relative time | v0.3 |

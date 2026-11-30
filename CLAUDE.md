@@ -45,6 +45,7 @@ Sources/KartuliCore       scripts, mixed-script words, Mtavruli/Khutsuri convers
 Sources/KartuliCasing     kartuliUppercased(georgian:), SwiftUI KartuliText + .georgianUppercasing(_:)
 Sources/KartuliTranslit   National romanization 2002, Georgian QWERTY layout fix
 Sources/KartuliNumbers    words (vigesimal), ordinals, Money, alphabetic numerals
+Sources/KartuliSearch     search keys, keyboard-layout queries, prefix + typos, ranking (v0.2)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps
 ```
@@ -66,4 +67,6 @@ docs/HANDOFF.md           status and next steps
   მემილიონე, მეორიმილიონე. Short: 1-ლი, მე-2, 21-ე (not მე-21), 101-ე.
 - Money: a zero part is omitted by default ("ხუთი ლარი", "ოცდაათი თეთრი"); `includeZeroMajor` / `includeZeroMinor`.
   Singular noun after a number (ხუთი ლარი).
+- Search (v0.2): without a dictionary თ/ტ ქ/კ ფ/პ ჩ/ჭ ც/წ both match; query letters = Georgian layout incl. Shift,
+  plus x=ხ g=ღ dj=ჯ y=ყ w=წ/ჭ; prefix on; typos 0/1/2 by length (1-3/4-7/8+); no Cyrillic; cases wait for v0.4.
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.
