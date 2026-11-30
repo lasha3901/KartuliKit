@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased (0.2.0)
-
-- `KartuliFormat`: prices „1 234.50 ₾“ (point before tetri, no-break space between thousands, sign after the number for ₾ $ €, whole amounts „5 ₾“), Georgian phone numbers (mobile „+995 555 12 34 56“, landline „+995 32 2 12 34 56“, local forms; accepts +995/00995, spaces, dashes, brackets; output never has dashes).
+## 0.3.0 - unreleased
 
 - `KartuliDates`: month forms (-ის, -ს, -ში, -მდე, -დან) and weekday forms (-ის, -ს, -ობით, -მდე, -დან), „2026 წლის 30 ნოემბერი“ (and „30 ნოემბერი, 2026“), 24-hour time „09:05“, relative time („5 წუთის წინ“, „გუშინ“, „2 წელიწადში“), durations („1 საათი, 5 წუთი და 30 წამი“, „1 სთ 5 წთ 30 წმ“). Works on Linux.
+- `KartuliFormat`: prices „1 234.50 ₾“ (point before tetri, no-break space between thousands, sign after the number for ₾ $ €, whole amounts „5 ₾“), Georgian phone numbers (mobile „+995 555 12 34 56“, landline „+995 32 2 12 34 56“, local forms; accepts +995/00995, spaces, dashes, brackets; output never has dashes).
+- `KartuliLintPlugin` (build plugin): runs `kartuli-lint` on a target's `.xcstrings` and `ka.lproj/*.strings` in SwiftPM and Xcode builds; warnings and errors show in Xcode, placeholder errors fail the build. Reads `.kartuli-lint.json` from the target folder or the package / project root.
+- `KartuliLintCommand` (command plugin): `swift package kartuli-lint [options] [paths]`.
+- `kartuli-lint --stamp <path>`: writes a file when there are no errors (used by the build plugin).
+
+## 0.2.0 - unreleased
 
 - `KartuliSearch`: search keys, Georgian keyboard layout and informal habits (x, g, dj, y, w), prefix and typo-tolerant matching, ranked `kartuliSearch`.
 - `KartuliLint` and the `kartuli-lint` CLI: checks Georgian translations in `.xcstrings` and `<language>.lproj/*.strings` (glossary with stems like `ავარი*`, quotes, mixed scripts, untranslated strings, placeholders as errors, em dash opt-in). Glossary in JSON or YAML, `.kartuli-lint.json` configuration, small opt-in built-in glossary. Output in Xcode's format or JSON.

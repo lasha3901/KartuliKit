@@ -95,3 +95,12 @@ very general pairs approved by Lasha: დასეივება → შენ�
 - **L6.** Only `placeholders` is an error; every level can be changed in `.kartuli-lint.json`.
 - **L7.** Foundation is allowed in KartuliLint.
 - **L8.** Each project brings its own glossary; a small opt-in built-in glossary of very general pairs (above).
+
+## Build plugin (v0.3) / build plugin
+
+- `KartuliLintPlugin` (build tool plugin): one command per target over its `.xcstrings` and `ka.lproj/*.strings`,
+  with `--stamp` as output, so it reruns only when a localization file or `.kartuli-lint.json` changes.
+  Config: `.kartuli-lint.json` in the target folder, else the package root (Xcode: the project folder).
+- `KartuliLintCommand`: `swift package kartuli-lint [options] [paths]`, whole package by default.
+- `Examples/LintPluginSample` is built in CI on macOS and Linux; the build must show the glossary warning.
+
