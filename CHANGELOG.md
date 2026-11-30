@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased (0.1.0)
+## 0.1.0 - 2026-11-30
+
+First experimental release. The API can change before 1.0.
+პირველი ექსპერიმენტული ვერსია. 1.0-მდე API შეიძლება შეიცვალოს.
 
 - `KartuliCore`: script detection, mixed-script words, Mtavruli/Khutsuri → Mkhedruli, normalization.
 - `KartuliCasing`: `kartuliUppercased(georgian:)` (Mtavruli by default, `.preserve` keeps Mkhedruli), SwiftUI `KartuliText` and `.georgianUppercasing(_:)`.
