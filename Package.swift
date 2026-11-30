@@ -90,7 +90,7 @@ let package = Package(
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers", "KartuliTestSupport"]),
         .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch"]),
         .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography"]),
-        .testTarget(name: "KartuliDatesTests", dependencies: ["KartuliDates"]),
+        .testTarget(name: "KartuliDatesTests", dependencies: ["KartuliDates", "KartuliTestSupport"]),
         .testTarget(name: "KartuliFormatTests", dependencies: ["KartuliFormat"]),
         .testTarget(name: "KartuliGrammarTests", dependencies: ["KartuliGrammar"]),
         .testTarget(name: "KartuliLintTests", dependencies: ["KartuliLint"]),

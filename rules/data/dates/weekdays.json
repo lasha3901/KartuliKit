@@ -1,0 +1,16 @@
+{
+  "description": {
+    "en": "Weekday names, Sunday first (as in Apple's Calendar), in the forms an app needs. Weekdays have no -ში form.",
+    "ka": "კვირის დღეები, კვირიდან (როგორც Apple-ის Calendar-ში), იმ ფორმებში, რაც აპს სჭირდება. -ში ფორმა არ აქვს."
+  },
+  "source": "Lasha 2026-11-30 (D3)",
+  "weekdays": [
+    {"id": "sunday", "nominative": "კვირა", "genitive": "კვირის", "dative": "კვირას", "recurring": "კვირაობით", "until": "კვირამდე", "from": "კვირიდან"},
+    {"id": "monday", "nominative": "ორშაბათი", "genitive": "ორშაბათის", "dative": "ორშაბათს", "recurring": "ორშაბათობით", "until": "ორშაბათამდე", "from": "ორშაბათიდან"},
+    {"id": "tuesday", "nominative": "სამშაბათი", "genitive": "სამშაბათის", "dative": "სამშაბათს", "recurring": "სამშაბათობით", "until": "სამშაბათამდე", "from": "სამშაბათიდან"},
+    {"id": "wednesday", "nominative": "ოთხშაბათი", "genitive": "ოთხშაბათის", "dative": "ოთხშაბათს", "recurring": "ოთხშაბათობით", "until": "ოთხშაბათამდე", "from": "ოთხშაბათიდან"},
+    {"id": "thursday", "nominative": "ხუთშაბათი", "genitive": "ხუთშაბათის", "dative": "ხუთშაბათს", "recurring": "ხუთშაბათობით", "until": "ხუთშაბათამდე", "from": "ხუთშაბათიდან"},
+    {"id": "friday", "nominative": "პარასკევი", "genitive": "პარასკევის", "dative": "პარასკევს", "recurring": "პარასკევობით", "until": "პარასკევამდე", "from": "პარასკევიდან"},
+    {"id": "saturday", "nominative": "შაბათი", "genitive": "შაბათის", "dative": "შაბათს", "recurring": "შაბათობით", "until": "შაბათამდე", "from": "შაბათიდან"}
+  ]
+}

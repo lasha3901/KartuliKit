@@ -1,0 +1,50 @@
+{
+  "function": "monthName",
+  "description": {
+    "en": "Month name (input: january ... december) in options.form: nominative, genitive (-ის), dative (-ს), inside (-ში), until (-მდე), from (-დან).",
+    "ka": "თვის სახელი (input: january ... december) options.form ფორმაში: nominative, genitive (-ის), dative (-ს), inside (-ში), until (-მდე), from (-დან)."
+  },
+  "source": "Lasha 2026-11-30 (D1-D6)",
+  "cases": [
+    {"input": "january", "options": {"form": "nominative"}, "expected": "იანვარი"},
+    {"input": "january", "options": {"form": "genitive"}, "expected": "იანვრის"},
+    {"input": "january", "options": {"form": "dative"}, "expected": "იანვარს"},
+    {"input": "january", "options": {"form": "inside"}, "expected": "იანვარში"},
+    {"input": "january", "options": {"form": "until"}, "expected": "იანვრამდე"},
+    {"input": "january", "options": {"form": "from"}, "expected": "იანვრიდან"},
+
+    {"input": "february", "options": {"form": "nominative"}, "expected": "თებერვალი"},
+    {"input": "february", "options": {"form": "genitive"}, "expected": "თებერვლის"},
+    {"input": "february", "options": {"form": "dative"}, "expected": "თებერვალს"},
+    {"input": "february", "options": {"form": "inside"}, "expected": "თებერვალში"},
+    {"input": "february", "options": {"form": "until"}, "expected": "თებერვლამდე"},
+    {"input": "february", "options": {"form": "from"}, "expected": "თებერვლიდან"},
+
+    {"input": "august", "options": {"form": "nominative"}, "expected": "აგვისტო"},
+    {"input": "august", "options": {"form": "genitive"}, "expected": "აგვისტოს"},
+    {"input": "august", "options": {"form": "dative"}, "expected": "აგვისტოს"},
+    {"input": "august", "options": {"form": "inside"}, "expected": "აგვისტოში"},
+    {"input": "august", "options": {"form": "until"}, "expected": "აგვისტომდე"},
+    {"input": "august", "options": {"form": "from"}, "expected": "აგვისტოდან"},
+
+    {"input": "november", "options": {"form": "nominative"}, "expected": "ნოემბერი"},
+    {"input": "november", "options": {"form": "genitive"}, "expected": "ნოემბრის"},
+    {"input": "november", "options": {"form": "dative"}, "expected": "ნოემბერს"},
+    {"input": "november", "options": {"form": "inside"}, "expected": "ნოემბერში"},
+    {"input": "november", "options": {"form": "until"}, "expected": "ნოემბრამდე"},
+    {"input": "november", "options": {"form": "from"}, "expected": "ნოემბრიდან"},
+
+    {"input": "january", "options": {"form": "nominative"}, "expected": "იანვარი"},
+    {"input": "february", "options": {"form": "nominative"}, "expected": "თებერვალი"},
+    {"input": "march", "options": {"form": "nominative"}, "expected": "მარტი"},
+    {"input": "april", "options": {"form": "nominative"}, "expected": "აპრილი"},
+    {"input": "may", "options": {"form": "nominative"}, "expected": "მაისი"},
+    {"input": "june", "options": {"form": "nominative"}, "expected": "ივნისი"},
+    {"input": "july", "options": {"form": "nominative"}, "expected": "ივლისი"},
+    {"input": "august", "options": {"form": "nominative"}, "expected": "აგვისტო"},
+    {"input": "september", "options": {"form": "nominative"}, "expected": "სექტემბერი"},
+    {"input": "october", "options": {"form": "nominative"}, "expected": "ოქტომბერი"},
+    {"input": "november", "options": {"form": "nominative"}, "expected": "ნოემბერი"},
+    {"input": "december", "options": {"form": "nominative"}, "expected": "დეკემბერი"}
+  ]
+}

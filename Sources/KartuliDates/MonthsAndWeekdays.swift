@@ -44,7 +44,9 @@ public enum KartuliMonth: Int, Sendable, Hashable, CaseIterable {
     }
 
     // nominative, -ის, -ს, -ში, -მდე, -დან
-    private static let table: [(String, String, String, String, String, String)] = [
+    // Shared source: `rules/data/dates/months.json`; a test compares them.
+    // საერთო წყარო: `rules/data/dates/months.json`; ტესტი ადარებს.
+    static let table: [(String, String, String, String, String, String)] = [
         ("იანვარი", "იანვრის", "იანვარს", "იანვარში", "იანვრამდე", "იანვრიდან"),
         ("თებერვალი", "თებერვლის", "თებერვალს", "თებერვალში", "თებერვლამდე", "თებერვლიდან"),
         ("მარტი", "მარტის", "მარტს", "მარტში", "მარტამდე", "მარტიდან"),
@@ -103,7 +105,9 @@ public enum KartuliWeekday: Int, Sendable, Hashable, CaseIterable {
     }
 
     // nominative, -ის, -ს, -ობით, -მდე, -დან
-    private static let table: [(String, String, String, String, String, String)] = [
+    // Shared source: `rules/data/dates/weekdays.json`; a test compares them.
+    // საერთო წყარო: `rules/data/dates/weekdays.json`; ტესტი ადარებს.
+    static let table: [(String, String, String, String, String, String)] = [
         ("კვირა", "კვირის", "კვირას", "კვირაობით", "კვირამდე", "კვირიდან"),
         ("ორშაბათი", "ორშაბათის", "ორშაბათს", "ორშაბათობით", "ორშაბათამდე", "ორშაბათიდან"),
         ("სამშაბათი", "სამშაბათის", "სამშაბათს", "სამშაბათობით", "სამშაბათამდე", "სამშაბათიდან"),

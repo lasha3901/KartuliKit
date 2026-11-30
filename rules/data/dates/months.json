@@ -1,0 +1,21 @@
+{
+  "description": {
+    "en": "Month names, January first, in the forms an app needs. Vowel-losing stems are listed, never guessed.",
+    "ka": "თვეების სახელები, იანვრიდან, იმ ფორმებში, რაც აპს სჭირდება. ხმოვანდაკარგული ფუძეები ჩამოწერილია და არა გამოცნობილი."
+  },
+  "source": "Lasha 2026-11-30 (D2)",
+  "months": [
+    {"id": "january", "nominative": "იანვარი", "genitive": "იანვრის", "dative": "იანვარს", "inside": "იანვარში", "until": "იანვრამდე", "from": "იანვრიდან"},
+    {"id": "february", "nominative": "თებერვალი", "genitive": "თებერვლის", "dative": "თებერვალს", "inside": "თებერვალში", "until": "თებერვლამდე", "from": "თებერვლიდან"},
+    {"id": "march", "nominative": "მარტი", "genitive": "მარტის", "dative": "მარტს", "inside": "მარტში", "until": "მარტამდე", "from": "მარტიდან"},
+    {"id": "april", "nominative": "აპრილი", "genitive": "აპრილის", "dative": "აპრილს", "inside": "აპრილში", "until": "აპრილამდე", "from": "აპრილიდან"},
+    {"id": "may", "nominative": "მაისი", "genitive": "მაისის", "dative": "მაისს", "inside": "მაისში", "until": "მაისამდე", "from": "მაისიდან"},
+    {"id": "june", "nominative": "ივნისი", "genitive": "ივნისის", "dative": "ივნისს", "inside": "ივნისში", "until": "ივნისამდე", "from": "ივნისიდან"},
+    {"id": "july", "nominative": "ივლისი", "genitive": "ივლისის", "dative": "ივლისს", "inside": "ივლისში", "until": "ივლისამდე", "from": "ივლისიდან"},
+    {"id": "august", "nominative": "აგვისტო", "genitive": "აგვისტოს", "dative": "აგვისტოს", "inside": "აგვისტოში", "until": "აგვისტომდე", "from": "აგვისტოდან"},
+    {"id": "september", "nominative": "სექტემბერი", "genitive": "სექტემბრის", "dative": "სექტემბერს", "inside": "სექტემბერში", "until": "სექტემბრამდე", "from": "სექტემბრიდან"},
+    {"id": "october", "nominative": "ოქტომბერი", "genitive": "ოქტომბრის", "dative": "ოქტომბერს", "inside": "ოქტომბერში", "until": "ოქტომბრამდე", "from": "ოქტომბრიდან"},
+    {"id": "november", "nominative": "ნოემბერი", "genitive": "ნოემბრის", "dative": "ნოემბერს", "inside": "ნოემბერში", "until": "ნოემბრამდე", "from": "ნოემბრიდან"},
+    {"id": "december", "nominative": "დეკემბერი", "genitive": "დეკემბრის", "dative": "დეკემბერს", "inside": "დეკემბერში", "until": "დეკემბრამდე", "from": "დეკემბრიდან"}
+  ]
+}

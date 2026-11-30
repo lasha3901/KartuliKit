@@ -1,0 +1,13 @@
+{
+  "function": "formatTime",
+  "description": {
+    "en": "input.date (local time in input.timeZone) as 24-hour time HH:mm, no AM/PM.",
+    "ka": "input.date (ადგილობრივი დრო input.timeZone-ში) 24-საათიანი დროით HH:mm, AM/PM-ის გარეშე."
+  },
+  "source": "Lasha 2026-11-30 (D1-D6)",
+  "cases": [
+    {"input": {"date": "2026-11-30 09:05", "timeZone": "Asia/Tbilisi"}, "expected": "09:05"},
+    {"input": {"date": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "14:30"},
+    {"input": {"date": "2026-11-30 00:00", "timeZone": "Asia/Tbilisi"}, "expected": "00:00"}
+  ]
+}

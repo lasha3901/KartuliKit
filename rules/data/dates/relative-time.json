@@ -1,0 +1,46 @@
+{
+  "description": {
+    "en": "Words for relative time. A number phrase is '<number> <past> წინ' or '<number> <future>'. Under 24 hours minutes and hours count; from 24 hours calendar days; 3-6 days are days, 7+ days are weeks (days / 7); then months, then years.",
+    "ka": "ფარდობითი დროის სიტყვები. რიცხვიანი ფრაზა: '<რიცხვი> <past> წინ' ან '<რიცხვი> <future>'. 24 საათამდე წუთები და საათები ითვლება; 24 საათიდან კალენდარული დღეები; 3-6 დღე - დღეები, 7+ დღე - კვირები (დღეები / 7); მერე თვეები, მერე წლები."
+  },
+  "source": "Lasha 2026-11-30 (D4)",
+  "ago": "წინ",
+  "underAMinute": {
+    "past": "ახლახან",
+    "future": "ახლავე"
+  },
+  "oneDay": {
+    "past": "გუშინ",
+    "future": "ხვალ"
+  },
+  "twoDays": {
+    "past": "გუშინწინ",
+    "future": "ზეგ"
+  },
+  "units": {
+    "minute": {
+      "past": "წუთის",
+      "future": "წუთში"
+    },
+    "hour": {
+      "past": "საათის",
+      "future": "საათში"
+    },
+    "day": {
+      "past": "დღის",
+      "future": "დღეში"
+    },
+    "week": {
+      "past": "კვირის",
+      "future": "კვირაში"
+    },
+    "month": {
+      "past": "თვის",
+      "future": "თვეში"
+    },
+    "year": {
+      "past": "წლის",
+      "future": "წელიწადში"
+    }
+  }
+}

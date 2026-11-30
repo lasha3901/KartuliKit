@@ -31,6 +31,14 @@ rules/
 | `tests/numbers/ordinal-short.json` | `kartuliOrdinalShort` |
 | `tests/numbers/money-words.json` | `Money.kartuliWords(includeZeroMajor:includeZeroMinor:)` |
 | `tests/numbers/alphabetic-numeral.json` | `georgianAlphabeticNumeral(_:)` |
+| `data/dates/months.json` | `KartuliMonth.table` |
+| `data/dates/weekdays.json` | `KartuliWeekday.table` |
+| `data/dates/relative-time.json` | `RelativeWords` |
+| `data/dates/duration.json` | `DurationUnits` |
+| `tests/dates/month-name.json`, `weekday-name.json` | `KartuliMonth.name(_:)`, `KartuliWeekday.name(_:)` |
+| `tests/dates/format-date.json`, `format-time.json` | `kartuliFormatted(_:includesTime:timeZone:)`, `kartuliTime(timeZone:)` |
+| `tests/dates/relative-time.json` | `kartuliRelative(to:numbers:timeZone:)` |
+| `tests/dates/duration.json` | `kartuliDuration(seconds:style:)` |
 
 ## Test case files / ტესტების ფაილები
 
@@ -51,6 +59,8 @@ rules/
   ენაზე დამოუკიდებელი სახელი; თითოეული ვერსია მას თავის API-ს უკავშირებს.
 - `input`, `expected` - any JSON value (usually a string or a number). / ნებისმიერი JSON მნიშვნელობა.
 - `options` - optional; names and values are listed in `description`. / არასავალდებულო; სახელები `description`-შია.
+- Dates and times are local times `"yyyy-MM-dd HH:mm[:ss]"` with an IANA `timeZone` (`Asia/Tbilisi`).
+  თარიღები ადგილობრივი დროა `"yyyy-MM-dd HH:mm[:ss]"` IANA `timeZone`-ით (`Asia/Tbilisi`).
 - `provisional: true` - ⚠️ not yet verified by Lasha. / ⚠️ ლაშას ჯერ არ გადაუმოწმებია.
 - `note` - for people only. / მხოლოდ ადამიანებისთვის.
 
