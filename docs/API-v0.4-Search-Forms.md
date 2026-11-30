@@ -39,3 +39,7 @@ G8 answer: built on the confirmed Grammar rules (G1-G6), not a free-form stemmer
 - **S3.** Latin queries: should „tbilisshi“ (romanized) also use word forms?
   Recommendation: yes, the same endings in National System romanization.
 - **S4.** Does the plural (ფაილებში → ფაილ) belong here too? Recommendation: yes.
+
+## Answers / პასუხები (Lasha, 2026-11-30)
+
+- S1: on by default („იყოს ჩართული“).
