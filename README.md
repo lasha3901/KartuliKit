@@ -42,7 +42,7 @@ targets: [
 | `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1, in progress |
 | `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), keyboard layout, prefix and typo-tolerant matching | v0.2, in progress |
 | `KartuliTypography` | „Quotes“, word count, issues for the linter | v0.2, in progress |
-| `kartuli-lint` | CLI for `.xcstrings` / `.strings` / `.json`: glossary, em dash, quotes, mixed scripts, untranslated strings, placeholders | v0.2 (CLI), v0.3 (build plugin) |
+| `KartuliLint`, `kartuli-lint` | Checks `.xcstrings` / `.strings`: glossary, quotes, mixed scripts, untranslated strings, placeholders, em dash (opt-in) | v0.2 (CLI), v0.3 (build plugin) |
 | `KartuliDates` | Months and weekdays in the right case, relative time | v0.3 |
 | `KartuliFormat` | Phone numbers (+995), prices in lari (₾) | v0.3 |
 | `KartuliGrammar` | Number + noun, basic cases, postpositions with stem changes | v0.4 |
@@ -97,6 +97,21 @@ import KartuliNumbers
 Money(5, 30, .lari).kartuliWords()                       // "ხუთი ლარი და ოცდაათი თეთრი"
 2026.georgianAlphabeticNumeral()                         // "ცკვ"
 ```
+
+### Checking translations: kartuli-lint
+
+```sh
+swift run kartuli-lint Resources/ --builtin-glossary
+```
+
+```
+Resources/ka.lproj/Localizable.strings:1: warning: [glossary] „დასეივება“ → „შენახვა“ (key: save)
+Resources/ka.lproj/Localizable.strings:2: error: [placeholders] placeholders differ: source %d, Georgian %@ (key: count)
+```
+
+Only placeholder mistakes are errors (they can crash the app); everything else is a warning.
+Configure rules, brand names and your glossary (JSON or YAML) in `.kartuli-lint.json`.
+See [docs/API-v0.2-Lint.md](docs/API-v0.2-Lint.md).
 
 ### Scripts
 
