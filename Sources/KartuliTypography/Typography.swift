@@ -1,5 +1,5 @@
-// Georgian quotes and dashes.
-// ქართული ბრჭყალები და ტირე.
+// Georgian quotes and word count.
+// ქართული ბრჭყალები და სიტყვების თვლა.
 //
 // Rules (Lasha, 2026-11-29) / წესები:
 // - Georgian quotes are „ (U+201E) and “ (U+201C); nested quotes use the same pair.
@@ -8,8 +8,8 @@
 //   "…", “…” და «…» სწორდება. '…' უცვლელი რჩება.
 // - Quotes around text with no Georgian letters stay unchanged; mixed text gets Georgian quotes.
 //   ბრჭყალები ტექსტის გარშემო, სადაც ქართული ასო არ არის, უცვლელია; შერეულ ტექსტს ქართული ბრჭყალი ეწერება.
-// - Georgian text uses a hyphen, not an em dash. Spacing is not changed: this is not a grammar tool.
-//   ქართულში იწერება დეფისი და არა em dash. ჰარებს არ ვცვლით: ეს გრამატიკის ინსტრუმენტი არ არის.
+// - Dashes, spacing and punctuation are left as they are: this is not a grammar tool.
+//   ტირე, ჰარები და პუნქტუაცია უცვლელია: ეს გრამატიკის ინსტრუმენტი არ არის.
 
 import KartuliCore
 
@@ -93,53 +93,36 @@ extension StringProtocol {
         "\u{201E}" + self + "\u{201C}"
     }
 
-    /// All Georgian typography issues in the string: quotes and dashes.
+    /// All Georgian quote issues in the string.
     ///
-    /// სტრიქონის ყველა ქართული ტიპოგრაფიული შეცდომა: ბრჭყალები და ტირე.
+    /// სტრიქონში ბრჭყალების ყველა ქართული შეცდომა.
     ///
     /// ```swift
-    /// "ფილმი \"მამა\" — 1964".kartuliTypographyIssues.map(\.kind)
-    /// // [.nonGeorgianQuotes, .nonGeorgianQuotes, .emDash]
+    /// "ფილმი \"მამა\"".kartuliTypographyIssues.map(\.kind)
+    /// // [.nonGeorgianQuotes, .nonGeorgianQuotes]
     /// ```
     public var kartuliTypographyIssues: [TypographyIssue] {
-        let characters = Array(self)
-        var issues = QuoteScan(characters).issues
-        guard containsGeorgian else { return issues.filter { $0.kind != .unbalancedQuote } }
-        for (offset, character) in characters.enumerated() {
-            switch character {
-            case "\u{2014}": issues.append(TypographyIssue(kind: .emDash, offset: offset, found: character, suggestion: "-"))
-            case "\u{2013}": issues.append(TypographyIssue(kind: .enDash, offset: offset, found: character, suggestion: "-"))
-            default: break
-            }
-        }
-        return issues.sorted { $0.offset < $1.offset }
+        let issues = QuoteScan(Array(self)).issues
+        // Unbalanced quotes matter only in Georgian strings. / წყვილის გარეშე ბრჭყალი მხოლოდ ქართულ სტრიქონში.
+        return containsGeorgian ? issues : issues.filter { $0.kind != .unbalancedQuote }
     }
 
-    /// Fixes Georgian typography. Dashes are fixed only in strings that contain Georgian.
+    /// Fixes Georgian typography: quotes. Dashes, spacing and punctuation are left as they are.
     ///
-    /// ასწორებს ქართულ ტიპოგრაფიას. ტირე მხოლოდ იმ სტრიქონებში სწორდება, სადაც ქართული ტექსტია.
+    /// ასწორებს ქართულ ტიპოგრაფიას: ბრჭყალებს. ტირე, ჰარები და პუნქტუაცია უცვლელია.
     ///
     /// ```swift
     /// "ფილმი \"ჯარისკაცის მამა\"".kartuliTypographyFixed()    // "ფილმი „ჯარისკაცის მამა“"
     /// "ღილაკი \"Save\"".kartuliTypographyFixed()             // unchanged / უცვლელი
-    /// "თბილისი — დედაქალაქი".kartuliTypographyFixed()        // "თბილისი - დედაქალაქი"
+    /// "თბილისი — დედაქალაქი".kartuliTypographyFixed()        // unchanged / უცვლელი
     /// ```
     public func kartuliTypographyFixed(_ options: TypographyOptions = .default) -> String {
         let characters = Array(self)
         let quotes = options.contains(.quotes) ? QuoteScan(characters).replacements : [:]
-        let fixDashes = containsGeorgian
         var result = ""
         result.reserveCapacity(utf8.count)
         for (offset, character) in characters.enumerated() {
-            if let replacement = quotes[offset] {
-                result.append(replacement)
-            } else if fixDashes, character == "\u{2014}", options.contains(.emDash) {
-                result.append("-")
-            } else if fixDashes, character == "\u{2013}", options.contains(.enDash) {
-                result.append("-")
-            } else {
-                result.append(character)
-            }
+            result.append(quotes[offset] ?? character)
         }
         return result
     }

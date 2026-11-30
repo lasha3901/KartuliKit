@@ -12,10 +12,6 @@ public struct TypographyIssue: Sendable, Hashable {
         case nonGeorgianQuotes
         /// A quote without its pair. / ბრჭყალი წყვილის გარეშე.
         case unbalancedQuote
-        /// An em dash `—`; Georgian text uses a hyphen `-`. / em dash `—`; ქართულში იწერება დეფისი `-`.
-        case emDash
-        /// An en dash `–`. / en dash `–`.
-        case enDash
     }
 
     /// The kind of issue. / შეცდომის სახე.
@@ -46,12 +42,7 @@ public struct TypographyOptions: OptionSet, Sendable, Hashable {
 
     /// "…", “…”, «…» around Georgian text → „…“. / ქართული ტექსტის ბრჭყალები → „…“.
     public static let quotes = TypographyOptions(rawValue: 1 << 0)
-    /// Em dash `—` → hyphen `-`. / em dash `—` → დეფისი `-`.
-    public static let emDash = TypographyOptions(rawValue: 1 << 1)
-    /// En dash `–` → hyphen `-`. ⚠️ Provisional, to be confirmed.
-    /// en dash `–` → დეფისი `-`. ⚠️ წინასწარია, დასადასტურებელი.
-    public static let enDash = TypographyOptions(rawValue: 1 << 2)
 
     /// All fixes. / ყველა გასწორება.
-    public static let `default`: TypographyOptions = [.quotes, .emDash, .enDash]
+    public static let `default`: TypographyOptions = [.quotes]
 }

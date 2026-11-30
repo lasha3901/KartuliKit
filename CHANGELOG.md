@@ -2,7 +2,7 @@
 
 ## Unreleased (0.2.0)
 
-- `KartuliTypography`: Georgian quotes „…“ (fixes "…", “…”, «…» around Georgian text), em dash → hyphen, en dash → hyphen (provisional), word count, `TypographyIssue` for `kartuli-lint`.
+- `KartuliTypography`: Georgian quotes „…“ (fixes "…", “…”, «…» around Georgian text), word count, `TypographyIssue` for `kartuli-lint`.
 
 ## 0.1.0 - 2026-11-30
 

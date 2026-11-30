@@ -1,6 +1,6 @@
 # KartuliTypography v0.2 - API design / API დიზაინი
 
-Status: **implemented** (en dash rule provisional) / სტატუსი: **დაწერილია** (en dash - წინასწარი)
+Status: **implemented** / სტატუსი: **დაწერილია**
 
 Goal: check and fix Georgian typography in UI strings - quotes, hyphen/dash, word count - and report issues in a form
 that `kartuli-lint` (v0.2) can reuse.
@@ -83,8 +83,8 @@ public struct TypographyOptions: OptionSet { static let quotes, dashes; static l
   mixed text gets Georgian quotes. / არაქართული შიგთავსი უცვლელი, შერეულს ქართული ბრჭყალი.
 - **Q5, Q10.** Not a grammar or spelling tool. Only Georgian-specific rules; nothing about spacing or punctuation
   that is the same as in English. / ეს არ არის გრამატიკის ინსტრუმენტი, მხოლოდ ქართულთან დაკავშირებული წესები.
-- **Q6-Q8.** Em dash `—` → hyphen `-` (project rule). ⚠️ En dash `–` → hyphen too, provisional (option `.enDash`).
-  Spacing is never changed. / em dash → დეფისი; en dash - წინასწარი; ჰარებს არ ვცვლით.
+- **Q6-Q8.** Dashes are left as they are: if the original text has an em dash, it stays. (The "no em dash" rule is
+  for text we write, not something to fix in others' text.) / ტირე უცვლელია: თუ ორიგინალში em dash არის, რჩება.
 - **Q9.** Word count as in English: whitespace separates words, a hyphen does not, a number in digits is one word.
 
 ## Implemented API / დაწერილი API
@@ -96,9 +96,8 @@ extension StringProtocol {
     func kartuliTypographyFixed(_ options: TypographyOptions = .default) -> String
     var kartuliWordCount: Int
 }
-public struct TypographyIssue { kind (.nonGeorgianQuotes, .unbalancedQuote, .emDash, .enDash), offset, found, suggestion }
-public struct TypographyOptions: OptionSet { .quotes, .emDash, .enDash; .default = all }
+public struct TypographyIssue { kind (.nonGeorgianQuotes, .unbalancedQuote), offset, found, suggestion }
+public struct TypographyOptions: OptionSet { .quotes; .default = [.quotes] }
 ```
 
-Dashes are fixed only in strings that contain Georgian. Issue offsets count `Character`s.
-ტირე სწორდება მხოლოდ სტრიქონებში, სადაც ქართული ტექსტია.
+Issue offsets count `Character`s. / შეცდომის პოზიცია `Character`-ებში ითვლება.

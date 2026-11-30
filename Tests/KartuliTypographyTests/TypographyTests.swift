@@ -64,38 +64,28 @@ struct QuoteTests {
 
     @Test("Quote fixes can be turned off / ბრჭყალების გასწორება ითიშება")
     func optionOff() {
-        #expect("\"თბილისი\" — დედაქალაქი".kartuliTypographyFixed([.emDash]) == "\"თბილისი\" - დედაქალაქი")
+        #expect("\"თბილისი\"".kartuliTypographyFixed([]) == "\"თბილისი\"")
     }
 }
 
-@Suite("Dashes / ტირე")
+@Suite("Dashes are left as they are / ტირე უცვლელია")
 struct DashTests {
-    @Test("Em dash → hyphen, spacing unchanged / em dash → დეფისი, ჰარები უცვლელი")
-    func emDash() {
-        #expect("თბილისი — საქართველოს დედაქალაქი".kartuliTypographyFixed() == "თბილისი - საქართველოს დედაქალაქი")
-        #expect("თბილისი—დედაქალაქი".kartuliTypographyFixed() == "თბილისი-დედაქალაქი")
-    }
-
-    // ⚠️ Provisional: en dash rule to be confirmed. / ⚠️ წინასწარი: en dash-ის წესი დასადასტურებელია.
-    @Test("En dash → hyphen / en dash → დეფისი")
-    func enDash() {
-        #expect("2020–2026 წლები".kartuliTypographyFixed() == "2020-2026 წლები")
-        #expect("2020–2026 წლები".kartuliTypographyFixed([.quotes, .emDash]) == "2020–2026 წლები")
-    }
-
-    @Test("Hyphens and non-Georgian strings stay / დეფისი და არაქართული სტრიქონები რჩება")
-    func unchanged() {
-        #expect("iPhone-ის ეკრანი, მე-5 კლასი".kartuliTypographyFixed() == "iPhone-ის ეკრანი, მე-5 კლასი")
-        #expect("Tbilisi — the capital".kartuliTypographyFixed() == "Tbilisi — the capital")
+    @Test("Em dash, en dash and hyphen stay / em dash, en dash და დეფისი რჩება", arguments: [
+        "თბილისი — საქართველოს დედაქალაქი",
+        "2020–2026 წლები",
+        "iPhone-ის ეკრანი, მე-5 კლასი",
+    ])
+    func unchanged(text: String) {
+        #expect(text.kartuliTypographyFixed() == text)
+        #expect(text.kartuliTypographyIssues.isEmpty)
     }
 
     @Test("Issues list / შეცდომების სია")
     func issues() {
         let issues = "ფილმი \"მამა\" — 1964".kartuliTypographyIssues
-        #expect(issues.map(\.kind) == [.nonGeorgianQuotes, .nonGeorgianQuotes, .emDash])
-        #expect(issues.map(\.offset) == [6, 11, 13])
-        #expect(issues.map(\.suggestion) == ["„", "“", "-"])
-        #expect("Tbilisi — the capital".kartuliTypographyIssues.isEmpty)
+        #expect(issues.map(\.kind) == [.nonGeorgianQuotes, .nonGeorgianQuotes])
+        #expect(issues.map(\.offset) == [6, 11])
+        #expect(issues.map(\.suggestion) == ["„", "“"])
     }
 }
 

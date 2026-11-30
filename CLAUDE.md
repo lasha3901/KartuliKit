@@ -68,6 +68,7 @@ docs/HANDOFF.md           status and next steps
 - Money: a zero part is omitted by default ("ხუთი ლარი", "ოცდაათი თეთრი"); `includeZeroMajor` / `includeZeroMinor`.
   Singular noun after a number (ხუთი ლარი).
 - Typography (v0.2): quotes „ “ also nested; fix "…" “…” «…» only if the content has Georgian; '…' untouched;
-  em dash → `-` (en dash too, ⚠️ provisional); never change spacing. Not a grammar tool: only Georgian-specific rules.
+  dashes are never changed (an em dash in original text stays); never change spacing. Not a grammar tool:
+  only Georgian-specific rules. The "no em dash" rule is for text we write ourselves.
   Word count as in English (hyphen joins, digits = one word).
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.
