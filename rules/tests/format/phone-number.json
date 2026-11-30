@@ -1,0 +1,37 @@
+{
+  "function": "phoneNumber",
+  "description": {
+    "en": "Read input as a Georgian phone number. expected null: rejected. Otherwise expected lists fields to check (only those given): nationalNumber (9 digits), kind (mobile/landline), areaCode (null for mobiles), international, local, e164. Input may have +995, 995, 00995, spaces, no-break spaces, dashes, brackets, dots; output never has dashes.",
+    "ka": "input-ის წაკითხვა ქართულ ტელეფონის ნომრად. expected null: უარყოფილია. სხვა შემთხვევაში expected-ში შესამოწმებელი ველებია (მხოლოდ მოცემული): nationalNumber (9 ციფრი), kind (mobile/landline), areaCode (მობილურს null), international, local, e164. input-ში შეიძლება იყოს +995, 995, 00995, ჰარები, უწყვეტი ჰარები, ტირეები, ფრჩხილები, წერტილები; გამოსავალში ტირე არასდროს არის."
+  },
+  "source": "Lasha 2026-11-30 (F1-F5)",
+  "cases": [
+    {"input": "555123456", "expected": {"nationalNumber": "555123456", "kind": "mobile", "areaCode": null, "international": "+995 555 12 34 56", "local": "555 12 34 56", "e164": "+995555123456"}, "note": "mobile"},
+    {"input": "0322123456", "expected": {"nationalNumber": "322123456", "kind": "landline", "areaCode": "32", "international": "+995 32 2 12 34 56", "local": "032 2 12 34 56", "e164": "+995322123456"}, "note": "Tbilisi landline"},
+    {"input": "422 27 12 34", "expected": {"nationalNumber": "422271234", "kind": "landline", "areaCode": "422", "international": "+995 422 27 12 34", "local": "0422 27 12 34", "e164": "+995422271234"}, "note": "regional landline"},
+
+    {"input": "555 12 34 56", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "+995555123456", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "+995 555 12 34 56", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "995555123456", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "00995 555 12 34 56", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "(555) 12-34-56", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "555.12.34.56", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "+995-555-12-34-56", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "555\u00a012\u00a034\u00a056", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "555-12-34-56", "expected": {"nationalNumber": "555123456", "international": "+995 555 12 34 56", "local": "555 12 34 56"}},
+    {"input": "322123456", "expected": {"nationalNumber": "322123456"}},
+    {"input": "+995 32 2 12 34 56", "expected": {"nationalNumber": "322123456"}},
+
+    {"input": "", "expected": null},
+    {"input": "55512345", "expected": null},
+    {"input": "5551234567", "expected": null},
+    {"input": "555 12 34 5a", "expected": null},
+    {"input": "+1 555 123 4567", "expected": null},
+    {"input": "+995 755 12 34 56", "expected": null},
+    {"input": "1234567890", "expected": null},
+    {"input": "+995 555 12 34 5", "expected": null},
+    {"input": "55+5123456", "expected": null},
+    {"input": "+00995555123456", "expected": null}
+  ]
+}

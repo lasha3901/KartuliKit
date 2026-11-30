@@ -39,6 +39,11 @@ rules/
 | `tests/dates/format-date.json`, `format-time.json` | `kartuliFormatted(_:includesTime:timeZone:)`, `kartuliTime(timeZone:)` |
 | `tests/dates/relative-time.json` | `kartuliRelative(to:numbers:timeZone:)` |
 | `tests/dates/duration.json` | `kartuliDuration(seconds:style:)` |
+| `data/format/price.json` | `Money.Currency.symbol` |
+| `data/format/phone-number.json` | `KartuliPhoneNumber.groups` |
+| `tests/format/price.json` | `Money.kartuliFormatted(alwaysShowsMinor:)` |
+| `tests/format/grouped.json` | `kartuliGrouped(_:)` |
+| `tests/format/phone-number.json` | `KartuliPhoneNumber(_:)`, `formatted(_:)`, `e164` |
 
 ## Test case files / ტესტების ფაილები
 

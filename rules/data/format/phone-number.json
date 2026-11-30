@@ -1,0 +1,19 @@
+{
+  "description": {
+    "en": "Georgian phone numbers: 9 national digits. Mobiles start with 5; landlines with 3 or 4 (area code 32 for Tbilisi, otherwise the first 3 digits). groups: digit counts joined with spaces; never dashes. Local landlines get a leading 0.",
+    "ka": "ქართული ტელეფონის ნომრები: 9 ციფრი. მობილური 5-ით იწყება; სტაციონარული 3-ით ან 4-ით (თბილისის კოდი 32, სხვაგან პირველი 3 ციფრი). groups: ციფრების რაოდენობა, ჰარით გაყოფილი; ტირე არასდროს. ადგილობრივ სტაციონარულს წინ 0 ემატება."
+  },
+  "source": "Lasha 2026-11-30 (F3-F5)",
+  "countryCode": "995",
+  "nationalDigits": 9,
+  "mobileFirstDigits": ["5"],
+  "landlineFirstDigits": ["3", "4"],
+  "twoDigitAreaCodes": ["32"],
+  "localLandlinePrefix": "0",
+  "groups": {
+    "mobile": [3, 2, 2, 2],
+    "landlineTwoDigitArea": [2, 1, 2, 2, 2],
+    "landlineThreeDigitArea": [3, 2, 2, 2]
+  },
+  "acceptedSeparators": [" ", " ", "(", ")", ".", "-"]
+}

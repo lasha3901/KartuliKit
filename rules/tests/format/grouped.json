@@ -1,0 +1,14 @@
+{
+  "function": "groupDigits",
+  "description": {
+    "en": "input (integer) with thousands separated by a no-break space (U+00A0).",
+    "ka": "input (მთელი რიცხვი) ათასებით, უწყვეტი ჰარით (U+00A0) გაყოფილი."
+  },
+  "source": "Lasha 2026-11-30 (F1-F5)",
+  "cases": [
+    {"input": 0, "expected": "0"},
+    {"input": 999, "expected": "999"},
+    {"input": 1000, "expected": "1\u00a0000"},
+    {"input": -1234567, "expected": "-1\u00a0234\u00a0567"}
+  ]
+}

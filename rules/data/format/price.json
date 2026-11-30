@@ -1,0 +1,17 @@
+{
+  "description": {
+    "en": "How prices are written: point before the minor part, no-break space between thousands and before the sign, the sign after the number for every currency.",
+    "ka": "როგორ იწერება ფასი: წვრილი ნაწილის წინ წერტილი, ათასებს შორის და ნიშნის წინ უწყვეტი ჰარი, ნიშანი რიცხვის შემდეგ ყველა ვალუტაში."
+  },
+  "source": "Lasha 2026-11-30 (F1, F2)",
+  "decimalSeparator": ".",
+  "groupSeparator": " ",
+  "groupSize": 3,
+  "symbolSeparator": " ",
+  "symbolPosition": "after",
+  "symbols": {
+    "lari": "₾",
+    "dollar": "$",
+    "euro": "€"
+  }
+}

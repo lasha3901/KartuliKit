@@ -83,17 +83,16 @@ public struct KartuliPhoneNumber: Sendable, Hashable, CustomStringConvertible {
     /// The number with spaces, never with dashes.
     /// ნომერი ჰარებით, ტირეების გარეშე.
     public func formatted(_ style: Style = .international) -> String {
-        let digits = Array(nationalNumber)
-        func group(_ range: Range<Int>) -> String { String(digits[range]) }
-        let body: String
-        switch (kind, areaCode?.count) {
-        case (.landline, 2?):
-            body = [group(0..<2), group(2..<3), group(3..<5), group(5..<7), group(7..<9)].joined(separator: " ")
-        case (.landline, _):
-            body = [group(0..<3), group(3..<5), group(5..<7), group(7..<9)].joined(separator: " ")
-        case (.mobile, _):
-            body = [group(0..<3), group(3..<5), group(5..<7), group(7..<9)].joined(separator: " ")
+        let sizes: [Int] = switch (kind, areaCode?.count) {
+        case (.landline, 2?): Self.groups.landlineTwoDigitArea
+        case (.landline, _): Self.groups.landlineThreeDigitArea
+        case (.mobile, _): Self.groups.mobile
         }
+        var rest = Substring(nationalNumber)
+        let body = sizes.map { size in
+            defer { rest = rest.dropFirst(size) }
+            return String(rest.prefix(size))
+        }.joined(separator: " ")
         switch style {
         case .international: return "+995 " + body
         case .local: return kind == .landline ? "0" + body : body
@@ -104,4 +103,14 @@ public struct KartuliPhoneNumber: Sendable, Hashable, CustomStringConvertible {
     public var e164: String { "+995" + nationalNumber }
 
     public var description: String { formatted() }
+
+    /// Digit groups, joined with spaces. / ციფრების ჯგუფები, ჰარით გაყოფილი.
+    ///
+    /// Shared source: `rules/data/format/phone-number.json`; a test compares them.
+    /// საერთო წყარო: `rules/data/format/phone-number.json`; ტესტი ადარებს.
+    static let groups = (
+        mobile: [3, 2, 2, 2],
+        landlineTwoDigitArea: [2, 1, 2, 2, 2],
+        landlineThreeDigitArea: [3, 2, 2, 2]
+    )
 }
