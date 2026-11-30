@@ -17,7 +17,7 @@ extension StringProtocol {
     }
 
     /// The script with the most letters, or `nil` if the string has no letters.
-    /// Ties are broken by the order of ``Script/allCases``.
+    /// Ties are broken by the order of `Script.allCases`.
     ///
     /// ყველაზე მეტი ასოს მქონე დამწერლობა, ან `nil`, თუ ასოები არ არის.
     public var dominantKartuliScript: Script? {
