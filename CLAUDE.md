@@ -49,6 +49,7 @@ Sources/KartuliSearch     search keys, keyboard-layout queries, prefix + typos, 
 Sources/KartuliTypography quotes „…“, word count, TypographyIssue (v0.2)
 Sources/KartuliDates      month/weekday forms, long date, 24h time, relative time, durations (v0.3)
 Sources/KartuliFormat     prices „1 234.50 ₾“, KartuliPhoneNumber (v0.3)
+Sources/KartuliGrammar    KartuliNoun cases/postpositions, plural, kartuliCounted, kartuliAttached (v0.4)
 Sources/KartuliLint       readers (.xcstrings, .strings), rules, glossary JSON/YAML, config (v0.2)
 Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
 Plugins/KartuliLintPlugin build tool plugin (SwiftPM + Xcode), stamp file output (v0.3)
@@ -97,4 +98,10 @@ docs/HANDOFF.md           status and next steps
   whole „5 ₾“ (option „5.00 ₾“); mobile „+995 555 12 34 56“ / „555 12 34 56“; Tbilisi „+995 32 2 12 34 56“ /
   „032 2 12 34 56“; regions „+995 422 27 12 34“ / „0422 27 12 34“; input with dashes is accepted,
   output NEVER has dashes (systems don't read them as phone numbers).
+- Grammar (v0.4, G1-G10 on 2026-11-30): cases except vocative; postpositions -ში -ზე -თან -დან -მდე -თვის;
+  ფაილი: ფაილმა ფაილს ფაილის ფაილით ფაილად ფაილში ფაილზე ფაილთან ფაილიდან ფაილამდე ფაილისთვის;
+  -ა/-ე drop before ის ით იდან (მანქანის, ხის); -ო/-უ: რადიოს (gen), რადიოთი, რადიოდან; vowel-losing stems never
+  guessed (built-in months list or `syncopatedStem:`); plural only -ები; „5 ფაილში“, „ხუთ ფაილში“, „ხუთი ფაილის“;
+  Latin words and numbers with a hyphen (iPhone-ზე, 5-ში, 2026-ის). Other forms ⚠️ provisional (ProvisionalTests).
+  Open: G5 „ერთი ფაილი“ vs „ფაილი“, G8 search stems, G9 adjectives later, G10 no source yet.
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.

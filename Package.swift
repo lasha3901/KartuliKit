@@ -22,6 +22,7 @@ let package = Package(
         .library(name: "KartuliTypography", targets: ["KartuliTypography"]),
         .library(name: "KartuliDates", targets: ["KartuliDates"]),
         .library(name: "KartuliFormat", targets: ["KartuliFormat"]),
+        .library(name: "KartuliGrammar", targets: ["KartuliGrammar"]),
         .library(name: "KartuliLint", targets: ["KartuliLint"]),
         .executable(name: "kartuli-lint", targets: ["kartuli-lint"]),
         .plugin(name: "KartuliLintPlugin", targets: ["KartuliLintPlugin"]),
@@ -59,6 +60,10 @@ let package = Package(
         // ფასები „1 234.50 ₾“ და ტელეფონის ნომრები „+995 555 12 34 56“.
         .target(name: "KartuliFormat", dependencies: ["KartuliNumbers"]),
 
+        // Noun cases and postpositions, number + noun, Latin words with endings.
+        // ბრუნვები და თანდებულები, რიცხვი + სახელი, ლათინური სიტყვები დაბოლოებით.
+        .target(name: "KartuliGrammar", dependencies: ["KartuliNumbers"]),
+
         // Checks Georgian translations (.xcstrings, .strings): glossary, quotes, placeholders.
         // ქართული თარგმანების შემოწმება (.xcstrings, .strings): გლოსარი, ბრჭყალები, placeholder-ები.
         .target(name: "KartuliLint", dependencies: ["KartuliCore", "KartuliTypography"]),
@@ -83,6 +88,7 @@ let package = Package(
         .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography"]),
         .testTarget(name: "KartuliDatesTests", dependencies: ["KartuliDates"]),
         .testTarget(name: "KartuliFormatTests", dependencies: ["KartuliFormat"]),
+        .testTarget(name: "KartuliGrammarTests", dependencies: ["KartuliGrammar"]),
         .testTarget(name: "KartuliLintTests", dependencies: ["KartuliLint"]),
     ],
     swiftLanguageModes: [.v6]
