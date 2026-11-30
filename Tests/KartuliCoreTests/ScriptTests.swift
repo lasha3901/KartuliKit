@@ -71,6 +71,8 @@ struct ScriptConversionTests {
     func khutsuri() {
         #expect("ႵႠႰႧႥႤႪႨ".toMkhedruli() == "ქართველი")
         #expect("ⴕⴀⴐⴇⴅⴄⴊⴈ".toMkhedruli() == "ქართველი")
+        #expect("ქართველი".mkhedruliToAsomtavruli() == "ႵႠႰႧႥႤႪႨ")
+        #expect("ქართველი".mkhedruliToAsomtavruli().toMkhedruli() == "ქართველი")
     }
 
     @Test("Letters without a Mtavruli form stay / ასოები მთავრულის გარეშე რჩება")

@@ -134,90 +134,82 @@ extension StringProtocol {
 
 Mapping: the 26 lowercase keys + Shift on R W T S J Z C (ღ ჭ თ შ ჟ ძ ჩ), the same on macOS and iOS (confirmed by Lasha). Other Shift + letter keys are read as the unshifted letter.
 
-### 3.3 Informal Latin → Georgian 📝 ❓
+### 3.3 Informal Latin → Georgian 📝 (postponed / გადადებულია)
 
-Chat-style Latin ("gamarjoba", "rogor xar", "chemi", "kartuli"). Ambiguous by nature, so the API returns
-ranked candidates and a best guess.
-ჩატის ლათინური. ბუნებით ორაზროვანია, ამიტომ API აბრუნებს რანჟირებულ ვარიანტებს და საუკეთესო ვარაუდს.
+Chat-style Latin ("gamarjoba", "rogor xar"). Lasha: it needs a Georgian word list, because `kudi` can be
+both ქუდი and კუდი. **Requirement:** find a base Georgian word list (with a license that allows Apache-2.0
+redistribution) and rank candidates by it. Not in v0.1.
+ჩატის ლათინური. Lasha: საჭიროა ქართული სიტყვების ბაზა, რადგან `kudi` შეიძლება იყოს ქუდიც და კუდიც.
+**მოთხოვნა:** ძირითადი სიტყვების ბაზა (ლიცენზიით, რომელიც Apache-2.0-თან თავსებადია). v0.1-ში არ შედის.
 
 ```swift
 public struct InformalTransliteration: Sendable {
-    static let `default`: InformalTransliteration
+    init(wordList: GeorgianWordList)
     func georgian(from latin: String) -> String               // best guess
     func candidates(for latin: String, limit: Int = 5) -> [String]
 }
-extension StringProtocol {
-    func fromInformalLatin() -> String
-}
 ```
 
-The heuristic needs rules from Lasha (question T6) and probably a small frequency list.
-I will not write it until the rules are agreed.
-ჰევრისტიკას სჭირდება Lasha-ს წესები (კითხვა T6); მანამდე კოდს არ დავწერ.
-
-## 4. KartuliNumbers 📝 ❓
+## 4. KartuliNumbers ✅
 
 ```swift
 extension BinaryInteger {
-    var kartuliWords: String               // 21 → "ოცდაერთი"
-    var kartuliOrdinalWords: String        // 1 → "პირველი", 21 → "ოცდამეერთე"
-    var kartuliOrdinalShort: String        // 1 → "1-ლი", 5 → "მე-5"  ❓ N3
-    var georgianAlphabeticNumeral: String? // 1...? → "ა", "ი", "რ" ❓ N5
+    var kartuliWords: String?              // 21 → "ოცდაერთი", -5 → "მინუს ხუთი"; |n| < 10¹²
+    var kartuliOrdinalWords: String?       // 1 → "პირველი", 21 → "ოცდამეერთე", 2000 → "მეორიათასე"
+    var kartuliOrdinalShort: String?       // "1-ლი", "მე-2", "21-ე"
+    func georgianAlphabeticNumeral(_ script: AlphabeticNumeralScript = .mkhedruli) -> String?  // 2026 → "ცკვ"
 }
+
+public enum AlphabeticNumeralScript { case mkhedruli, asomtavruli }
 
 public struct Money: Sendable, Hashable {
-    public enum Currency: Sendable { case lari, dollar, euro }   // ❓ N4
-    init(minorUnits: Int, currency: Currency)                   // 530 → 5.30
-    init(major: Int, minor: Int = 0, currency: Currency)
-    var kartuliWords: String               // "ხუთი ლარი და ოცდაათი თეთრი" ❓ N4
+    enum Currency { case lari, dollar, euro }  // ლარი/თეთრი, დოლარი/ცენტი, ევრო/ცენტი
+    init(minorUnits: Int, currency: Currency)
+    init(_ major: Int, _ minor: Int = 0, _ currency: Currency)
+    func kartuliWords(includeZeroMinor: Bool = false) -> String?
 }
+Money(5, 30, .lari).kartuliWords()   // "ხუთი ლარი და ოცდაათი თეთრი"
+Money(5, 0, .lari).kartuliWords()    // "ხუთი ლარი"
 ```
 
-Why `minorUnits: Int` and not `Decimal`: no Foundation, no rounding surprises. A `Decimal` convenience can live
-in KartuliFormat (v0.3).
+Why `minorUnits: Int` and not `Decimal`: no Foundation, no rounding surprises.
 რატომ `Int` და არა `Decimal`: Foundation-ის გარეშე და დამრგვალების სიურპრიზების გარეშე.
 
-Vigesimal structure I plan to implement (please confirm, N1): / ოცობითი სისტემა, რომელსაც ვგეგმავ (დაადასტურე, N1):
+Confirmed rules (Lasha) / დადასტურებული წესები:
 
-| n | words |
+| | |
 |---|---|
-| 0 | ნული |
-| 1-10 | ერთი, ორი, სამი, ოთხი, ხუთი, ექვსი, შვიდი, რვა, ცხრა, ათი |
-| 11-19 | თერთმეტი, თორმეტი, ცამეტი, თოთხმეტი, თხუთმეტი, თექვსმეტი, ჩვიდმეტი, თვრამეტი, ცხრამეტი |
-| 20, 40, 60, 80 | ოცი, ორმოცი, სამოცი, ოთხმოცი |
-| 21, 35, 99 | ოცდაერთი, ოცდათხუთმეტი, ოთხმოცდაცხრამეტი |
-| 100, 200, 900 | ასი, ორასი, ცხრაასი |
-| 101, 1985 | ას ერთი, ათას ცხრაას ოთხმოცდახუთი |
-| 1000, 2000 | ათასი, ორი ათასი |
-| 10⁶, 10⁹ | მილიონი, მილიარდი |
+| 0-19 | ნული, ერთი ... ათი, თერთმეტი ... ცხრამეტი |
+| 20-99 | ოცი, ოცდაერთი, ოცდათხუთმეტი, ორმოცი, სამოცი, ოთხმოცი, ოთხმოცდაცხრამეტი |
+| 100+ | ასი, ას ერთი, ორასი, ათასი, ათას ცხრაას ოთხმოცდახუთი, ორი ათასი, მილიონი, მილიარდი |
+| ordinals | პირველი, მეორე, ოცდამეერთე, მეასე, ას პირველი, მეათასე, მეორიათასე |
+| short | 1-ლი, მე-2, 21-ე (not მე-21) |
+| money | zero tetri omitted by default, `includeZeroMinor: true` to show it |
+| alphabetic | Mkhedruli default, Asomtavruli option; ა=1 ... ჵ=10000 |
 
 ---
 
+## Decisions / გადაწყვეტილებები ✅
+
+- **T1.** Romanization without apostrophes by default (`tsqaltubo`); `.nationalWithApostrophes` adds them.
+- **T2.** Apostrophe: ASCII `'`.
+- **T4.** Mtavruli is never used for a first letter only. A whole word or phrase is written in Mtavruli for emphasis
+  (headings): ᲗᲑᲘᲚᲘᲡᲘ. So Mtavruli → whole word uppercase Latin (`TBILISI`); no "Tbilisi" form from Mtavruli.
+  მთავრული მხოლოდ პირველ ასოზე არ გამოიყენება; მთლიანი სიტყვა ან ფრაზა - გამოსაკვეთად (სათაურები).
+- **T5.** Shift: რ→ღ, წ→ჭ, ტ→თ, ს→შ, ჯ→ჟ, ზ→ძ, ც→ჩ, the same on macOS and iOS.
+- **T6.** Informal translit needs a word list; postponed (see 3.3).
+- **N1-N4.** See the table above.
+
 ## Open questions / ღია კითხვები ❓
 
-### Casing / რეგისტრი
-
-- **C1.** ნაგულისხმევი `.preserve` (uppercase-ისას მხედრული უცვლელი). სწორია? არის შემთხვევა, სადაც მთავრული
-  ნაგულისხმევად გინდა (მაგალითად სათაურები)?
+- **C1.** uppercase-ისას ნაგულისხმევი `.preserve` (მხედრული უცვლელი), ხოლო სათაურებისთვის `.mtavruli` - სწორია?
 - **C2.** ხუცური: ნუსხური ↔ ასომთავრული Unicode-ში რეგისტრის წყვილია (`"ⴀ".uppercased()` = `"Ⴀ"`). ასე დავტოვოთ?
-
-### Translit / ტრანსლიტერაცია
-
-- **T1.** ✅ გადაწყდა: ნაგულისხმევად აპოსტროფების გარეშე (`tsqaltubo`), აპოსტროფით - `.nationalWithApostrophes`.
-- **T2.** აპოსტროფის სიმბოლო: ASCII `'` თუ `’` (U+2019)? ახლა: ASCII.
-- **T3.** არქაული ასოები (ჱ ჲ ჳ ჴ ჵ ჶ ჷ ჸ ჹ ჺ): ეროვნულ სისტემაში არ არის. ახლა უცვლელად რჩება. გადავიყვანოთ რამეში?
-- **T4.** მთავრული → UPPERCASE ლათინური (`ᲗᲑᲘᲚᲘᲡᲘ` → `TBILISI`). სწორია? საჭიროა `Tbilisi` ფორმა (პირველი ასო დიდი)?
-- **T5.** ✅ გადაწყდა: Shift მხოლოდ რ→ღ, წ→ჭ, ტ→თ, ს→შ, ჯ→ჟ, ზ→ძ, ც→ჩ; ერთნაირია macOS-ზე და iOS-ზე.
-- **T6.** არაფორმალური ლათინური: რომელი წესები გინდა? მაგალითად `t` → თ თუ ტ, `k` → ქ თუ კ, `p` → ფ თუ პ,
-  `ch` → ჩ თუ ჭ, `ts` → ც თუ წ, `q` → ქ თუ ყ, `x`/`kh` → ხ, `gh`/`R` → ღ, `w` → წ, ციფრები (`4` = ჩ?) და სხვა.
-
-### Numbers / რიცხვები
-
-- **N1.** ზემოთ მოცემული ცხრილი სწორია? განსაკუთრებით: „ას ერთი“ (და არა „ასერთი“), „ათასი“ / „ორი ათასი“,
-  „ერთი მილიონი“ თუ „მილიონი“, უარყოფითი რიცხვი („მინუს ხუთი“?).
-- **N2.** რიგობითი: 100 → „მეასე“, 101 → „ას პირველი“, 1000 → „მეათასე“, 2000 → „ორი ათასე“ თუ „მეორეათასე“?
-- **N3.** მოკლე რიგობითი: „1-ლი“, „მე-2“, „მე-21“? სხვა ფორმები („21-ე“)?
-- **N4.** ფული: „ხუთი ლარი და ოცდაათი თეთრი“? 0 თეთრი გამოვტოვოთ („ხუთი ლარი“)? დოლარი/ცენტი, ევრო/ცენტი?
-  სხვა ვალუტა v0.1-ში?
-- **N5.** ძველი ანბანური რიცხვები: ა=1 ... ი=10, კ=20 ... რ=100 ... ჩ=1000 ... ჵ=10000. რა დიაპაზონი გინდა,
-  მხედრულით თუ ასომთავრულით, და ქარაგმის ნიშნით თუ მის გარეშე?
+- **T3.** არქაული ასოები თანამედროვე ბგერით. რომელი ლათინური? შემოთავაზება (BGN/PCGN და ISO-ს მიხედვით):
+  ჱ → `ey`, ჲ → `y`, ჳ → `w`, ჴ → `q`, ჵ → `o`, ჶ → `f`. ჷ ჸ ჹ ჺ (სვანური/მეგრული/აფხაზური ასოები) - უცვლელად?
+- **N2b.** ათასის სხვა ჯერადები იმავე ნიმუშით გამოდის: 3000 → „მესამიათასე“, 21 000 → „მეოცდაერთიათასე“,
+  300 000 → „მესამასიათასე“, 1 000 000 → „მემილიონე“, 2 000 000 → „მეორიმილიონე“. სწორია?
+- **N3b.** 101 („ას პირველი“) მოკლედ: „101-ე“ თუ „101-ლი“? ახლა: „101-ე“.
+- **N4b.** 0 ლარი და 30 თეთრი: „ნული ლარი და ოცდაათი თეთრი“ (ახლა) თუ მხოლოდ „ოცდაათი თეთრი“?
+- **N5b.** დიაპაზონი ახლა 1-10 000 (ჵ). ჵ-ს შემდეგ შეკრებით (ჵა = 10 001 ... ჵჰშჟთ = 19 999) - ასე იწერებოდა?
+  ქარაგმა: რომელი სიმბოლო (მაგალითად U+0483 ან ზედა ხაზი U+0305) და სად (ყოველ ასოზე, თუ პირველზე)?
+- **N6.** ტრილიონი (10¹²) დავამატოთ? ახლა მაქსიმუმი 999 999 999 999-ია.

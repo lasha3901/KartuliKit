@@ -39,7 +39,7 @@ targets: [
 | `KartuliCore` | Script detection (Mkhedruli, Mtavruli, Asomtavruli, Nuskhuri, Latin, Cyrillic), mixed-script words, normalization | v0.1, in progress |
 | `KartuliCasing` | Uppercasing that keeps Georgian readable, SwiftUI `KartuliText` | v0.1, in progress |
 | `KartuliTranslit` | National romanization (2002), keyboard layout fix, informal Latin → Georgian | v0.1, in progress |
-| `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1, API in review |
+| `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1, in progress |
 | `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), fuzzy matching | v0.2 |
 | `KartuliTypography` | „Quotes“, hyphen/dash, word count | v0.2 |
 | `kartuli-lint` | CLI for `.xcstrings` / `.strings` / `.json`: glossary, em dash, quotes, mixed scripts, untranslated strings, placeholders | v0.2 (CLI), v0.3 (build plugin) |
@@ -82,6 +82,19 @@ import KartuliTranslit
 ```swift
 "gamarjoba".convertingKeyboardLayout(.latinToGeorgian)  // "გამარჯობა"
 "ჰელლო".convertingKeyboardLayout(.georgianToLatin)      // "hello"
+```
+
+### Numbers
+
+```swift
+import KartuliNumbers
+
+21.kartuliWords                                          // "ოცდაერთი"
+1985.kartuliWords                                        // "ათას ცხრაას ოთხმოცდახუთი"
+21.kartuliOrdinalWords                                   // "ოცდამეერთე"
+21.kartuliOrdinalShort                                   // "21-ე"
+Money(5, 30, .lari).kartuliWords()                       // "ხუთი ლარი და ოცდაათი თეთრი"
+2026.georgianAlphabeticNumeral()                         // "ცკვ"
 ```
 
 ### Scripts

@@ -39,7 +39,30 @@ extension Unicode.Scalar {
     }
 }
 
+extension Unicode.Scalar {
+    /// The Asomtavruli letter for a Mkhedruli letter, otherwise `self`.
+    /// შესაბამისი ასომთავრული ასო მხედრულისთვის, სხვა შემთხვევაში `self`.
+    public var asomtavruliEquivalent: Unicode.Scalar {
+        guard kartuliScript == .mkhedruli,
+              let scalar = Unicode.Scalar(value - ScalarOffsets.mkhedruliStart + ScalarOffsets.asomtavruliStart),
+              scalar.kartuliScript == .asomtavruli
+        else { return self }
+        return scalar
+    }
+}
+
 extension StringProtocol {
+    /// Converts Mkhedruli letters to Asomtavruli. Everything else is unchanged.
+    ///
+    /// მხედრულ ასოებს ასომთავრულად აქცევს. დანარჩენი უცვლელია.
+    ///
+    /// ```swift
+    /// "ქართველი".mkhedruliToAsomtavruli()  // "ႵႠႰႧႥႤႪႨ"
+    /// ```
+    public func mkhedruliToAsomtavruli() -> String {
+        mapScalars(\.asomtavruliEquivalent)
+    }
+
     /// Converts Mtavruli letters to Mkhedruli. Everything else is unchanged.
     ///
     /// მთავრულ ასოებს მხედრულად აქცევს. დანარჩენი უცვლელია.
