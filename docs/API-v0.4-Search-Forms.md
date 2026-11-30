@@ -43,3 +43,4 @@ G8 answer: built on the confirmed Grammar rules (G1-G6), not a free-form stemmer
 ## Answers / პასუხები (Lasha, 2026-11-30)
 
 - S1: on by default („იყოს ჩართული“).
+- S2: stem at least 3 letters („კი მინიმუმ 3 ასო“).
