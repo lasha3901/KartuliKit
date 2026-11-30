@@ -2,6 +2,7 @@
 // ტესტები: კლავიატურის განლაგების გასწორება.
 
 import Testing
+import KartuliCore
 @testable import KartuliTranslit
 
 @Suite("Keyboard layout / კლავიატურის განლაგება")

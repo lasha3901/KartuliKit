@@ -48,7 +48,7 @@ public struct Romanization: Sendable, Hashable {
     /// The romanization of one Mkhedruli letter, or `nil` if the letter is not in the table.
     /// ერთი მხედრული ასოს რომანიზაცია, ან `nil`, თუ ასო ცხრილში არ არის.
     public func latin(for letter: Unicode.Scalar) -> String? {
-        guard let entry = Self.table[letter] else { return nil }
+        guard let entry = Self.table[letter] ?? Self.archaic[letter] else { return nil }
         guard entry.isEjective else { return entry.latin }
         switch ejectiveMark {
         case .apostrophe: return entry.latin + "'"
@@ -62,10 +62,31 @@ public struct Romanization: Sendable, Hashable {
         let isEjective: Bool
     }
 
-    /// The 33 letters of the modern alphabet. / თანამედროვე ანბანის 33 ასო.
+    /// Archaic and extra letters. They are not in the National System, so they follow pronunciation;
+    /// a letter without its own sound in Latin is dropped. No Georgian letter is left in the output.
     ///
-    /// Archaic letters (ჱ ჲ ჳ ჴ ჵ ჶ ჷ ჸ ჹ ჺ) are not part of the National System and are kept as they are.
-    /// არქაული ასოები (ჱ ჲ ჳ ჴ ჵ ჶ ჷ ჸ ჹ ჺ) ეროვნულ სისტემაში არ შედის და უცვლელი რჩება.
+    /// არქაული და დამატებითი ასოები. ეროვნულ სისტემაში არ არის, ამიტომ გამოთქმას მივყვებით;
+    /// ასო, რომელსაც ლათინურში საკუთარი ბგერა არ აქვს, იშლება. შედეგში ქართული ასო არ რჩება.
+    ///
+    /// ⚠️ Provisional, to be verified (Lasha, 2026-11-29). / ⚠️ წინასწარია, გადასამოწმებელი.
+    private static let archaic: [Unicode.Scalar: Entry] = [
+        "ჱ": Entry(latin: "ey", isEjective: false),  // he
+        "ჲ": Entry(latin: "y", isEjective: false),   // hie
+        "ჳ": Entry(latin: "w", isEjective: false),   // vie
+        "ჴ": Entry(latin: "q", isEjective: false),   // har
+        "ჵ": Entry(latin: "o", isEjective: false),   // hoe
+        "ჶ": Entry(latin: "f", isEjective: false),   // fi
+        "ჷ": Entry(latin: "e", isEjective: false),   // yn (schwa / შვა)
+        "ჸ": Entry(latin: "", isEjective: false),    // elifi (glottal stop, dropped / იშლება)
+        "ჹ": Entry(latin: "g", isEjective: false),   // turned gan
+        "ჺ": Entry(latin: "", isEjective: false),    // ain (dropped / იშლება)
+        "ჽ": Entry(latin: "", isEjective: false),    // aen (dropped / იშლება)
+        "ჾ": Entry(latin: "", isEjective: false),    // hard sign (dropped / იშლება)
+        "ჿ": Entry(latin: "", isEjective: false),    // labial sign (dropped / იშლება)
+        "\u{10FC}": Entry(latin: "n", isEjective: false),  // modifier letter nar ჼ
+    ]
+
+    /// The 33 letters of the modern alphabet. / თანამედროვე ანბანის 33 ასო.
     private static let table: [Unicode.Scalar: Entry] = [
         "ა": Entry(latin: "a", isEjective: false),
         "ბ": Entry(latin: "b", isEjective: false),
@@ -115,8 +136,10 @@ extension StringProtocol {
     /// "ᲗᲑᲘᲚᲘᲡᲘ".romanized()                          // "TBILISI"
     /// ```
     ///
-    /// Mkhedruli has no case, so the result is lowercase. Mtavruli becomes uppercase Latin.
-    /// მხედრულს რეგისტრი არ აქვს, ამიტომ შედეგი lowercase-ია. მთავრული ხდება uppercase ლათინური.
+    /// Mkhedruli has no case, so the result is lowercase. Mtavruli becomes uppercase Latin
+    /// (Mtavruli is used for whole words, never for a first letter only).
+    /// მხედრულს რეგისტრი არ აქვს, ამიტომ შედეგი lowercase-ია. მთავრული ხდება uppercase ლათინური
+    /// (მთავრულით მთლიანი სიტყვა იწერება და არასდროს მხოლოდ პირველი ასო).
     public func romanized(_ romanization: Romanization = .national) -> String {
         var result = ""
         result.reserveCapacity(unicodeScalars.underestimatedCount * 2)
@@ -124,6 +147,10 @@ extension StringProtocol {
             if scalar.kartuliScript == .mtavruli,
                let latin = romanization.latin(for: scalar.mkhedruliEquivalent) {
                 result += latin.uppercased()
+            } else if scalar.kartuliScript == .asomtavruli || scalar.kartuliScript == .nuskhuri,
+                      let latin = romanization.latin(for: scalar.mkhedruliEquivalent) {
+                // Khutsuri is read like Mkhedruli. / ხუცური მხედრულივით იკითხება.
+                result += latin
             } else if let latin = romanization.latin(for: scalar) {
                 result += latin
             } else {

@@ -2,6 +2,7 @@
 // ტესტები: ეროვნული სისტემის (2002) რომანიზაცია.
 
 import Testing
+import KartuliCore
 @testable import KartuliTranslit
 
 @Suite("National romanization (2002) / ეროვნული რომანიზაცია (2002)")
@@ -60,10 +61,33 @@ struct RomanizationTests {
         #expect("ᲨᲝᲗᲐ ᲠᲣᲡᲗᲐᲕᲔᲚᲘ".romanized() == "SHOTA RUSTAVELI")
     }
 
-    @Test("Non-Georgian text and archaic letters are kept / არაქართული ტექსტი და არქაული ასოები რჩება")
+    @Test("Non-Georgian text is kept / არაქართული ტექსტი რჩება")
     func passthrough() {
         #expect("iPhone 17 - ₾ 3 499".romanized() == "iPhone 17 - ₾ 3 499")
         #expect("„თბილისი“, 2026".romanized() == "„tbilisi“, 2026")
-        #expect("ჱ ჲ ჳ ჴ ჵ".romanized() == "ჱ ჲ ჳ ჴ ჵ")
+    }
+
+    // ⚠️ Provisional values, to be verified. / ⚠️ წინასწარი მნიშვნელობები, გადასამოწმებელი.
+    @Test("Archaic letters follow pronunciation / არქაული ასოები გამოთქმით")
+    func archaic() {
+        #expect("ჱ ჲ ჳ ჴ ჵ ჶ ჷ ჹ".romanized() == "ey y w q o f e g")
+        #expect("ჸ ჺ".romanized() == " ")
+    }
+
+    @Test("No Georgian letter is left in the output / შედეგში ქართული ასო არ რჩება")
+    func noGeorgianLeft() {
+        let values: [UInt32] = Array(0x10D0...0x10FA) + [0x10FC, 0x10FD, 0x10FE, 0x10FF]
+        let scalars: [Unicode.Scalar] = values.compactMap { Unicode.Scalar($0) }
+        let all: String = scalars.map { String($0) }.joined()
+        for romanization in [Romanization.national, .nationalWithApostrophes] {
+            #expect(all.romanized(romanization).containsGeorgian == false)
+            #expect(all.mkhedruliToMtavruli().romanized(romanization).containsGeorgian == false)
+            #expect(all.mkhedruliToAsomtavruli().romanized(romanization).containsGeorgian == false)
+        }
+    }
+
+    @Test("Khutsuri is read like Mkhedruli / ხუცური მხედრულივით იკითხება")
+    func khutsuri() {
+        #expect("ႵႠႰႧႥႤႪႨ".romanized() == "kartveli")
     }
 }

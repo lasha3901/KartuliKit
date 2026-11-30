@@ -58,24 +58,32 @@ public struct Money: Sendable, Hashable {
     public var minor: Int { abs(minorUnits) % 100 }
 
     /// The amount in Georgian words, or `nil` if the amount is too large.
+    /// A zero part is left out by default; a zero amount is "ნული ლარი".
     ///
     /// თანხა ქართული სიტყვებით, ან `nil`, თუ თანხა ძალიან დიდია.
+    /// ნულოვანი ნაწილი ნაგულისხმევად გამოტოვებულია; ნულოვანი თანხა არის „ნული ლარი“.
     ///
     /// ```swift
     /// Money(5, 30, .lari).kartuliWords()                         // "ხუთი ლარი და ოცდაათი თეთრი"
     /// Money(5, 0, .lari).kartuliWords()                          // "ხუთი ლარი"
     /// Money(5, 0, .lari).kartuliWords(includeZeroMinor: true)    // "ხუთი ლარი და ნული თეთრი"
-    /// Money(12, 99, .dollar).kartuliWords()                      // "თორმეტი დოლარი და ოთხმოცდაცხრამეტი ცენტი"
+    /// Money(0, 30, .lari).kartuliWords()                         // "ოცდაათი თეთრი"
+    /// Money(0, 30, .lari).kartuliWords(includeZeroMajor: true)   // "ნული ლარი და ოცდაათი თეთრი"
     /// ```
     ///
-    /// - Parameter includeZeroMinor: Also write "ნული თეთრი" when there are no minor units. Default `false`.
-    ///   „ნული თეთრი“-ს დაწერა, როცა წვრილი ერთეული არ არის. ნაგულისხმევად `false`.
-    public func kartuliWords(includeZeroMinor: Bool = false) -> String? {
+    /// - Parameters:
+    ///   - includeZeroMajor: Also write "ნული ლარი" when there are no major units. Default `false`.
+    ///     „ნული ლარი“-ს დაწერა, როცა ძირითადი ერთეული არ არის. ნაგულისხმევად `false`.
+    ///   - includeZeroMinor: Also write "ნული თეთრი" when there are no minor units. Default `false`.
+    ///     „ნული თეთრი“-ს დაწერა, როცა წვრილი ერთეული არ არის. ნაგულისხმევად `false`.
+    public func kartuliWords(includeZeroMajor: Bool = false, includeZeroMinor: Bool = false) -> String? {
         guard let majorWords = major.kartuliWords, let minorWords = minor.kartuliWords else { return nil }
-        var text = majorWords + " " + currency.majorUnitName
-        if minor != 0 || includeZeroMinor {
-            text += " და " + minorWords + " " + currency.minorUnitName
-        }
+        let majorPart = majorWords + " " + currency.majorUnitName
+        let minorPart = minorWords + " " + currency.minorUnitName
+        var parts: [String] = []
+        if major != 0 || includeZeroMajor || minor == 0 { parts.append(majorPart) }
+        if minor != 0 || includeZeroMinor { parts.append(minorPart) }
+        let text = parts.joined(separator: " და ")
         return minorUnits < 0 ? "მინუს " + text : text
     }
 }

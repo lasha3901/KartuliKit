@@ -166,10 +166,11 @@ public struct Money: Sendable, Hashable {
     enum Currency { case lari, dollar, euro }  // ლარი/თეთრი, დოლარი/ცენტი, ევრო/ცენტი
     init(minorUnits: Int, currency: Currency)
     init(_ major: Int, _ minor: Int = 0, _ currency: Currency)
-    func kartuliWords(includeZeroMinor: Bool = false) -> String?
+    func kartuliWords(includeZeroMajor: Bool = false, includeZeroMinor: Bool = false) -> String?
 }
 Money(5, 30, .lari).kartuliWords()   // "ხუთი ლარი და ოცდაათი თეთრი"
 Money(5, 0, .lari).kartuliWords()    // "ხუთი ლარი"
+Money(0, 30, .lari).kartuliWords()   // "ოცდაათი თეთრი"
 ```
 
 Why `minorUnits: Int` and not `Decimal`: no Foundation, no rounding surprises.
@@ -182,10 +183,10 @@ Confirmed rules (Lasha) / დადასტურებული წესე�
 | 0-19 | ნული, ერთი ... ათი, თერთმეტი ... ცხრამეტი |
 | 20-99 | ოცი, ოცდაერთი, ოცდათხუთმეტი, ორმოცი, სამოცი, ოთხმოცი, ოთხმოცდაცხრამეტი |
 | 100+ | ასი, ას ერთი, ორასი, ათასი, ათას ცხრაას ოთხმოცდახუთი, ორი ათასი, მილიონი, მილიარდი |
-| ordinals | პირველი, მეორე, ოცდამეერთე, მეასე, ას პირველი, მეათასე, მეორიათასე |
-| short | 1-ლი, მე-2, 21-ე (not მე-21) |
-| money | zero tetri omitted by default, `includeZeroMinor: true` to show it |
-| alphabetic | Mkhedruli default, Asomtavruli option; ა=1 ... ჵ=10000 |
+| ordinals | პირველი, მეორე, ოცდამეერთე, მეასე, ას პირველი, მეათასე, მეორიათასე, მესამიათასე, მეოცდაერთიათასე, მემილიონე, მეორიმილიონე |
+| short | 1-ლი, მე-2, 21-ე (not მე-21), 101-ე (101-ლი is also correct) |
+| money | a zero part (lari or tetri) is omitted by default; `includeZeroMajor` / `includeZeroMinor` show it |
+| alphabetic | Mkhedruli default, Asomtavruli option; 1...10 000 (ა ... ჵ) is enough |
 
 ---
 
@@ -198,18 +199,15 @@ Confirmed rules (Lasha) / დადასტურებული წესე�
   მთავრული მხოლოდ პირველ ასოზე არ გამოიყენება; მთლიანი სიტყვა ან ფრაზა - გამოსაკვეთად (სათაურები).
 - **T5.** Shift: რ→ღ, წ→ჭ, ტ→თ, ს→შ, ჯ→ჟ, ზ→ძ, ც→ჩ, the same on macOS and iOS.
 - **T6.** Informal translit needs a word list; postponed (see 3.3).
-- **N1-N4.** See the table above.
+- **T3.** No Georgian letter may remain in Latin output. Archaic letters follow pronunciation; a letter without its own
+  sound is dropped. ⚠️ Provisional, to be verified: ჱ ey, ჲ y, ჳ w, ჴ q, ჵ o, ჶ f, ჷ e, ჹ g, ჼ n; ჸ ჺ ჽ ჾ ჿ dropped.
+  Asomtavruli and Nuskhuri are romanized like Mkhedruli.
+  ლათინურ შედეგში ქართული ასო არ რჩება. არქაული ასოები გამოთქმით; ⚠️ წინასწარია, გადასამოწმებელი.
+- **N1-N5.** See the table above.
 
 ## Open questions / ღია კითხვები ❓
 
 - **C1.** uppercase-ისას ნაგულისხმევი `.preserve` (მხედრული უცვლელი), ხოლო სათაურებისთვის `.mtavruli` - სწორია?
 - **C2.** ხუცური: ნუსხური ↔ ასომთავრული Unicode-ში რეგისტრის წყვილია (`"ⴀ".uppercased()` = `"Ⴀ"`). ასე დავტოვოთ?
-- **T3.** არქაული ასოები თანამედროვე ბგერით. რომელი ლათინური? შემოთავაზება (BGN/PCGN და ISO-ს მიხედვით):
-  ჱ → `ey`, ჲ → `y`, ჳ → `w`, ჴ → `q`, ჵ → `o`, ჶ → `f`. ჷ ჸ ჹ ჺ (სვანური/მეგრული/აფხაზური ასოები) - უცვლელად?
-- **N2b.** ათასის სხვა ჯერადები იმავე ნიმუშით გამოდის: 3000 → „მესამიათასე“, 21 000 → „მეოცდაერთიათასე“,
-  300 000 → „მესამასიათასე“, 1 000 000 → „მემილიონე“, 2 000 000 → „მეორიმილიონე“. სწორია?
-- **N3b.** 101 („ას პირველი“) მოკლედ: „101-ე“ თუ „101-ლი“? ახლა: „101-ე“.
-- **N4b.** 0 ლარი და 30 თეთრი: „ნული ლარი და ოცდაათი თეთრი“ (ახლა) თუ მხოლოდ „ოცდაათი თეთრი“?
-- **N5b.** დიაპაზონი ახლა 1-10 000 (ჵ). ჵ-ს შემდეგ შეკრებით (ჵა = 10 001 ... ჵჰშჟთ = 19 999) - ასე იწერებოდა?
-  ქარაგმა: რომელი სიმბოლო (მაგალითად U+0483 ან ზედა ხაზი U+0305) და სად (ყოველ ასოზე, თუ პირველზე)?
+- **N5c.** ქარაგმის სიმბოლო: Lasha მოიძიებს. მანამდე ქარაგმა არ არის.
 - **N6.** ტრილიონი (10¹²) დავამატოთ? ახლა მაქსიმუმი 999 999 999 999-ია.

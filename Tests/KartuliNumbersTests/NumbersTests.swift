@@ -58,7 +58,8 @@ struct OrdinalTests {
         (11, "მეთერთმეტე"), (19, "მეცხრამეტე"), (20, "მეოცე"), (21, "ოცდამეერთე"), (22, "ოცდამეორე"),
         (40, "მეორმოცე"), (85, "ოთხმოცდამეხუთე"), (100, "მეასე"), (101, "ას პირველი"),
         (121, "ას ოცდამეერთე"), (200, "მეორასე"), (1000, "მეათასე"), (1001, "ათას პირველი"),
-        (1985, "ათას ცხრაას ოთხმოცდამეხუთე"), (2000, "მეორიათასე"),
+        (1985, "ათას ცხრაას ოთხმოცდამეხუთე"), (2000, "მეორიათასე"), (3000, "მესამიათასე"),
+        (21_000, "მეოცდაერთიათასე"), (1_000_000, "მემილიონე"), (2_000_000, "მეორიმილიონე"),
     ])
     func words(n: Int, words: String) {
         #expect(n.kartuliOrdinalWords == words)
@@ -66,6 +67,7 @@ struct OrdinalTests {
 
     @Test("Short form / მოკლე ფორმა", arguments: [
         (1, "1-ლი"), (2, "მე-2"), (5, "მე-5"), (20, "მე-20"), (21, "21-ე"), (85, "85-ე"), (100, "მე-100"),
+        (101, "101-ე"),
     ])
     func short(n: Int, short: String) {
         #expect(n.kartuliOrdinalShort == short)
@@ -91,6 +93,16 @@ struct MoneyTests {
     func zeroMinor() {
         #expect(Money(5, 0, .lari).kartuliWords() == "ხუთი ლარი")
         #expect(Money(5, 0, .lari).kartuliWords(includeZeroMinor: true) == "ხუთი ლარი და ნული თეთრი")
+    }
+
+    @Test("Zero lari is omitted unless asked / ნული ლარი გამოტოვებულია, თუ არ მოითხოვე")
+    func zeroMajor() {
+        #expect(Money(0, 30, .lari).kartuliWords() == "ოცდაათი თეთრი")
+        #expect(Money(0, 30, .lari).kartuliWords(includeZeroMajor: true) == "ნული ლარი და ოცდაათი თეთრი")
+        #expect(Money(0, 0, .lari).kartuliWords() == "ნული ლარი")
+        #expect(Money(0, 0, .lari).kartuliWords(includeZeroMajor: true, includeZeroMinor: true)
+            == "ნული ლარი და ნული თეთრი")
+        #expect(Money(minorUnits: -30, currency: .lari).kartuliWords() == "მინუს ოცდაათი თეთრი")
     }
 
     @Test("Dollar and euro / დოლარი და ევრო")

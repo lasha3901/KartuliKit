@@ -38,7 +38,7 @@ let package = Package(
 
         .testTarget(name: "KartuliCoreTests", dependencies: ["KartuliCore"]),
         .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
-        .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit"]),
+        .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore"]),
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers"]),
     ],
     swiftLanguageModes: [.v6]
