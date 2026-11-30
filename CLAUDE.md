@@ -102,6 +102,7 @@ docs/HANDOFF.md           status and next steps
   ფაილი: ფაილმა ფაილს ფაილის ფაილით ფაილად ფაილში ფაილზე ფაილთან ფაილიდან ფაილამდე ფაილისთვის;
   -ა/-ე drop before ის ით იდან (მანქანის, ხის); -ო/-უ: რადიოს (gen), რადიოთი, რადიოდან; vowel-losing stems never
   guessed (built-in months list or `syncopatedStem:`); plural only -ები; „5 ფაილში“, „ხუთ ფაილში“, „ხუთი ფაილის“;
-  Latin words and numbers with a hyphen (iPhone-ზე, 5-ში, 2026-ის). Other forms ⚠️ provisional (ProvisionalTests).
-  Open: G5 „ერთი ფაილი“ vs „ფაილი“, G8 search stems, G9 adjectives later, G10 no source yet.
+  Latin words and numbers with a hyphen (iPhone-ზე, 5-ში, 2026-ის); „1 ფაილი“ (G5). Extra forms confirmed in PR #13
+  review (მანქანასთან, ხისთვის, რადიოსთვის, ნოემბრით, ხეები, ხუთმა ფაილმა, iPhone-იდან ...: MoreFormsTests).
+  Open: G8 search stems, G9 adjectives later, G10 no source yet.
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.

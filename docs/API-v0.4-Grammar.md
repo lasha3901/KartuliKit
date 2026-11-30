@@ -1,7 +1,7 @@
 # KartuliGrammar v0.4 - design / დიზაინი
 
-Status: **G1-G10 approved 2026-11-30, implemented** (see "Provisional forms" below) /
-სტატუსი: **G1-G10 დადასტურებულია, დაწერილია** (იხ. „დროებითი ფორმები“)
+Status: **G1-G10 approved and implemented, extra forms confirmed** (2026-11-30) /
+სტატუსი: **G1-G10 დადასტურებულია და დაწერილია, დამატებითი ფორმებიც დადასტურებულია**
 
 Goal: the few grammar pieces apps really need, not a full grammar engine and not a spell checker.
 მიზანი: გრამატიკის ის ნაწილი, რაც აპებს მართლა სჭირდება. არა სრული გრამატიკა და არა ორთოგრაფიის შემოწმება.
@@ -72,19 +72,19 @@ relative time („ხუთ ფაილში“, „ხუთი ფაილ�
 
 ## Answers / პასუხები (Lasha, 2026-11-30)
 
-G1-G10 approved as proposed above. Open, with the default used until answered:
-- G5: „1 ფაილი“ / „ერთი ფაილი“ or just „ფაილი“? Default: keep the number.
+G1-G10 approved as proposed above. Still open:
+- G5: answered: keep the number, „1 ფაილი“ („ერთი“ is natural in Georgian too).
 - G8: search stems: separate PR, built on these rules.
 - G9: adjectives after v0.4.
 - G10: no source yet.
 
-## Provisional forms / დროებითი ფორმები ⚠️
+## More forms / დამატებითი ფორმები (confirmed in the review of PR #13)
 
-Built by the same patterns, not in a confirmed table yet (`ProvisionalTests`). Please confirm or correct:
+Built by the same patterns (`MoreFormsTests`):
 - -ა/-ე/-ო: მანქანად მანქანაზე მანქანასთან მანქანამდე მანქანისთვის; ხედ ხეზე ხესთან ხემდე ხისთვის;
   რადიოდ რადიოზე რადიოსთან რადიომდე რადიოსთვის.
 - months: ნოემბერმა ნოემბრით ნოემბრად ნოემბრისთვის.
-- plural: მანქანები, ხეები, რადიოები, ფაილების.
+- plural nominative: მანქანები, ხეები, რადიოები; the plural declines like an -ი noun: ფაილების, ფაილებში.
 - number words: ხუთმა ფაილმა, ხუთი ფაილით, რვა ფაილში, ოცდახუთ ფაილში.
 - Latin: iPhone-მა, iPhone-იდან, iPhone-თან.
 

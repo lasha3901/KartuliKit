@@ -1,8 +1,8 @@
 import Testing
 @testable import KartuliGrammar
 
-// G1-G10 confirmed by Lasha (2026-11-30). Forms outside the confirmed tables are in `ProvisionalTests`.
-// G1-G10 დადასტურებულია. დადასტურებული ცხრილების გარეთ არსებული ფორმები `ProvisionalTests`-შია.
+// G1-G10 confirmed by Lasha (2026-11-30), and the extra forms in `MoreFormsTests` after review of PR #13.
+// G1-G10 დადასტურებულია, `MoreFormsTests`-ის ფორმებიც - PR #13-ის განხილვის შემდეგ.
 
 func forms(_ noun: KartuliNoun, _ list: [KartuliNounForm]) -> [String] { list.map { noun.form($0) } }
 
@@ -57,6 +57,9 @@ struct ConfirmedTests {
         #expect(5.kartuliCounted(file, .genitive) == "5 ფაილის")
         #expect(5.kartuliCounted(file, .inside, inWords: true) == "ხუთ ფაილში")
         #expect(5.kartuliCounted(file, .genitive, inWords: true) == "ხუთი ფაილის")
+        // G5: one is written too, „1 ფაილი“. / G5: ერთიც იწერება, „1 ფაილი“.
+        #expect(1.kartuliCounted(file) == "1 ფაილი")
+        #expect(1.kartuliCounted(file, inWords: true) == "ერთი ფაილი")
     }
 
     @Test func attached() {
@@ -70,10 +73,10 @@ struct ConfirmedTests {
     }
 }
 
-/// ⚠️ Provisional: built by the same patterns, not yet in a confirmed table. Lasha reviews these in the PR.
-/// ⚠️ დროებითი: იგივე წესით აგებული, ჯერ დაუდასტურებელი. ლაშა ამას PR-ში გადახედავს.
-@Suite("Provisional forms / დროებითი ფორმები")
-struct ProvisionalTests {
+/// More forms built by the same patterns, confirmed in the review of PR #13.
+/// იმავე წესით აგებული ფორმები, დადასტურებული PR #13-ის განხილვისას.
+@Suite("More forms / დამატებითი ფორმები")
+struct MoreFormsTests {
     @Test func vowelStemsOtherForms() {
         let list: [KartuliNounForm] = [.adverbial, .on, .at, .until, .for]
         #expect(forms(KartuliNoun("მანქანა"), list) == ["მანქანად", "მანქანაზე", "მანქანასთან", "მანქანამდე", "მანქანისთვის"])
@@ -87,9 +90,11 @@ struct ProvisionalTests {
     }
 
     @Test func plurals() {
+        // Plural nominative. / მრავლობითის სახელობითი.
         #expect(KartuliNoun("მანქანა").plural.word == "მანქანები")
         #expect(KartuliNoun("ხე").plural.word == "ხეები")
         #expect(KartuliNoun("რადიო").plural.word == "რადიოები")
+        // The plural declines like an -ი noun. / მრავლობითი -ი-ზე დაბოლოებული სახელივით იბრუნვის.
         #expect(KartuliNoun("ფაილი").plural.form(.genitive) == "ფაილების")
     }
 

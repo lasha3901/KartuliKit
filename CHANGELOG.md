@@ -2,7 +2,7 @@
 
 ## Unreleased (0.4.0)
 
-- `KartuliGrammar`: `KartuliNoun` with cases (nominative, ergative, dative, genitive, instrumental, adverbial) and postpositions (-ში, -ზე, -თან, -დან, -მდე, -თვის) for nouns ending in -ი, -ა, -ე, -ო, -უ; vowel-losing stems from a built-in list (months) or `syncopatedStem:`, never guessed; plural with -ები; `kartuliCounted` (5 ფაილში, ხუთ ფაილში); `kartuliAttached` for Latin words and numbers (iPhone-ზე, 5-ში). Forms outside the confirmed tables are marked provisional.
+- `KartuliGrammar`: `KartuliNoun` with cases (nominative, ergative, dative, genitive, instrumental, adverbial) and postpositions (-ში, -ზე, -თან, -დან, -მდე, -თვის) for nouns ending in -ი, -ა, -ე, -ო, -უ; vowel-losing stems from a built-in list (months) or `syncopatedStem:`, never guessed; plural with -ები; `kartuliCounted` (5 ფაილში, ხუთ ფაილში); `kartuliAttached` for Latin words and numbers (iPhone-ზე, 5-ში).
 
 ## 0.3.0 - 2026-11-30
 
