@@ -55,6 +55,8 @@ Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
 Plugins/KartuliLintPlugin build tool plugin (SwiftPM + Xcode), stamp file output (v0.3)
 Plugins/KartuliLintCommand `swift package kartuli-lint` (v0.3)
 Examples/LintPluginSample sample package that CI builds to check the plugin
+rules/                    shared JSON: data/<module>/*.json tables, tests/<module>/*.json cases (see rules/README.md)
+Tests/KartuliTestSupport  loads rules/ JSON for Swift tests (Foundation, tests only)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps
 ```

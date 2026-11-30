@@ -1,0 +1,68 @@
+# Shared rules / საერთო წესები
+
+Language-neutral data tables and test cases for KartuliKit. The Swift package, and the planned TypeScript
+(npm) and Kotlin ports, must all pass the same cases. Only rules confirmed by Lasha go here.
+
+KartuliKit-ის ენაზე დამოუკიდებელი ცხრილები და ტესტები. Swift პაკეტმა და მომავალმა TypeScript (npm) და
+Kotlin ვერსიებმა ერთი და იგივე ტესტები უნდა გაიარონ. აქ მხოლოდ ლაშას მიერ დადასტურებული წესები იწერება.
+
+## Layout / სტრუქტურა
+
+```
+rules/
+  data/<module>/<table>.json      tables (letters, words, forms) / ცხრილები (ასოები, სიტყვები, ფორმები)
+  tests/<module>/<function>.json  test cases / ტესტები
+```
+
+`<module>` is the Swift module name without `Kartuli`, in lowercase: `translit`, `numbers`, `dates` ...
+`<module>` არის Swift მოდულის სახელი `Kartuli`-ს გარეშე, პატარა ასოებით.
+
+| File / ფაილი | Swift |
+| --- | --- |
+| `data/translit/romanization.json` | `Romanization.table`, `Romanization.archaic` |
+| `data/translit/keyboard-georgian-qwerty.json` | `KeyboardLayout.unshifted`, `.shifted` |
+| `tests/translit/romanize.json` | `romanized(_:)` |
+| `tests/translit/convert-keyboard-layout.json` | `convertingKeyboardLayout(_:layout:)` |
+
+## Test case files / ტესტების ფაილები
+
+```json
+{
+  "function": "romanize",
+  "description": { "en": "...", "ka": "..." },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    { "input": "თბილისი", "expected": "tbilisi" },
+    { "input": "წყალტუბო", "options": { "ejectiveMark": "apostrophe" }, "expected": "ts'q'alt'ubo" },
+    { "input": "ჱ", "expected": "ey", "provisional": true, "note": "archaic letter" }
+  ]
+}
+```
+
+- `function` - a language-neutral name; each port maps it to its own API.
+  ენაზე დამოუკიდებელი სახელი; თითოეული ვერსია მას თავის API-ს უკავშირებს.
+- `input`, `expected` - any JSON value (usually a string or a number). / ნებისმიერი JSON მნიშვნელობა.
+- `options` - optional; names and values are listed in `description`. / არასავალდებულო; სახელები `description`-შია.
+- `provisional: true` - ⚠️ not yet verified by Lasha. / ⚠️ ლაშას ჯერ არ გადაუმოწმებია.
+- `note` - for people only. / მხოლოდ ადამიანებისთვის.
+
+## Data files / ცხრილები
+
+Each file has `description` (`en`, `ka`) and `source`. The rest is the table, in the simplest JSON that keeps
+the order where order matters (arrays). JSON has no comments, so explanations go in `note` or `name` fields.
+
+თითოეულ ფაილს აქვს `description` (`en`, `ka`) და `source`. დანარჩენი ცხრილია, უმარტივეს JSON-ში.
+JSON-ში კომენტარი არ იწერება, ამიტომ ახსნა `note` ან `name` ველებშია.
+
+## How Swift uses them / როგორ იყენებს Swift
+
+- The library does **not** read JSON at run time: no Foundation, no resources, zero dependencies stay.
+  The tables stay in Swift, and a test (`Swift table = shared JSON table`) fails if a Swift table and its JSON
+  file differ. So JSON is the source; change the JSON first, then the Swift table.
+  ბიბლიოთეკა JSON-ს გაშვებისას **არ** კითხულობს: Foundation-ის, resource-ების და dependency-ების გარეშე.
+  ცხრილები Swift-შიც რჩება და ტესტი ჩავარდება, თუ Swift ცხრილი და JSON ფაილი განსხვავდება. წყარო JSON-ია:
+  ჯერ JSON იცვლება, მერე Swift.
+- Swift tests read `rules/tests/**` through the `KartuliTestSupport` target (tests only).
+  Swift-ის ტესტები `rules/tests/**`-ს `KartuliTestSupport` target-ით კითხულობს (მხოლოდ ტესტები).
+- Swift-only checks (types, default values, properties over all letters) stay in Swift tests.
+  მხოლოდ Swift-ის შემოწმებები (ტიპები, ნაგულისხმევი მნიშვნელობები, ყველა ასოზე შემოწმება) Swift-ში რჩება.

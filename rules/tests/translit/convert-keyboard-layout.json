@@ -1,0 +1,26 @@
+{
+  "function": "convertKeyboardLayout",
+  "description": {
+    "en": "input re-typed as if the other layout had been active. options.direction: latinToGeorgian or georgianToLatin.",
+    "ka": "input ისე აკრეფილი, თითქოს მეორე განლაგება ყოფილიყო ჩართული. options.direction: latinToGeorgian ან georgianToLatin."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    { "input": "gamarjoba", "options": { "direction": "latinToGeorgian" }, "expected": "გამარჯობა" },
+    { "input": "Tbilisi", "options": { "direction": "latinToGeorgian" }, "expected": "თბილისი" },
+    { "input": "saqarTvelo", "options": { "direction": "latinToGeorgian" }, "expected": "საქართველო" },
+    { "input": "Cemi", "options": { "direction": "latinToGeorgian" }, "expected": "ჩემი" },
+    { "input": "Wiqa", "options": { "direction": "latinToGeorgian" }, "expected": "ჭიქა" },
+    { "input": "wyali", "options": { "direction": "latinToGeorgian" }, "expected": "წყალი" },
+    { "input": "Rvino", "options": { "direction": "latinToGeorgian" }, "expected": "ღვინო" },
+    { "input": "Jangi", "options": { "direction": "latinToGeorgian" }, "expected": "ჟანგი" },
+    { "input": "Zma", "options": { "direction": "latinToGeorgian" }, "expected": "ძმა" },
+    { "input": "Sen", "options": { "direction": "latinToGeorgian" }, "expected": "შენ" },
+    { "input": "xelSekruleba", "options": { "direction": "latinToGeorgian" }, "expected": "ხელშეკრულება" },
+    { "input": "gamarjoba, 2026!", "options": { "direction": "latinToGeorgian" }, "expected": "გამარჯობა, 2026!", "note": "digits, spaces and punctuation are kept" },
+
+    { "input": "ჰელლო", "options": { "direction": "georgianToLatin" }, "expected": "hello" },
+    { "input": "ცარ", "options": { "direction": "georgianToLatin" }, "expected": "car" },
+    { "input": "თბილისი", "options": { "direction": "georgianToLatin" }, "expected": "Tbilisi" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "description": {
+    "en": "Standard Georgian phonetic layout on US QWERTY, the same on macOS and iOS. Shift + a key without its own entry in 'shifted' types the unshifted letter.",
+    "ka": "სტანდარტული ქართული ფონეტიკური განლაგება US QWERTY-ზე, ერთნაირი macOS-ზე და iOS-ზე. Shift + კლავიში, რომელიც 'shifted'-ში არ არის, Shift-ის გარეშე ასოს კრეფს."
+  },
+  "source": "Lasha 2026-11-29",
+  "unshifted": {
+    "a": "ა", "b": "ბ", "c": "ც", "d": "დ", "e": "ე", "f": "ფ", "g": "გ", "h": "ჰ",
+    "i": "ი", "j": "ჯ", "k": "კ", "l": "ლ", "m": "მ", "n": "ნ", "o": "ო", "p": "პ",
+    "q": "ქ", "r": "რ", "s": "ს", "t": "ტ", "u": "უ", "v": "ვ", "w": "წ", "x": "ხ",
+    "y": "ყ", "z": "ზ"
+  },
+  "shifted": {
+    "W": "ჭ", "R": "ღ", "T": "თ", "S": "შ", "J": "ჟ", "Z": "ძ", "C": "ჩ"
+  }
+}

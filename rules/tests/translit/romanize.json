@@ -1,0 +1,40 @@
+{
+  "function": "romanize",
+  "description": {
+    "en": "input romanized with the National System (2002). options.ejectiveMark: none (default), apostrophe, typographicApostrophe.",
+    "ka": "input-ის რომანიზაცია ეროვნული სისტემით (2002). options.ejectiveMark: none (ნაგულისხმევი), apostrophe, typographicApostrophe."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    { "input": "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ", "expected": "abgdevztiklmnopzhrstupkghqshchtsdztschkhjh", "note": "full alphabet" },
+    { "input": "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ", "options": { "ejectiveMark": "apostrophe" }, "expected": "abgdevztik'lmnop'zhrst'upkghq'shchtsdzts'ch'khjh", "note": "full alphabet" },
+
+    { "input": "თბილისი", "expected": "tbilisi" },
+    { "input": "ქუთაისი", "expected": "kutaisi" },
+    { "input": "ბათუმი", "expected": "batumi" },
+    { "input": "რუსთავი", "expected": "rustavi" },
+    { "input": "ზუგდიდი", "expected": "zugdidi" },
+    { "input": "მცხეთა", "expected": "mtskheta" },
+    { "input": "საქართველო", "expected": "sakartvelo" },
+    { "input": "წყალტუბო", "expected": "tsqaltubo" },
+    { "input": "ჭიათურა", "expected": "chiatura" },
+    { "input": "ღვინო", "expected": "ghvino" },
+    { "input": "ჟინვალი", "expected": "zhinvali" },
+
+    { "input": "წყალტუბო", "options": { "ejectiveMark": "apostrophe" }, "expected": "ts'q'alt'ubo" },
+    { "input": "ჭიათურა", "options": { "ejectiveMark": "apostrophe" }, "expected": "ch'iatura" },
+    { "input": "კახეთი", "options": { "ejectiveMark": "apostrophe" }, "expected": "k'akheti" },
+    { "input": "გურჯაანი", "options": { "ejectiveMark": "apostrophe" }, "expected": "gurjaani" },
+    { "input": "კახეთი", "options": { "ejectiveMark": "typographicApostrophe" }, "expected": "k’akheti" },
+
+    { "input": "ᲗᲑᲘᲚᲘᲡᲘ", "expected": "TBILISI", "note": "Mtavruli becomes uppercase Latin" },
+    { "input": "ᲨᲝᲗᲐ ᲠᲣᲡᲗᲐᲕᲔᲚᲘ", "expected": "SHOTA RUSTAVELI" },
+    { "input": "ႵႠႰႧႥႤႪႨ", "expected": "kartveli", "note": "Khutsuri is read like Mkhedruli" },
+
+    { "input": "iPhone 17 - ₾ 3 499", "expected": "iPhone 17 - ₾ 3 499", "note": "non-Georgian text is kept" },
+    { "input": "„თბილისი“, 2026", "expected": "„tbilisi“, 2026" },
+
+    { "input": "ჱ ჲ ჳ ჴ ჵ ჶ ჷ ჹ", "expected": "ey y w q o f e g", "provisional": true, "note": "archaic letters by pronunciation" },
+    { "input": "ჸ ჺ", "expected": " ", "provisional": true, "note": "letters without a Latin sound are dropped" }
+  ]
+}

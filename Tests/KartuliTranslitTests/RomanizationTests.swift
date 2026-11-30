@@ -1,77 +1,49 @@
 // Tests for the National System (2002) romanization.
 // ტესტები: ეროვნული სისტემის (2002) რომანიზაცია.
+//
+// Examples live in `rules/tests/translit/romanize.json`, shared with the other language ports.
+// მაგალითები `rules/tests/translit/romanize.json`-შია, საერთო სხვა ენების ვერსიებთან.
 
 import Testing
 import KartuliCore
+import KartuliTestSupport
 @testable import KartuliTranslit
 
 @Suite("National romanization (2002) / ეროვნული რომანიზაცია (2002)")
 struct RomanizationTests {
-    @Test("Full alphabet table / სრული ანბანი")
-    func alphabet() {
-        let georgian = "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ"
-        #expect(georgian.romanized() == "abgdevztiklmnopzhrstupkghqshchtsdztschkhjh")
-        #expect(georgian.romanized(.nationalWithApostrophes)
-            == "abgdevztik'lmnop'zhrst'upkghq'shchtsdzts'ch'khjh")
+    @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("translit/romanize"))
+    func shared(_ example: SharedCase) throws {
+        let mark: Romanization.EjectiveMark = switch example.options["ejectiveMark"]?.string ?? "none" {
+        case "apostrophe": .apostrophe
+        case "typographicApostrophe": .typographicApostrophe
+        default: .none
+        }
+        let input = try #require(example.input.string)
+        #expect(input.romanized(Romanization(ejectiveMark: mark)) == example.expected.string)
+    }
+
+    @Test("Swift table = shared JSON table / Swift-ის ცხრილი = საერთო JSON ცხრილი")
+    func tableMatchesSharedData() throws {
+        let data = SharedRules.json("data/translit/romanization")
+        func entries(_ key: String) throws -> [Unicode.Scalar: Romanization.Entry] {
+            var result: [Unicode.Scalar: Romanization.Entry] = [:]
+            for item in try #require(data[key]?.array) {
+                let georgian = try #require(item["georgian"]?.string?.unicodeScalars.first)
+                let latin = try #require(item["latin"]?.string)
+                result[georgian] = .init(latin: latin, isEjective: item["ejective"]?.bool ?? false)
+            }
+            return result
+        }
+        #expect(try entries("letters") == Romanization.table)
+        #expect(try entries("archaic") == Romanization.archaic)
+        #expect(data["ejectiveMarks"]?["apostrophe"]?.string == "'")
+        #expect(data["ejectiveMarks"]?["typographicApostrophe"]?.string == "\u{2019}")
     }
 
     @Test("Default is without apostrophes / ნაგულისხმევი აპოსტროფების გარეშეა")
     func defaultHasNoApostrophes() {
         #expect("წყალტუბო".romanized() == "tsqaltubo")
         #expect(Romanization() == .national)
-    }
-
-    @Test("Place names / გეოგრაფიული სახელები",
-          arguments: [
-              ("თბილისი", "tbilisi"),
-              ("ქუთაისი", "kutaisi"),
-              ("ბათუმი", "batumi"),
-              ("რუსთავი", "rustavi"),
-              ("ზუგდიდი", "zugdidi"),
-              ("მცხეთა", "mtskheta"),
-              ("საქართველო", "sakartvelo"),
-              ("წყალტუბო", "tsqaltubo"),
-              ("ჭიათურა", "chiatura"),
-              ("ღვინო", "ghvino"),
-              ("ჟინვალი", "zhinvali"),
-          ])
-    func placeNames(georgian: String, latin: String) {
-        #expect(georgian.romanized() == latin)
-    }
-
-    @Test("With apostrophes / აპოსტროფებით",
-          arguments: [
-              ("წყალტუბო", "ts'q'alt'ubo"),
-              ("ჭიათურა", "ch'iatura"),
-              ("კახეთი", "k'akheti"),
-              ("გურჯაანი", "gurjaani"),
-          ])
-    func withApostrophes(georgian: String, latin: String) {
-        #expect(georgian.romanized(.nationalWithApostrophes) == latin)
-    }
-
-    @Test("Typographic apostrophe / ტიპოგრაფიული აპოსტროფი")
-    func typographic() {
-        #expect("კახეთი".romanized(Romanization(ejectiveMark: .typographicApostrophe)) == "k\u{2019}akheti")
-    }
-
-    @Test("Mtavruli becomes uppercase Latin / მთავრული ხდება uppercase ლათინური")
-    func mtavruli() {
-        #expect("ᲗᲑᲘᲚᲘᲡᲘ".romanized() == "TBILISI")
-        #expect("ᲨᲝᲗᲐ ᲠᲣᲡᲗᲐᲕᲔᲚᲘ".romanized() == "SHOTA RUSTAVELI")
-    }
-
-    @Test("Non-Georgian text is kept / არაქართული ტექსტი რჩება")
-    func passthrough() {
-        #expect("iPhone 17 - ₾ 3 499".romanized() == "iPhone 17 - ₾ 3 499")
-        #expect("„თბილისი“, 2026".romanized() == "„tbilisi“, 2026")
-    }
-
-    // ⚠️ Provisional values, to be verified. / ⚠️ წინასწარი მნიშვნელობები, გადასამოწმებელი.
-    @Test("Archaic letters follow pronunciation / არქაული ასოები გამოთქმით")
-    func archaic() {
-        #expect("ჱ ჲ ჳ ჴ ჵ ჶ ჷ ჹ".romanized() == "ey y w q o f e g")
-        #expect("ჸ ჺ".romanized() == " ")
     }
 
     @Test("No Georgian letter is left in the output / შედეგში ქართული ასო არ რჩება")
@@ -84,10 +56,5 @@ struct RomanizationTests {
             #expect(all.mkhedruliToMtavruli().romanized(romanization).containsGeorgian == false)
             #expect(all.mkhedruliToAsomtavruli().romanized(romanization).containsGeorgian == false)
         }
-    }
-
-    @Test("Khutsuri is read like Mkhedruli / ხუცური მხედრულივით იკითხება")
-    func khutsuri() {
-        #expect("ႵႠႰႧႥႤႪႨ".romanized() == "kartveli")
     }
 }

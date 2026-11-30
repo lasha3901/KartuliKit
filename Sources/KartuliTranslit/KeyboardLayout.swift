@@ -15,6 +15,9 @@ public enum KeyboardLayout: Sendable, Hashable, CaseIterable {
     /// Shift სხვა ასოს შვიდ კლავიშზე იძლევა: R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ.
     case georgianQWERTY
 
+    // Shared source for both tables: `rules/data/translit/keyboard-georgian-qwerty.json`; a test compares them.
+    // ორივე ცხრილის საერთო წყარო: `rules/data/translit/keyboard-georgian-qwerty.json`; ტესტი ადარებს.
+
     /// Keys that give a different letter with Shift. / კლავიშები, რომლებიც Shift-ით სხვა ასოს იძლევა.
     static let shifted: [Character: Character] = [
         "W": "ჭ", "R": "ღ", "T": "თ", "S": "შ", "J": "ჟ", "Z": "ძ", "C": "ჩ",

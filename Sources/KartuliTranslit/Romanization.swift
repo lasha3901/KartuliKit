@@ -57,7 +57,7 @@ public struct Romanization: Sendable, Hashable {
         }
     }
 
-    private struct Entry: Sendable, Hashable {
+    struct Entry: Sendable, Hashable {
         let latin: String
         let isEjective: Bool
     }
@@ -69,7 +69,10 @@ public struct Romanization: Sendable, Hashable {
     /// ასო, რომელსაც ლათინურში საკუთარი ბგერა არ აქვს, იშლება. შედეგში ქართული ასო არ რჩება.
     ///
     /// ⚠️ Provisional, to be verified (Lasha, 2026-11-29). / ⚠️ წინასწარია, გადასამოწმებელი.
-    private static let archaic: [Unicode.Scalar: Entry] = [
+    ///
+    /// Shared source: `rules/data/translit/romanization.json` (`archaic`).
+    /// საერთო წყარო: `rules/data/translit/romanization.json` (`archaic`).
+    static let archaic: [Unicode.Scalar: Entry] = [
         "ჱ": Entry(latin: "ey", isEjective: false),  // he
         "ჲ": Entry(latin: "y", isEjective: false),   // hie
         "ჳ": Entry(latin: "w", isEjective: false),   // vie
@@ -87,7 +90,10 @@ public struct Romanization: Sendable, Hashable {
     ]
 
     /// The 33 letters of the modern alphabet. / თანამედროვე ანბანის 33 ასო.
-    private static let table: [Unicode.Scalar: Entry] = [
+    ///
+    /// Shared source: `rules/data/translit/romanization.json`; a test checks that both are the same.
+    /// საერთო წყარო: `rules/data/translit/romanization.json`; ტესტი ამოწმებს, რომ ორივე ერთნაირია.
+    static let table: [Unicode.Scalar: Entry] = [
         "ა": Entry(latin: "a", isEjective: false),
         "ბ": Entry(latin: "b", isEjective: false),
         "გ": Entry(latin: "g", isEjective: false),
