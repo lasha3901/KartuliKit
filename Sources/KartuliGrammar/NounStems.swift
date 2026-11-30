@@ -5,17 +5,14 @@ extension KartuliNoun {
     /// Endings of the noun forms (``KartuliNounForm``), longest first. The plural adds ებ before them.
     ///
     /// სახელის ფორმების დაბოლოებები (``KartuliNounForm``), გრძელიდან მოკლისკენ. მრავლობითი მათ წინ ებ-ს ამატებს.
-    public static let formEndings: [String] = [
-        "ისთვის", "სთვის", "იდან", "ამდე", "სთან", "თან", "დან", "მდე",
-        "ში", "ზე", "ის", "ით", "თი", "ად", "მა", "დ", "მ", "ს", "ი",
-    ]
+    public static var formEndings: [String] { NounTables.formEndings }
 
     /// The plural marker before a case ending: ფაილ-ებ-ში. / მრავლობითის ნიშანი: ფაილ-ებ-ში.
-    public static let pluralMarker = "ებ"
+    public static var pluralMarker: String { NounTables.pluralMarker }
 
     /// Final vowels that some forms drop (ფაილი → ფაილს, მანქანა → მანქანის). ო and უ always stay (რადიოს).
     /// ბოლო ხმოვნები, რომლებიც ზოგ ფორმაში იკვეცება. ო და უ ყოველთვის რჩება (რადიოს).
-    public static let droppedFinalVowels: [String] = ["ა", "ე", "ი"]
+    public static var droppedFinalVowels: [String] { NounTables.droppedFinalVowels }
 
     /// Syncopated stem → full stem, from the built-in list (იანვრ → იანვარ).
     /// შეკვეცილი ფუძე → სრული ფუძე, ჩაშენებული სიიდან (იანვრ → იანვარ).
@@ -24,7 +21,7 @@ extension KartuliNoun {
     )
 
     /// The shortest stem used for search, in letters (S2). / ძებნის ფუძის მინიმალური სიგრძე (S2).
-    public static let minimumStemLength = 3
+    public static var minimumStemLength: Int { NounTables.minimumStemLength }
 }
 
 extension StringProtocol {

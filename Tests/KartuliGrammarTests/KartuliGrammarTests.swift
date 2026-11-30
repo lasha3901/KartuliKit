@@ -1,171 +1,124 @@
+// Tests for noun forms, number + noun, Latin words and adjectives.
+// ტესტები: სახელის ფორმები, რიცხვი + სახელი, ლათინური სიტყვები, ზედსართავები.
+//
+// G1-G10 and A1-A3 confirmed by Lasha (2026-11-30), with the extra forms from the review of PR #13.
+// Examples live in `rules/tests/grammar/*.json`, tables in `rules/data/grammar/*.json`,
+// shared with the other language ports.
+// G1-G10 და A1-A3 დადასტურებულია (PR #13-ის განხილვის ფორმებითაც). მაგალითები `rules/tests/grammar/*.json`-შია,
+// ცხრილები `rules/data/grammar/*.json`-ში, საერთო სხვა ენების ვერსიებთან.
+
 import Testing
+import KartuliTestSupport
 @testable import KartuliGrammar
 
-// G1-G10 confirmed by Lasha (2026-11-30), and the extra forms in `MoreFormsTests` after review of PR #13.
-// G1-G10 დადასტურებულია, `MoreFormsTests`-ის ფორმებიც - PR #13-ის განხილვის შემდეგ.
+let formIDs: [String: KartuliNounForm] = [
+    "nominative": .nominative, "ergative": .ergative, "dative": .dative, "genitive": .genitive,
+    "instrumental": .instrumental, "adverbial": .adverbial, "inside": .inside, "on": .on, "at": .at,
+    "from": .from, "until": .until, "for": .for,
+]
 
-func forms(_ noun: KartuliNoun, _ list: [KartuliNounForm]) -> [String] { list.map { noun.form($0) } }
+/// `options.form` of a case, nominative if missing. / მაგალითის `options.form`, ნაგულისხმევად nominative.
+func form(_ example: SharedCase) throws -> KartuliNounForm {
+    guard let id = example.options["form"]?.string else { return .nominative }
+    return try #require(formIDs[id])
+}
 
-@Suite("Confirmed forms / დადასტურებული ფორმები")
-struct ConfirmedTests {
-    @Test func consonantStem() {
-        // G1 + G2 with ფაილი. / G1 და G2, ფაილი.
-        #expect(forms(KartuliNoun("ფაილი"), KartuliNounForm.allCases) == [
-            "ფაილი", "ფაილმა", "ფაილს", "ფაილის", "ფაილით", "ფაილად",
-            "ფაილში", "ფაილზე", "ფაილთან", "ფაილიდან", "ფაილამდე", "ფაილისთვის",
-        ])
+/// A noun from a JSON object: word, syncopatedStem, adjectives, plural.
+/// სახელი JSON ობიექტიდან: word, syncopatedStem, adjectives, plural.
+func noun(_ value: JSONValue?) throws -> KartuliNoun {
+    let word = try #require(value?["word"]?.string)
+    let noun = KartuliNoun(
+        word,
+        syncopatedStem: value?["syncopatedStem"]?.string,
+        adjectives: value?["adjectives"]?.array?.compactMap(\.string) ?? []
+    )
+    return value?["plural"]?.bool == true ? noun.plural : noun
+}
+
+@Suite("Noun forms / სახელის ფორმები")
+struct NounFormTests {
+    @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("grammar/noun-form"))
+    func shared(_ example: SharedCase) throws {
+        #expect(try noun(example.input).form(try form(example)) == example.expected.string)
     }
 
-    @Test func vowelStems() {
-        // G4. / G4.
-        let list: [KartuliNounForm] = [.ergative, .dative, .genitive, .instrumental, .inside, .from]
-        #expect(forms(KartuliNoun("მანქანა"), list) == ["მანქანამ", "მანქანას", "მანქანის", "მანქანით", "მანქანაში", "მანქანიდან"])
-        #expect(forms(KartuliNoun("ხე"), list) == ["ხემ", "ხეს", "ხის", "ხით", "ხეში", "ხიდან"])
-        #expect(forms(KartuliNoun("რადიო"), list) == ["რადიომ", "რადიოს", "რადიოს", "რადიოთი", "რადიოში", "რადიოდან"])
-        #expect(forms(KartuliNoun("ბუ"), list) == ["ბუმ", "ბუს", "ბუს", "ბუთი", "ბუში", "ბუდან"])
+    @Test("Plural / მრავლობითი", arguments: SharedRules.cases("grammar/plural"))
+    func plural(_ example: SharedCase) throws {
+        let word = try #require(example.input.string)
+        #expect(KartuliNoun(word).plural.word == example.expected.string)
     }
 
-    @Test func monthsAndWeekdays() {
-        // The Dates tables (D2, D3) follow from the same rules. / Dates-ის ცხრილები იმავე წესებიდან გამოდის.
-        let list: [KartuliNounForm] = [.genitive, .dative, .inside, .until, .from]
-        #expect(forms(KartuliNoun("ნოემბერი"), list) == ["ნოემბრის", "ნოემბერს", "ნოემბერში", "ნოემბრამდე", "ნოემბრიდან"])
-        #expect(forms(KartuliNoun("თებერვალი"), list) == ["თებერვლის", "თებერვალს", "თებერვალში", "თებერვლამდე", "თებერვლიდან"])
-        #expect(forms(KartuliNoun("მარტი"), list) == ["მარტის", "მარტს", "მარტში", "მარტამდე", "მარტიდან"])
-        #expect(forms(KartuliNoun("აგვისტო"), list) == ["აგვისტოს", "აგვისტოს", "აგვისტოში", "აგვისტომდე", "აგვისტოდან"])
-        let weekday: [KartuliNounForm] = [.genitive, .dative, .until, .from]
-        #expect(forms(KartuliNoun("ორშაბათი"), weekday) == ["ორშაბათის", "ორშაბათს", "ორშაბათამდე", "ორშაბათიდან"])
-        #expect(forms(KartuliNoun("კვირა"), weekday) == ["კვირის", "კვირას", "კვირამდე", "კვირიდან"])
+    @Test("Number + noun / რიცხვი + სახელი", arguments: SharedRules.cases("grammar/counted"))
+    func counted(_ example: SharedCase) throws {
+        let number = try #require(example.input["number"]?.int)
+        let inWords = example.options["inWords"]?.bool ?? false
+        #expect(number.kartuliCounted(try noun(example.input["noun"]), try form(example), inWords: inWords)
+            == example.expected.string)
     }
 
-    @Test func appStem() {
-        // G3: stems are never guessed; the app gives them. / G3: ფუძე არ გამოიცნობა, აპი აძლევს.
-        #expect(KartuliNoun("ფანჯარა", syncopatedStem: "ფანჯრ").form(.genitive) == "ფანჯრის")
-        #expect(KartuliNoun("ფანჯარა").form(.genitive) == "ფანჯარის")  // no stem given: no guessing
+    @Test("Latin words and numbers / ლათინური სიტყვები და რიცხვები", arguments: SharedRules.cases("grammar/attached"))
+    func attached(_ example: SharedCase) throws {
+        let word = try #require(example.input.string)
+        #expect(word.kartuliAttached(try form(example)) == example.expected.string)
     }
 
-    @Test func plural() {
-        // G6: only -ები. / G6: მხოლოდ -ები.
-        #expect(KartuliNoun("ფაილი").plural.word == "ფაილები")
-        #expect(KartuliNoun("ფაილი").plural.form(.inside) == "ფაილებში")
-    }
-
-    @Test func counted() {
-        // G5. / G5.
-        let file = KartuliNoun("ფაილი")
-        #expect(5.kartuliCounted(file) == "5 ფაილი")
-        #expect(5.kartuliCounted(file, .inside) == "5 ფაილში")
-        #expect(5.kartuliCounted(file, .genitive) == "5 ფაილის")
-        #expect(5.kartuliCounted(file, .inside, inWords: true) == "ხუთ ფაილში")
-        #expect(5.kartuliCounted(file, .genitive, inWords: true) == "ხუთი ფაილის")
-        // G5: one is written too, „1 ფაილი“. / G5: ერთიც იწერება, „1 ფაილი“.
-        #expect(1.kartuliCounted(file) == "1 ფაილი")
-        #expect(1.kartuliCounted(file, inWords: true) == "ერთი ფაილი")
-    }
-
-    @Test func attached() {
-        // G7: always with a hyphen. / G7: ყოველთვის დეფისით.
-        #expect("iPhone".kartuliAttached(.on) == "iPhone-ზე")
-        #expect("iPhone".kartuliAttached(.genitive) == "iPhone-ის")
-        #expect("Wi-Fi".kartuliAttached(.instrumental) == "Wi-Fi-ით")
-        #expect("5".kartuliAttached(.inside) == "5-ში")
-        #expect("2026".kartuliAttached(.genitive) == "2026-ის")
-        #expect(KartuliNoun("iPhone").form(.on) == "iPhone-ზე")
+    @Test("Adjective alone / მხოლოდ ზედსართავი", arguments: SharedRules.cases("grammar/adjective"))
+    func adjective(_ example: SharedCase) throws {
+        let word = try #require(example.input.string)
+        #expect(word.kartuliAdjective(try form(example)) == example.expected.string)
     }
 }
 
-/// More forms built by the same patterns, confirmed in the review of PR #13.
-/// იმავე წესით აგებული ფორმები, დადასტურებული PR #13-ის განხილვისას.
-@Suite("More forms / დამატებითი ფორმები")
-struct MoreFormsTests {
-    @Test func vowelStemsOtherForms() {
-        let list: [KartuliNounForm] = [.adverbial, .on, .at, .until, .for]
-        #expect(forms(KartuliNoun("მანქანა"), list) == ["მანქანად", "მანქანაზე", "მანქანასთან", "მანქანამდე", "მანქანისთვის"])
-        #expect(forms(KartuliNoun("ხე"), list) == ["ხედ", "ხეზე", "ხესთან", "ხემდე", "ხისთვის"])
-        #expect(forms(KartuliNoun("რადიო"), list) == ["რადიოდ", "რადიოზე", "რადიოსთან", "რადიომდე", "რადიოსთვის"])
+@Suite("Swift tables = shared JSON / Swift-ის ცხრილები = საერთო JSON")
+struct GrammarTableTests {
+    func rule(_ value: JSONValue?) -> FormRule? {
+        guard let base = value?["base"]?.string.flatMap(FormRule.Base.init(rawValue:)),
+              let ending = value?["ending"]?.string else { return nil }
+        return FormRule(base, ending)
     }
 
-    @Test func monthsOtherForms() {
-        #expect(forms(KartuliNoun("ნოემბერი"), [.ergative, .instrumental, .adverbial, .for]) ==
-            ["ნოემბერმა", "ნოემბრით", "ნოემბრად", "ნოემბრისთვის"])
+    func rules(_ value: JSONValue?) throws -> [KartuliNounForm: FormRule] {
+        var result: [KartuliNounForm: FormRule] = [:]
+        for (id, item) in try #require(value?.object) {
+            result[try #require(formIDs[id])] = try #require(rule(item))
+        }
+        return result
     }
 
-    @Test func plurals() {
-        // Plural nominative. / მრავლობითის სახელობითი.
-        #expect(KartuliNoun("მანქანა").plural.word == "მანქანები")
-        #expect(KartuliNoun("ხე").plural.word == "ხეები")
-        #expect(KartuliNoun("რადიო").plural.word == "რადიოები")
-        // The plural declines like an -ი noun. / მრავლობითი -ი-ზე დაბოლოებული სახელივით იბრუნვის.
-        #expect(KartuliNoun("ფაილი").plural.form(.genitive) == "ფაილების")
+    @Test func nouns() throws {
+        let data = SharedRules.json("data/grammar/nouns")
+        #expect(data["forms"]?.array?.compactMap(\.string).count == KartuliNounForm.allCases.count)
+        let classes = try #require(data["classes"]?.array)
+        #expect(classes.count == NounTables.classes.count)
+        for (json, swift) in zip(classes, NounTables.classes) {
+            #expect(json["id"]?.string == swift.id)
+            #expect(json["finalLetters"]?.array?.compactMap { $0.string?.first } == swift.finalLetters)
+            #expect(rule(json["plural"]) == swift.plural, "\(swift.id)")
+            #expect(try rules(json["forms"]) == swift.forms, "\(swift.id)")
+        }
+        let attached = data["attached"]
+        #expect(attached?["separator"]?.string == NounTables.attachedSeparator)
+        #expect(attached?["plural"]?.string == NounTables.attachedPlural)
+        var endings: [KartuliNounForm: String] = [:]
+        for (id, ending) in try #require(attached?["endings"]?.object) {
+            endings[try #require(formIDs[id])] = ending.string
+        }
+        #expect(endings == NounTables.attachedEndings)
+        let known = try #require(data["knownStems"]?.object)
+        #expect(known.mapValues { $0.string ?? "" } == NounTables.knownStems)
     }
 
-    @Test func countedWords() {
-        let file = KartuliNoun("ფაილი")
-        #expect(5.kartuliCounted(file, .ergative, inWords: true) == "ხუთმა ფაილმა")
-        #expect(5.kartuliCounted(file, .instrumental, inWords: true) == "ხუთი ფაილით")
-        #expect(8.kartuliCounted(file, .inside, inWords: true) == "რვა ფაილში")
-        #expect(25.kartuliCounted(file, .inside, inWords: true) == "ოცდახუთ ფაილში")
+    @Test func adjectives() throws {
+        let data = SharedRules.json("data/grammar/adjectives")
+        #expect(data["changingFinalLetter"]?.string?.first == NounTables.adjectiveChangingFinalLetter)
+        #expect(try rules(data["forms"]) == NounTables.adjectiveForms)
     }
 
-    @Test func attachedOther() {
-        #expect("iPhone".kartuliAttached(.ergative) == "iPhone-მა")
-        #expect("iPhone".kartuliAttached(.from) == "iPhone-იდან")
-        #expect("iPhone".kartuliAttached(.at) == "iPhone-თან")
-    }
-}
-
-// A1-A3 confirmed by Lasha (2026-11-30). / A1-A3 დადასტურებულია ლაშას მიერ.
-@Suite("Adjectives / ზედსართავები")
-struct AdjectiveTests {
-    @Test func consonantStemAdjective() {
-        // A1: დიდი ფაილი in every form. / A1: დიდი ფაილი ყველა ფორმაში.
-        #expect(forms(KartuliNoun("ფაილი", adjectives: ["დიდი"]), KartuliNounForm.allCases) == [
-            "დიდი ფაილი", "დიდმა ფაილმა", "დიდ ფაილს", "დიდი ფაილის", "დიდი ფაილით", "დიდ ფაილად",
-            "დიდ ფაილში", "დიდ ფაილზე", "დიდ ფაილთან", "დიდი ფაილიდან", "დიდ ფაილამდე", "დიდი ფაილისთვის",
-        ])
-    }
-
-    @Test func noSyncope() {
-        // A1: no syncope in the adjective. / A1: ზედსართავში კვეცა არ ხდება.
-        #expect(KartuliNoun("ვაშლი", adjectives: ["წითელი"]).form(.genitive) == "წითელი ვაშლის")
-        #expect(KartuliNoun("ფაილი", adjectives: ["ახალი"]).form(.inside) == "ახალ ფაილში")
-        #expect(KartuliNoun("ფაილი", adjectives: ["ახალი"]).form(.ergative) == "ახალმა ფაილმა")
-    }
-
-    @Test func vowelStemAdjective() {
-        // A2: never changes. / A2: არასდროს იცვლება.
-        let tree = KartuliNoun("ხე", adjectives: ["მწვანე"])
-        #expect(forms(tree, [.nominative, .ergative, .dative, .genitive, .instrumental, .adverbial]) == [
-            "მწვანე ხე", "მწვანე ხემ", "მწვანე ხეს", "მწვანე ხის", "მწვანე ხით", "მწვანე ხედ",
-        ])
-        #expect(forms(tree, [.inside, .from, .for]) == ["მწვანე ხეში", "მწვანე ხიდან", "მწვანე ხისთვის"])
-        let second = KartuliNoun("ფაილი", adjectives: ["მეორე"])
-        #expect(forms(second, [.ergative, .inside]) == ["მეორე ფაილმა", "მეორე ფაილში"])
-    }
-
-    @Test func pluralAndSeveral() {
-        // A3. / A3.
-        let big = KartuliNoun("ფაილი", adjectives: ["დიდი"]).plural
-        #expect(forms(big, [.nominative, .ergative, .inside, .genitive]) == [
-            "დიდი ფაილები", "დიდმა ფაილებმა", "დიდ ფაილებში", "დიდი ფაილების",
-        ])
-        let bigNew = KartuliNoun("ფაილი", adjectives: ["დიდი", "ახალი"])
-        #expect(bigNew.form(.inside) == "დიდ ახალ ფაილში")
-        #expect(bigNew.form(.ergative) == "დიდმა ახალმა ფაილმა")
-        #expect(KartuliNoun("ხე", adjectives: ["დიდი", "მწვანე"]).form(.on) == "დიდ მწვანე ხეზე")
-    }
-
-    @Test func withNumbers() {
-        // A3: number + adjective + noun. / A3: რიცხვი + ზედსართავი + სახელი.
-        let big = KartuliNoun("ფაილი", adjectives: ["დიდი"])
-        #expect(5.kartuliCounted(big, .inside, inWords: true) == "ხუთ დიდ ფაილში")
-        #expect(5.kartuliCounted(big, .genitive, inWords: true) == "ხუთი დიდი ფაილის")
-        #expect(5.kartuliCounted(big, .inside) == "5 დიდ ფაილში")
-    }
-
-    @Test func singleWord() {
-        #expect("დიდი".kartuliAdjective(.inside) == "დიდ")
-        #expect("დიდი".kartuliAdjective(.ergative) == "დიდმა")
-        #expect("დიდი".kartuliAdjective(.genitive) == "დიდი")
-        #expect("მწვანე".kartuliAdjective(.ergative) == "მწვანე")
+    @Test func nounStems() {
+        let data = SharedRules.json("data/grammar/noun-stems")
+        #expect(data["formEndings"]?.array?.compactMap(\.string) == NounTables.formEndings)
+        #expect(data["pluralMarker"]?.string == NounTables.pluralMarker)
+        #expect(data["droppedFinalVowels"]?.array?.compactMap(\.string) == NounTables.droppedFinalVowels)
+        #expect(data["minimumStemLength"]?.int == NounTables.minimumStemLength)
     }
 }

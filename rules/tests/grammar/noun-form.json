@@ -1,0 +1,154 @@
+{
+  "function": "nounForm",
+  "description": {
+    "en": "input.word (nominative) in options.form, with input.adjectives before it (nominative, they agree), in the plural if input.plural is true. input.syncopatedStem: a stem given by the app. Forms: nominative, ergative, dative, genitive, instrumental, adverbial, inside (-ში), on (-ზე), at (-თან), from (-დან), until (-მდე), for (-თვის).",
+    "ka": "input.word (სახელობითი) options.form ფორმაში, წინ input.adjectives (სახელობითში, ეთანხმებიან), მრავლობითში, თუ input.plural არის true. input.syncopatedStem: აპის მიცემული ფუძე. ფორმები: nominative, ergative, dative, genitive, instrumental, adverbial, inside (-ში), on (-ზე), at (-თან), from (-დან), until (-მდე), for (-თვის)."
+  },
+  "source": "Lasha 2026-11-30 (G1-G7, PR #13 review, A1-A3)",
+  "cases": [
+    {"input": {"word": "ფაილი"}, "options": {"form": "nominative"}, "expected": "ფაილი"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "ergative"}, "expected": "ფაილმა"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "dative"}, "expected": "ფაილს"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "genitive"}, "expected": "ფაილის"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "instrumental"}, "expected": "ფაილით"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "adverbial"}, "expected": "ფაილად"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "inside"}, "expected": "ფაილში"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "on"}, "expected": "ფაილზე"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "at"}, "expected": "ფაილთან"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "from"}, "expected": "ფაილიდან"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "until"}, "expected": "ფაილამდე"},
+    {"input": {"word": "ფაილი"}, "options": {"form": "for"}, "expected": "ფაილისთვის"},
+
+    {"input": {"word": "მანქანა"}, "options": {"form": "ergative"}, "expected": "მანქანამ"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "dative"}, "expected": "მანქანას"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "genitive"}, "expected": "მანქანის"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "instrumental"}, "expected": "მანქანით"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "inside"}, "expected": "მანქანაში"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "from"}, "expected": "მანქანიდან"},
+
+    {"input": {"word": "ხე"}, "options": {"form": "ergative"}, "expected": "ხემ"},
+    {"input": {"word": "ხე"}, "options": {"form": "dative"}, "expected": "ხეს"},
+    {"input": {"word": "ხე"}, "options": {"form": "genitive"}, "expected": "ხის"},
+    {"input": {"word": "ხე"}, "options": {"form": "instrumental"}, "expected": "ხით"},
+    {"input": {"word": "ხე"}, "options": {"form": "inside"}, "expected": "ხეში"},
+    {"input": {"word": "ხე"}, "options": {"form": "from"}, "expected": "ხიდან"},
+
+    {"input": {"word": "რადიო"}, "options": {"form": "ergative"}, "expected": "რადიომ"},
+    {"input": {"word": "რადიო"}, "options": {"form": "dative"}, "expected": "რადიოს"},
+    {"input": {"word": "რადიო"}, "options": {"form": "genitive"}, "expected": "რადიოს"},
+    {"input": {"word": "რადიო"}, "options": {"form": "instrumental"}, "expected": "რადიოთი"},
+    {"input": {"word": "რადიო"}, "options": {"form": "inside"}, "expected": "რადიოში"},
+    {"input": {"word": "რადიო"}, "options": {"form": "from"}, "expected": "რადიოდან"},
+
+    {"input": {"word": "ბუ"}, "options": {"form": "ergative"}, "expected": "ბუმ"},
+    {"input": {"word": "ბუ"}, "options": {"form": "dative"}, "expected": "ბუს"},
+    {"input": {"word": "ბუ"}, "options": {"form": "genitive"}, "expected": "ბუს"},
+    {"input": {"word": "ბუ"}, "options": {"form": "instrumental"}, "expected": "ბუთი"},
+    {"input": {"word": "ბუ"}, "options": {"form": "inside"}, "expected": "ბუში"},
+    {"input": {"word": "ბუ"}, "options": {"form": "from"}, "expected": "ბუდან"},
+
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "genitive"}, "expected": "ნოემბრის"},
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "dative"}, "expected": "ნოემბერს"},
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "inside"}, "expected": "ნოემბერში"},
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "until"}, "expected": "ნოემბრამდე"},
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "from"}, "expected": "ნოემბრიდან"},
+
+    {"input": {"word": "თებერვალი"}, "options": {"form": "genitive"}, "expected": "თებერვლის"},
+    {"input": {"word": "თებერვალი"}, "options": {"form": "dative"}, "expected": "თებერვალს"},
+    {"input": {"word": "თებერვალი"}, "options": {"form": "inside"}, "expected": "თებერვალში"},
+    {"input": {"word": "თებერვალი"}, "options": {"form": "until"}, "expected": "თებერვლამდე"},
+    {"input": {"word": "თებერვალი"}, "options": {"form": "from"}, "expected": "თებერვლიდან"},
+
+    {"input": {"word": "მარტი"}, "options": {"form": "genitive"}, "expected": "მარტის"},
+    {"input": {"word": "მარტი"}, "options": {"form": "dative"}, "expected": "მარტს"},
+    {"input": {"word": "მარტი"}, "options": {"form": "inside"}, "expected": "მარტში"},
+    {"input": {"word": "მარტი"}, "options": {"form": "until"}, "expected": "მარტამდე"},
+    {"input": {"word": "მარტი"}, "options": {"form": "from"}, "expected": "მარტიდან"},
+
+    {"input": {"word": "აგვისტო"}, "options": {"form": "genitive"}, "expected": "აგვისტოს"},
+    {"input": {"word": "აგვისტო"}, "options": {"form": "dative"}, "expected": "აგვისტოს"},
+    {"input": {"word": "აგვისტო"}, "options": {"form": "inside"}, "expected": "აგვისტოში"},
+    {"input": {"word": "აგვისტო"}, "options": {"form": "until"}, "expected": "აგვისტომდე"},
+    {"input": {"word": "აგვისტო"}, "options": {"form": "from"}, "expected": "აგვისტოდან"},
+
+    {"input": {"word": "ორშაბათი"}, "options": {"form": "genitive"}, "expected": "ორშაბათის"},
+    {"input": {"word": "ორშაბათი"}, "options": {"form": "dative"}, "expected": "ორშაბათს"},
+    {"input": {"word": "ორშაბათი"}, "options": {"form": "until"}, "expected": "ორშაბათამდე"},
+    {"input": {"word": "ორშაბათი"}, "options": {"form": "from"}, "expected": "ორშაბათიდან"},
+
+    {"input": {"word": "კვირა"}, "options": {"form": "genitive"}, "expected": "კვირის"},
+    {"input": {"word": "კვირა"}, "options": {"form": "dative"}, "expected": "კვირას"},
+    {"input": {"word": "კვირა"}, "options": {"form": "until"}, "expected": "კვირამდე"},
+    {"input": {"word": "კვირა"}, "options": {"form": "from"}, "expected": "კვირიდან"},
+
+    {"input": {"word": "ფანჯარა", "syncopatedStem": "ფანჯრ"}, "options": {"form": "genitive"}, "expected": "ფანჯრის", "note": "stem given by the app (G3)"},
+    {"input": {"word": "ფანჯარა"}, "options": {"form": "genitive"}, "expected": "ფანჯარის", "note": "no stem given: never guessed (G3)"},
+
+    {"input": {"word": "ფაილი", "plural": true}, "options": {"form": "inside"}, "expected": "ფაილებში"},
+    {"input": {"word": "ფაილი", "plural": true}, "options": {"form": "genitive"}, "expected": "ფაილების"},
+
+    {"input": {"word": "iPhone"}, "options": {"form": "on"}, "expected": "iPhone-ზე", "note": "Latin word: hyphen (G7)"},
+
+    {"input": {"word": "მანქანა"}, "options": {"form": "adverbial"}, "expected": "მანქანად"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "on"}, "expected": "მანქანაზე"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "at"}, "expected": "მანქანასთან"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "until"}, "expected": "მანქანამდე"},
+    {"input": {"word": "მანქანა"}, "options": {"form": "for"}, "expected": "მანქანისთვის"},
+
+    {"input": {"word": "ხე"}, "options": {"form": "adverbial"}, "expected": "ხედ"},
+    {"input": {"word": "ხე"}, "options": {"form": "on"}, "expected": "ხეზე"},
+    {"input": {"word": "ხე"}, "options": {"form": "at"}, "expected": "ხესთან"},
+    {"input": {"word": "ხე"}, "options": {"form": "until"}, "expected": "ხემდე"},
+    {"input": {"word": "ხე"}, "options": {"form": "for"}, "expected": "ხისთვის"},
+
+    {"input": {"word": "რადიო"}, "options": {"form": "adverbial"}, "expected": "რადიოდ"},
+    {"input": {"word": "რადიო"}, "options": {"form": "on"}, "expected": "რადიოზე"},
+    {"input": {"word": "რადიო"}, "options": {"form": "at"}, "expected": "რადიოსთან"},
+    {"input": {"word": "რადიო"}, "options": {"form": "until"}, "expected": "რადიომდე"},
+    {"input": {"word": "რადიო"}, "options": {"form": "for"}, "expected": "რადიოსთვის"},
+
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "ergative"}, "expected": "ნოემბერმა"},
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "instrumental"}, "expected": "ნოემბრით"},
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "adverbial"}, "expected": "ნოემბრად"},
+    {"input": {"word": "ნოემბერი"}, "options": {"form": "for"}, "expected": "ნოემბრისთვის"},
+
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "nominative"}, "expected": "დიდი ფაილი"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "ergative"}, "expected": "დიდმა ფაილმა"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "dative"}, "expected": "დიდ ფაილს"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "genitive"}, "expected": "დიდი ფაილის"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "instrumental"}, "expected": "დიდი ფაილით"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "adverbial"}, "expected": "დიდ ფაილად"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "inside"}, "expected": "დიდ ფაილში"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "on"}, "expected": "დიდ ფაილზე"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "at"}, "expected": "დიდ ფაილთან"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "from"}, "expected": "დიდი ფაილიდან"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "until"}, "expected": "დიდ ფაილამდე"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"]}, "options": {"form": "for"}, "expected": "დიდი ფაილისთვის"},
+
+    {"input": {"word": "ვაშლი", "adjectives": ["წითელი"]}, "options": {"form": "genitive"}, "expected": "წითელი ვაშლის", "note": "no syncope in the adjective (A1)"},
+    {"input": {"word": "ფაილი", "adjectives": ["ახალი"]}, "options": {"form": "inside"}, "expected": "ახალ ფაილში"},
+    {"input": {"word": "ფაილი", "adjectives": ["ახალი"]}, "options": {"form": "ergative"}, "expected": "ახალმა ფაილმა"},
+
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "nominative"}, "expected": "მწვანე ხე"},
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "ergative"}, "expected": "მწვანე ხემ"},
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "dative"}, "expected": "მწვანე ხეს"},
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "genitive"}, "expected": "მწვანე ხის"},
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "instrumental"}, "expected": "მწვანე ხით"},
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "adverbial"}, "expected": "მწვანე ხედ"},
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "inside"}, "expected": "მწვანე ხეში"},
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "from"}, "expected": "მწვანე ხიდან"},
+    {"input": {"word": "ხე", "adjectives": ["მწვანე"]}, "options": {"form": "for"}, "expected": "მწვანე ხისთვის"},
+
+    {"input": {"word": "ფაილი", "adjectives": ["მეორე"]}, "options": {"form": "ergative"}, "expected": "მეორე ფაილმა"},
+    {"input": {"word": "ფაილი", "adjectives": ["მეორე"]}, "options": {"form": "inside"}, "expected": "მეორე ფაილში"},
+
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"], "plural": true}, "options": {"form": "nominative"}, "expected": "დიდი ფაილები"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"], "plural": true}, "options": {"form": "ergative"}, "expected": "დიდმა ფაილებმა"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"], "plural": true}, "options": {"form": "inside"}, "expected": "დიდ ფაილებში"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი"], "plural": true}, "options": {"form": "genitive"}, "expected": "დიდი ფაილების"},
+
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი", "ახალი"]}, "options": {"form": "inside"}, "expected": "დიდ ახალ ფაილში"},
+    {"input": {"word": "ფაილი", "adjectives": ["დიდი", "ახალი"]}, "options": {"form": "ergative"}, "expected": "დიდმა ახალმა ფაილმა"},
+    {"input": {"word": "ხე", "adjectives": ["დიდი", "მწვანე"]}, "options": {"form": "on"}, "expected": "დიდ მწვანე ხეზე"}
+  ]
+}

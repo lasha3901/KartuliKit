@@ -1,19 +1,26 @@
-import Testing
-@testable import KartuliGrammar
-
 // Stems for search, G8 / S1-S4 confirmed by Lasha (2026-11-30).
 // ფუძეები ძებნისთვის, G8 / S1-S4 დაადასტურა Lasha-მ (2026-11-30).
+//
+// Examples live in `rules/tests/grammar/noun-stems.json`. / მაგალითები `rules/tests/grammar/noun-stems.json`-შია.
+
+import Testing
+import KartuliTestSupport
+@testable import KartuliGrammar
 
 @Suite("Noun stems / სახელის ფუძეები")
 struct NounStemsTests {
-    @Test("Forms of one noun share a stem / ერთი სახელის ფორმებს საერთო ფუძე აქვს", arguments: [
-        ("თბილისი", "თბილის"), ("თბილისში", "თბილის"), ("ფაილს", "ფაილ"), ("ფაილმა", "ფაილ"),
-        ("ფაილიდან", "ფაილ"), ("ფაილისთვის", "ფაილ"), ("მანქანა", "მანქან"), ("მანქანის", "მანქან"),
-        ("მანქანასთან", "მანქანა"), ("რადიოთი", "რადიო"), ("რადიოსთვის", "რადიო"),
-        ("იანვრის", "იანვარ"), ("იანვარში", "იანვარ"), ("ნოემბრიდან", "ნოემბერ"),
-    ])
-    func shared(word: String, stem: String) {
-        #expect(word.kartuliNounStems.contains(stem))
+    @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("grammar/noun-stems"))
+    func shared(_ example: SharedCase) throws {
+        let stems = try #require(example.input.string).kartuliNounStems
+        for stem in example.expected["includes"]?.array?.compactMap(\.string) ?? [] {
+            #expect(stems.contains(stem), "\(stem)")
+        }
+        for stem in example.expected["excludes"]?.array?.compactMap(\.string) ?? [] {
+            #expect(!stems.contains(stem), "\(stem)")
+        }
+        if example.expected["isEmpty"]?.bool == true {
+            #expect(stems.isEmpty)
+        }
     }
 
     @Test("Every confirmed form of a noun meets its nominative / ყველა ფორმა სახელობითს ხვდება", arguments: [
@@ -26,25 +33,5 @@ struct NounStemsTests {
             #expect(!noun.form(form).kartuliNounStems.isDisjoint(with: base), "\(noun.form(form))")
             #expect(!noun.plural.form(form).kartuliNounStems.isDisjoint(with: base), "\(noun.plural.form(form))")
         }
-    }
-
-    @Test("The vocative is not a form (G1): ო is never dropped / წოდებითი ფორმა არაა (G1): ო არ იკვეცება")
-    func vocative() {
-        #expect(!"თბილისო".kartuliNounStems.contains("თბილის"))
-    }
-
-    @Test("Plural (S4) / მრავლობითი (S4)")
-    func plural() {
-        #expect("ფაილებში".kartuliNounStems.contains("ფაილ"))
-        #expect("ფაილები".kartuliNounStems.contains("ფაილ"))
-        #expect("მანქანების".kartuliNounStems.contains("მანქან"))
-    }
-
-    @Test("Stems shorter than 3 letters are not used (S2) / 3 ასოზე მოკლე ფუძე არ გამოიყენება (S2)")
-    func short() {
-        #expect(!"ხეზე".kartuliNounStems.contains("ხე"))
-        #expect("ხე".kartuliNounStems.isEmpty)
-        #expect(!"ხის".kartuliNounStems.contains("ხ"))
-        #expect(!"მზე".kartuliNounStems.contains("მზ"))
     }
 }

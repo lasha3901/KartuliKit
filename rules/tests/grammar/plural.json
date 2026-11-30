@@ -1,0 +1,14 @@
+{
+  "function": "plural",
+  "description": {
+    "en": "The plural nominative of input (with -ები only).",
+    "ka": "input-ის მრავლობითი სახელობითი (მხოლოდ -ები)."
+  },
+  "source": "Lasha 2026-11-30 (G1-G7, PR #13 review, A1-A3)",
+  "cases": [
+    {"input": "ფაილი", "expected": "ფაილები"},
+    {"input": "მანქანა", "expected": "მანქანები"},
+    {"input": "ხე", "expected": "ხეები"},
+    {"input": "რადიო", "expected": "რადიოები"}
+  ]
+}
