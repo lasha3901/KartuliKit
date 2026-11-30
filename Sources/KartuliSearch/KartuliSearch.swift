@@ -40,10 +40,17 @@ public struct KartuliSearch: Sendable {
         public var matchesPrefix: Bool
         /// Forgiven typos. Default `.automatic`. / ნაპატიები შეცდომები. ნაგულისხმევად `.automatic`.
         public var typoTolerance: TypoTolerance
+        /// Other forms of the same noun match: „თბილისში“ → თბილისი, „იანვარში“ → იანვრის, „ფაილებში“ → ფაილი.
+        /// Uses the confirmed Grammar rules; stems shorter than 3 letters are not used. Default `true` (S1-S4).
+        ///
+        /// ერთი სახელის სხვა ფორმებიც ემთხვევა: „თბილისში“ → თბილისი, „იანვარში“ → იანვრის, „ფაილებში“ → ფაილი.
+        /// დადასტურებული Grammar-ის წესებით; 3 ასოზე მოკლე ფუძე არ გამოიყენება. ნაგულისხმევად `true` (S1-S4).
+        public var matchesWordForms: Bool
 
-        public init(matchesPrefix: Bool = true, typoTolerance: TypoTolerance = .automatic) {
+        public init(matchesPrefix: Bool = true, typoTolerance: TypoTolerance = .automatic, matchesWordForms: Bool = true) {
             self.matchesPrefix = matchesPrefix
             self.typoTolerance = typoTolerance
+            self.matchesWordForms = matchesWordForms
         }
     }
 
@@ -84,6 +91,8 @@ public struct KartuliSearch: Sendable {
         guard !queryWords.isEmpty else { return 1.0 }
         let textKeys = SearchKeys.words(text).map { Array(SearchKeys.textKey($0).unicodeScalars) }
         guard !textKeys.isEmpty else { return nil }
+        let textStems: [Set<String>] = options.matchesWordForms
+            ? textKeys.map { WordForms.stems(ofKey: String(String.UnicodeScalarView($0))) } : []
         var total = 0.0
         for word in queryWords {
             let variants = SearchKeys.queryKeys(word).map { Array($0.unicodeScalars) }
@@ -95,6 +104,13 @@ public struct KartuliSearch: Sendable {
                         best = value
                     }
                 }
+            }
+            if options.matchesWordForms, (best ?? 0) < WordForms.score {
+                // Another form of the same noun (S1-S4). / იმავე სახელის სხვა ფორმა (S1-S4).
+                let queryStems = variants.reduce(into: Set<String>()) {
+                    $0.formUnion(WordForms.stems(ofKey: String(String.UnicodeScalarView($1))))
+                }
+                if textStems.contains(where: { !$0.isDisjoint(with: queryStems) }) { best = WordForms.score }
             }
             guard let best else { return nil }
             total += best

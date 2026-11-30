@@ -108,3 +108,49 @@ extension StringProtocol {
         KartuliSearch(options: options).matches(query, in: self)
     }
 }
+
+// G8 / S1-S4 confirmed by Lasha (2026-11-30). / G8 / S1-S4 დაადასტურა Lasha-მ (2026-11-30).
+@Suite("Word forms / სიტყვის ფორმები")
+struct WordFormTests {
+    @Test("Other forms of a noun match (S1) / სახელის სხვა ფორმები ემთხვევა (S1)", arguments: [
+        ("თბილისში", "თბილისი"), ("თბილისი", "თბილისში"), ("თბილისიდან", "თბილისის რუკა"),
+        ("იანვარში", "იანვრის ანგარიში"), ("ნოემბრიდან", "ნოემბერი"), ("მანქანის", "მანქანა"),
+        ("რადიოთი", "რადიოსთან"),
+    ])
+    func forms(query: String, text: String) {
+        #expect(text.kartuliMatches(query))
+    }
+
+    @Test("Latin queries (S3) / ლათინური მოთხოვნა (S3)", arguments: [
+        ("tbilisshi", "თბილისი"), ("ianvarshi", "იანვრის"), ("failebshi", "ფაილი"),
+    ])
+    func latin(query: String, text: String) {
+        #expect(text.kartuliMatches(query))
+    }
+
+    @Test("Plural (S4) / მრავლობითი (S4)")
+    func plural() {
+        #expect("ფაილი".kartuliMatches("ფაილებში"))
+        #expect("ფაილებში".kartuliMatches("ფაილს"))
+    }
+
+    @Test("Short stems do not match (S2) / მოკლე ფუძე არ ემთხვევა (S2)")
+    func short() {
+        #expect(!"ხეობა".kartuliMatches("ხეზე"))
+    }
+
+    @Test("Ranking: exact, prefix, other form / რიგი: ზუსტი, prefix, სხვა ფორმა")
+    func ranking() {
+        let search = KartuliSearch()
+        #expect(search.score("თბილისში", in: "თბილისში") == 1.0)
+        #expect(search.score("თბილისში", in: "თბილისი") == 0.85)
+        #expect(search.score("თბილ", in: "თბილისი") == 0.9)
+    }
+
+    @Test("Can be turned off / შეიძლება გამოირთოს")
+    func off() {
+        let search = KartuliSearch(options: .init(typoTolerance: .none, matchesWordForms: false))
+        #expect(!search.matches("თბილისში", in: "თბილისი"))
+        #expect(KartuliSearch(options: .init(typoTolerance: .none)).matches("თბილისში", in: "თბილისი"))
+    }
+}

@@ -47,7 +47,7 @@ let package = Package(
 
         // Search normalization (tbilisi = თბილისი), prefix and typo-tolerant matching.
         // ძებნის ნორმალიზაცია (tbilisi = თბილისი), prefix და შეცდომების მიმტევებელი ძებნა.
-        .target(name: "KartuliSearch", dependencies: ["KartuliCore", "KartuliTranslit"]),
+        .target(name: "KartuliSearch", dependencies: ["KartuliCore", "KartuliTranslit", "KartuliGrammar"]),
         // Georgian quotes, word count, issues for kartuli-lint.
         // ქართული ბრჭყალები, სიტყვების თვლა, შეცდომები kartuli-lint-ისთვის.
         .target(name: "KartuliTypography", dependencies: ["KartuliCore"]),
