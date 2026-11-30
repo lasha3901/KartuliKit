@@ -45,6 +45,7 @@ Sources/KartuliCore       scripts, mixed-script words, Mtavruli/Khutsuri convers
 Sources/KartuliCasing     kartuliUppercased(georgian:), SwiftUI KartuliText + .georgianUppercasing(_:)
 Sources/KartuliTranslit   National romanization 2002, Georgian QWERTY layout fix
 Sources/KartuliNumbers    words (vigesimal), ordinals, Money, alphabetic numerals
+Sources/KartuliTypography quotes „…“, em dash → hyphen, word count, TypographyIssue (v0.2)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps
 ```
@@ -66,4 +67,8 @@ docs/HANDOFF.md           status and next steps
   მემილიონე, მეორიმილიონე. Short: 1-ლი, მე-2, 21-ე (not მე-21), 101-ე.
 - Money: a zero part is omitted by default ("ხუთი ლარი", "ოცდაათი თეთრი"); `includeZeroMajor` / `includeZeroMinor`.
   Singular noun after a number (ხუთი ლარი).
+- Typography (v0.2): quotes „ “ also nested; fix "…" “…” «…» only if the content has Georgian; '…' untouched;
+  dashes are never changed (an em dash in original text stays); never change spacing. Not a grammar tool:
+  only Georgian-specific rules. The "no em dash" rule is for text we write ourselves.
+  Word count as in English (hyphen joins, digits = one word).
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.

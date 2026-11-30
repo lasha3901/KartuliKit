@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (0.2.0)
+
+- `KartuliTypography`: Georgian quotes „…“ (fixes "…", “…”, «…» around Georgian text), word count, `TypographyIssue` for `kartuli-lint`.
+
 ## 0.1.0 - 2026-11-30
 
 First experimental release. The API can change before 1.0.
