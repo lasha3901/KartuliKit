@@ -108,7 +108,13 @@ struct RelativeTests {
 
     @Test func words() {
         #expect(relative("2026-11-30 14:25", numbers: .words) == "ხუთი წუთის წინ")
-        // Future with words („ორი წელიწადში“ or „ორ წელიწადში“?) waits for Lasha.
+        // Future: final ი dropped before -ში. / მომავალი: ბოლო ი იკვეცება.
+        #expect(relative("2028-12-01 16:00", numbers: .words) == "ორ წელიწადში")
+        #expect(relative("2026-11-30 14:35", numbers: .words) == "ხუთ წუთში")
+        #expect(relative("2026-11-30 14:40", numbers: .words) == "ათ წუთში")
+        #expect(relative("2026-11-30 14:38", numbers: .words) == "რვა წუთში")
+        #expect(relative("2026-11-30 14:39", numbers: .words) == "ცხრა წუთში")
+        #expect(relative("2026-11-30 15:31", numbers: .words) == "ერთ საათში")
     }
 }
 

@@ -46,4 +46,4 @@ kartuliDuration(seconds: 3930, style: .short) // "1 სთ 5 წთ 30 წმ"
 - **D5.** `1 საათი, 5 წუთი და 30 წამი`, zero parts left out; short `1 სთ 5 წთ 30 წმ`, days `2 დღე` / `2 დღ`.
 - **D6.** 24-hour, two-digit hour `09:05`; date with time `2026 წლის 30 ნოემბერი, 14:30`; no AM/PM.
 
-Open / ღია: number words before -ში („ორი წელიწადში“ or „ორ წელიწადში“?).
+- Number words: past „ხუთი წუთის წინ“; future drops the final ი: „ორ წელიწადში“, „ხუთ წუთში“, „ათ წუთში“ (რვა, ცხრა unchanged).

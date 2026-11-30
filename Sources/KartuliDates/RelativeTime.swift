@@ -39,7 +39,11 @@ extension Date {
         let past = seconds < 0
         let distance = abs(seconds)
         func number(_ value: Int) -> String {
-            numbers == .words ? (value.kartuliWords ?? "\(value)") : "\(value)"
+            guard numbers == .words, var words = value.kartuliWords else { return "\(value)" }
+            // Future: the number loses its final ი before -ში (ორ წელიწადში, ხუთ წუთში, რვა წუთში).
+            // მომავალი: რიცხვს -ში-ს წინ ბოლო ი ეკვეცება (ორ წელიწადში, ხუთ წუთში, რვა წუთში).
+            if !past, words.hasSuffix("ი") { words.removeLast() }
+            return words
         }
         func phrase(_ value: Int, past pastForm: String, future futureForm: String) -> String {
             "\(number(value)) " + (past ? "\(pastForm) წინ" : futureForm)

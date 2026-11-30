@@ -86,6 +86,7 @@ docs/HANDOFF.md           status and next steps
   month forms -ის -ს -ში -მდე -დან (ნოემბრის ნოემბერს ნოემბერში ნოემბრამდე ნოემბრიდან; აგვისტოს = -ის and -ს);
   weekday forms -ის -ს -ობით -მდე -დან, no -ში (კვირა: კვირის კვირას კვირაობით კვირამდე კვირიდან);
   relative: ახლახან/ახლავე, N წუთის წინ/წუთში, საათის, გუშინ/ხვალ, გუშინწინ/ზეგ, დღის/დღეში, კვირის/კვირაში,
-  თვის/თვეში, წლის წინ / წელიწადში; „1 საათის წინ“ with the digit; digits default, words option;
+  თვის/თვეში, წლის წინ / წელიწადში; „1 საათის წინ“ with the digit; digits default, words option
+  (past „ხუთი წუთის წინ“, future drops final ი: „ორ წელიწადში“, „ხუთ წუთში“, „რვა წუთში“);
   durations „1 საათი, 5 წუთი და 30 წამი“, zero parts omitted, short „1 სთ 5 წთ 30 წმ“, „2 დღ“; 24h „09:05“, no AM/PM.
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.
