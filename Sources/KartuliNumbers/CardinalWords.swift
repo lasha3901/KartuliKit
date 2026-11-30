@@ -6,23 +6,9 @@
 // Before a following number the final ი is dropped: ასი → ას ერთი, ათასი → ათას ცხრაას...
 // მომდევნო რიცხვის წინ ბოლო ი იკვეცება: ასი → ას ერთი, ათასი → ათას ცხრაას...
 
-// Shared source for the tables: `rules/data/numbers/cardinal.json`; a test compares them.
-// ცხრილების საერთო წყარო: `rules/data/numbers/cardinal.json`; ტესტი ადარებს.
+// Tables: SharedRules.generated.swift, from `rules/data/numbers/cardinal.json`.
+// ცხრილები: SharedRules.generated.swift, `rules/data/numbers/cardinal.json`-იდან.
 enum GeorgianNumerals {
-    /// 0...19
-    static let basic = [
-        "ნული", "ერთი", "ორი", "სამი", "ოთხი", "ხუთი", "ექვსი", "შვიდი", "რვა", "ცხრა",
-        "ათი", "თერთმეტი", "თორმეტი", "ცამეტი", "თოთხმეტი", "თხუთმეტი", "თექვსმეტი", "ჩვიდმეტი", "თვრამეტი", "ცხრამეტი",
-    ]
-    /// Stems of 20, 40, 60, 80 (without the final ი). / 20, 40, 60, 80-ის ფუძეები (ბოლო ი-ს გარეშე).
-    static let twentiesStems = ["ოც", "ორმოც", "სამოც", "ოთხმოც"]
-    /// Stems of 100...900. / 100...900-ის ფუძეები.
-    static let hundredsStems = ["ას", "ორას", "სამას", "ოთხას", "ხუთას", "ექვსას", "შვიდას", "რვაას", "ცხრაას"]
-    /// Scale words, stems: thousand ... trillion. / თანრიგები, ფუძეები: ათასი, მილიონი, მილიარდი, ტრილიონი.
-    static let scales: [(value: Int, stem: String)] = [
-        (1_000_000_000_000, "ტრილიონ"), (1_000_000_000, "მილიარდ"), (1_000_000, "მილიონ"), (1_000, "ათას"),
-    ]
-
     /// Words for 0...999 999 999 999 999. / სიტყვები 0...999 999 999 999 999-ისთვის.
     static func words(_ n: Int) -> String {
         precondition(n >= 0 && n < 1_000_000_000_000_000)

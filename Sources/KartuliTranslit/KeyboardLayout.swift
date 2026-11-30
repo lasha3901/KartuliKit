@@ -15,21 +15,9 @@ public enum KeyboardLayout: Sendable, Hashable, CaseIterable {
     /// Shift სხვა ასოს შვიდ კლავიშზე იძლევა: R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ.
     case georgianQWERTY
 
-    // Shared source for both tables: `rules/data/translit/keyboard-georgian-qwerty.json`; a test compares them.
-    // ორივე ცხრილის საერთო წყარო: `rules/data/translit/keyboard-georgian-qwerty.json`; ტესტი ადარებს.
-
-    /// Keys that give a different letter with Shift. / კლავიშები, რომლებიც Shift-ით სხვა ასოს იძლევა.
-    static let shifted: [Character: Character] = [
-        "W": "ჭ", "R": "ღ", "T": "თ", "S": "შ", "J": "ჟ", "Z": "ძ", "C": "ჩ",
-    ]
-
-    /// Unshifted keys. / კლავიშები Shift-ის გარეშე.
-    static let unshifted: [Character: Character] = [
-        "a": "ა", "b": "ბ", "c": "ც", "d": "დ", "e": "ე", "f": "ფ", "g": "გ", "h": "ჰ",
-        "i": "ი", "j": "ჯ", "k": "კ", "l": "ლ", "m": "მ", "n": "ნ", "o": "ო", "p": "პ",
-        "q": "ქ", "r": "რ", "s": "ს", "t": "ტ", "u": "უ", "v": "ვ", "w": "წ", "x": "ხ",
-        "y": "ყ", "z": "ზ",
-    ]
+    // Tables `unshifted` and `shifted`: SharedRules.generated.swift, from
+    // `rules/data/translit/keyboard-georgian-qwerty.json`.
+    // ცხრილები: SharedRules.generated.swift, `rules/data/translit/keyboard-georgian-qwerty.json`-იდან.
 
     /// Latin key → Georgian letter. / ლათინური კლავიში → ქართული ასო.
     func georgian(forKey key: Character) -> Character? {

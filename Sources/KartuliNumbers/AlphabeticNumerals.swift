@@ -14,16 +14,9 @@ public enum AlphabeticNumeralScript: Sendable, Hashable {
     case asomtavruli
 }
 
-// Shared source for the tables: `rules/data/numbers/alphabetic-numerals.json`; a test compares them.
-// ცხრილების საერთო წყარო: `rules/data/numbers/alphabetic-numerals.json`; ტესტი ადარებს.
 enum AlphabeticNumerals {
-    /// Units, tens, hundreds, thousands: index 0 is the value 1, 10, 100 or 1000.
-    /// ერთეულები, ათეულები, ასეულები, ათასეულები.
-    static let units = Array("აბგდევზჱთ")
-    static let tens = Array("იკლმნჲოპჟ")
-    static let hundreds = Array("რსტჳფქღყშ")
-    static let thousands = Array("ჩცძწჭხჴჯჰ")
-    static let tenThousand: Character = "ჵ"
+    // Tables: SharedRules.generated.swift, from `rules/data/numbers/alphabetic-numerals.json`.
+    // ცხრილები: SharedRules.generated.swift, `rules/data/numbers/alphabetic-numerals.json`-იდან.
 
     static func mkhedruli(_ n: Int) -> String {
         if n == 10_000 { return String(tenThousand) }

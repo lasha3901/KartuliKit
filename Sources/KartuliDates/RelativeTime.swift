@@ -71,18 +71,8 @@ extension Date {
 
 /// Words for relative time. / ფარდობითი დროის სიტყვები.
 ///
-/// Shared source: `rules/data/dates/relative-time.json`; a test compares them.
-/// საერთო წყარო: `rules/data/dates/relative-time.json`; ტესტი ადარებს.
+/// The words: SharedRules.generated.swift, from `rules/data/dates/relative-time.json`.
+/// სიტყვები: SharedRules.generated.swift, `rules/data/dates/relative-time.json`-იდან.
 enum RelativeWords {
     typealias Pair = (past: String, future: String)
-    static let ago = "წინ"
-    static let underAMinute: Pair = ("ახლახან", "ახლავე")
-    static let oneDay: Pair = ("გუშინ", "ხვალ")
-    static let twoDays: Pair = ("გუშინწინ", "ზეგ")
-    static let minute: Pair = ("წუთის", "წუთში")
-    static let hour: Pair = ("საათის", "საათში")
-    static let day: Pair = ("დღის", "დღეში")
-    static let week: Pair = ("კვირის", "კვირაში")
-    static let month: Pair = ("თვის", "თვეში")
-    static let year: Pair = ("წლის", "წელიწადში")
 }

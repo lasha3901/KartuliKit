@@ -17,25 +17,14 @@ public struct Money: Sendable, Hashable {
         /// ევრო / ცენტი (€, EUR)
         case euro
 
-        // Shared source for the names: `rules/data/numbers/money.json`; a test compares them.
-        // სახელების საერთო წყარო: `rules/data/numbers/money.json`; ტესტი ადარებს.
+        // Names: SharedRules.generated.swift, from `rules/data/numbers/money.json`.
+        // სახელები: SharedRules.generated.swift, `rules/data/numbers/money.json`-იდან.
 
         /// The major unit word. / ძირითადი ერთეულის სახელი.
-        public var majorUnitName: String {
-            switch self {
-            case .lari: "ლარი"
-            case .dollar: "დოლარი"
-            case .euro: "ევრო"
-            }
-        }
+        public var majorUnitName: String { Self.unitNames[self]?.major ?? "" }
 
         /// The minor unit word. / წვრილი ერთეულის სახელი.
-        public var minorUnitName: String {
-            switch self {
-            case .lari: "თეთრი"
-            case .dollar, .euro: "ცენტი"
-            }
-        }
+        public var minorUnitName: String { Self.unitNames[self]?.minor ?? "" }
     }
 
     /// The amount in minor units: 530 is 5.30. / თანხა წვრილ ერთეულებში: 530 არის 5.30.

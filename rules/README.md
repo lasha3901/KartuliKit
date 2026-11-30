@@ -101,13 +101,20 @@ JSON-ში კომენტარი არ იწერება, ამი�
 
 ## How Swift uses them / როგორ იყენებს Swift
 
+- **Change rules only in JSON.** Then run the generator; it writes `Sources/<Module>/SharedRules.generated.swift`:
+  **წესები მხოლოდ JSON-ში იცვლება.** მერე გაუშვი generator; ის წერს `Sources/<Module>/SharedRules.generated.swift`-ს:
+
+  ```sh
+  swift run --package-path Tools/RulesGenerator rules-generator
+  ```
+
+  CI runs it with `--check` and fails if a generated file is out of date. Never edit the generated files.
+  CI მას `--check`-ით უშვებს და ჩავარდება, თუ გენერირებული ფაილი ძველია. გენერირებულ ფაილებს ხელით ნუ შეცვლი.
 - The library does **not** read JSON at run time: no Foundation, no resources, zero dependencies stay.
-  The tables stay in Swift, and a test (`Swift table = shared JSON table`) fails if a Swift table and its JSON
-  file differ. So JSON is the source; change the JSON first, then the Swift table.
   ბიბლიოთეკა JSON-ს გაშვებისას **არ** კითხულობს: Foundation-ის, resource-ების და dependency-ების გარეშე.
-  ცხრილები Swift-შიც რჩება და ტესტი ჩავარდება, თუ Swift ცხრილი და JSON ფაილი განსხვავდება. წყარო JSON-ია:
-  ჯერ JSON იცვლება, მერე Swift.
-- Swift tests read `rules/tests/**` through the `KartuliTestSupport` target (tests only).
+- Swift tests read `rules/tests/**` through the `KartuliTestSupport` target (tests only). Tests named
+  `Swift table = shared JSON` also read `rules/data/**` and check the generated tables.
   Swift-ის ტესტები `rules/tests/**`-ს `KartuliTestSupport` target-ით კითხულობს (მხოლოდ ტესტები).
+  `Swift table = shared JSON` ტესტები `rules/data/**`-საც კითხულობს და გენერირებულ ცხრილებს ამოწმებს.
 - Swift-only checks (types, default values, properties over all letters) stay in Swift tests.
   მხოლოდ Swift-ის შემოწმებები (ტიპები, ნაგულისხმევი მნიშვნელობები, ყველა ასოზე შემოწმება) Swift-ში რჩება.

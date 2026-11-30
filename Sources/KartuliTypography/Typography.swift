@@ -146,9 +146,6 @@ extension StringProtocol {
 
 /// The Georgian quote pair. / ქართული ბრჭყალების წყვილი.
 ///
-/// Shared source: `rules/data/typography/quotes.json`; a test compares them.
-/// საერთო წყარო: `rules/data/typography/quotes.json`; ტესტი ადარებს.
-enum GeorgianQuotes {
-    static let open: Character = "\u{201E}"  // „
-    static let close: Character = "\u{201C}"  // “
-}
+/// `open` and `close`: SharedRules.generated.swift, from `rules/data/typography/quotes.json`.
+/// `open` და `close`: SharedRules.generated.swift, `rules/data/typography/quotes.json`-იდან.
+enum GeorgianQuotes {}

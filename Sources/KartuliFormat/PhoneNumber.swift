@@ -104,13 +104,6 @@ public struct KartuliPhoneNumber: Sendable, Hashable, CustomStringConvertible {
 
     public var description: String { formatted() }
 
-    /// Digit groups, joined with spaces. / ციფრების ჯგუფები, ჰარით გაყოფილი.
-    ///
-    /// Shared source: `rules/data/format/phone-number.json`; a test compares them.
-    /// საერთო წყარო: `rules/data/format/phone-number.json`; ტესტი ადარებს.
-    static let groups = (
-        mobile: [3, 2, 2, 2],
-        landlineTwoDigitArea: [2, 1, 2, 2, 2],
-        landlineThreeDigitArea: [3, 2, 2, 2]
-    )
+    // Digit groups (`groups`): SharedRules.generated.swift, from `rules/data/format/phone-number.json`.
+    // ციფრების ჯგუფები: SharedRules.generated.swift, `rules/data/format/phone-number.json`-იდან.
 }

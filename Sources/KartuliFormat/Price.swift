@@ -6,15 +6,9 @@ import KartuliNumbers
 extension Money.Currency {
     /// The currency sign: ₾, $, €. / ვალუტის ნიშანი: ₾, $, €.
     ///
-    /// Shared source: `rules/data/format/price.json`; a test compares them.
-    /// საერთო წყარო: `rules/data/format/price.json`; ტესტი ადარებს.
-    public var symbol: String {
-        switch self {
-        case .lari: "₾"
-        case .dollar: "$"
-        case .euro: "€"
-        }
-    }
+    /// The signs: SharedRules.generated.swift, from `rules/data/format/price.json`.
+    /// ნიშნები: SharedRules.generated.swift, `rules/data/format/price.json`-იდან.
+    public var symbol: String { Self.symbols[self] ?? "" }
 }
 
 extension Money {

@@ -31,6 +31,8 @@ Open-source Swift package for Georgian language support, by Lasha Gogsadze (Lash
 swift build
 swift test
 swift test --filter KartuliNumbersTests
+# After changing rules/data/*.json (never edit SharedRules.generated.swift by hand):
+swift run --package-path Tools/RulesGenerator rules-generator
 # Linux check without a local toolchain:
 docker run --rm -v "$PWD":/w -w /w swift:6.0-noble swift test
 ```
@@ -57,6 +59,7 @@ Plugins/KartuliLintCommand `swift package kartuli-lint` (v0.3)
 Examples/LintPluginSample sample package that CI builds to check the plugin
 rules/                    shared JSON: data/<module>/*.json tables, tests/<module>/*.json cases (see rules/README.md)
 Tests/KartuliTestSupport  loads rules/ JSON for Swift tests (Foundation, tests only)
+Tools/RulesGenerator      generates Sources/*/SharedRules.generated.swift from rules/data (CI: --check)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps
 ```

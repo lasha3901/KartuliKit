@@ -39,7 +39,7 @@ extension StringProtocol {
         var scalars = String.UnicodeScalarView()
         var pendingSpace = false
         for var scalar in unicodeScalars {
-            if options.contains(.removeInvisibles), Self.invisibles.contains(scalar.value) { continue }
+            if options.contains(.removeInvisibles), String.invisibles.contains(scalar.value) { continue }
             switch scalar.kartuliScript {
             case .mtavruli where options.contains(.mtavruliToMkhedruli),
                  .asomtavruli where options.contains(.khutsuriToMkhedruli),
@@ -55,11 +55,5 @@ extension StringProtocol {
             scalars.append(scalar)
         }
         return String(scalars)
-    }
-
-    /// Shared source: `rules/data/core/scripts.json` (`invisibles`); a test compares them.
-    /// საერთო წყარო: `rules/data/core/scripts.json` (`invisibles`); ტესტი ადარებს.
-    static var invisibles: Set<UInt32> {
-        [0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, 0x00AD]
     }
 }
