@@ -3,6 +3,7 @@
 ## Unreleased (0.2.0)
 
 - `KartuliSearch`: search keys, Georgian keyboard layout and informal habits (x, g, dj, y, w), prefix and typo-tolerant matching, ranked `kartuliSearch`.
+- `KartuliTypography`: Georgian quotes „…“ (fixes "…", “…”, «…» around Georgian text), word count, `TypographyIssue` for `kartuli-lint`.
 
 ## 0.1.0 - 2026-11-30
 
