@@ -1,0 +1,13 @@
+{
+  "function": "searchKey",
+  "description": {
+    "en": "The search key of input text: words (letters and digits) romanized with the National System without apostrophes, lowercase, joined by one space; Mtavruli and Khutsuri read as Mkhedruli.",
+    "ka": "input ტექსტის საძიებო გასაღები: სიტყვები (ასოები და ციფრები) რომანიზებული ეროვნული სისტემით აპოსტროფების გარეშე, lowercase, ერთი ჰარით; მთავრული და ხუცური მხედრულად იკითხება."
+  },
+  "source": "Lasha 2026-11-29 (search), 2026-11-30 (G8, S1-S4)",
+  "cases": [
+    {"input": "ᲗᲑᲘᲚᲘᲡᲘ, ქუთაისი", "expected": "tbilisi kutaisi"},
+    {"input": "წყალტუბო", "expected": "tsqaltubo"},
+    {"input": "Right of Way - საგზაო წესები", "expected": "right of way sagzao tsesebi"}
+  ]
+}

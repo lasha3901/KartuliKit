@@ -1,0 +1,53 @@
+{
+  "description": {
+    "en": "Search keys are lowercase Latin (National System without apostrophes), so aspirate/ejective pairs match each other (თ=ტ, ქ=კ, ფ=პ, ჩ=ჭ, ც=წ). A Latin query is read left to right: a two-letter digraph (case-insensitive) first, then the single character exactly, then its lowercase; each gives alternative key fragments, from the Georgian keyboard layout (with Shift) and informal habits x=ხ, g=ღ, dj=ჯ, y=ყ, w=წ/ჭ. Georgian letters are romanized; apostrophes are skipped; anything else is lowercased. At most maxVariants keys per query word.",
+    "ka": "საძიებო გასაღებები lowercase ლათინურია (ეროვნული სისტემა აპოსტროფების გარეშე), ამიტომ მკვეთრი და ფშვინვიერი ერთმანეთს ემთხვევა (თ=ტ, ქ=კ, ფ=პ, ჩ=ჭ, ც=წ). ლათინური მოთხოვნა მარცხნიდან იკითხება: ჯერ ორასოიანი (რეგისტრის გარეშე), მერე ზუსტად ერთი სიმბოლო, მერე მისი lowercase; თითოეული იძლევა გასაღების ვარიანტებს ქართული განლაგებიდან (Shift-ითაც) და ჩვევებიდან x=ხ, g=ღ, dj=ჯ, y=ყ, w=წ/ჭ. ქართული ასოები რომანიზდება; აპოსტროფები გამოიტოვება; დანარჩენი lowercase ხდება. მაქსიმუმ maxVariants გასაღები ერთ სიტყვაზე."
+  },
+  "source": "Lasha 2026-11-29",
+  "digraphs": {
+    "ch": ["ch"],
+    "sh": ["sh"],
+    "kh": ["kh"],
+    "gh": ["gh"],
+    "ts": ["ts"],
+    "dz": ["dz"],
+    "zh": ["zh"],
+    "dj": ["j"]
+  },
+  "singles": {
+    "a": ["a"],
+    "b": ["b"],
+    "c": ["ts"],
+    "d": ["d"],
+    "e": ["e"],
+    "f": ["p"],
+    "g": ["g", "gh"],
+    "h": ["h"],
+    "i": ["i"],
+    "j": ["j"],
+    "k": ["k"],
+    "l": ["l"],
+    "m": ["m"],
+    "n": ["n"],
+    "o": ["o"],
+    "p": ["p"],
+    "q": ["q", "k"],
+    "r": ["r"],
+    "s": ["s"],
+    "t": ["t"],
+    "u": ["u"],
+    "v": ["v"],
+    "w": ["ts", "ch"],
+    "x": ["kh"],
+    "y": ["q"],
+    "z": ["z"],
+    "R": ["gh", "r"],
+    "W": ["ch", "ts"],
+    "T": ["t"],
+    "S": ["sh", "s"],
+    "J": ["zh", "j"],
+    "Z": ["dz", "z"],
+    "C": ["ch", "ts"]
+  },
+  "maxVariants": 64
+}

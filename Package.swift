@@ -88,7 +88,7 @@ let package = Package(
         .testTarget(name: "KartuliCasingTests", dependencies: ["KartuliCasing"]),
         .testTarget(name: "KartuliTranslitTests", dependencies: ["KartuliTranslit", "KartuliCore", "KartuliTestSupport"]),
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers", "KartuliTestSupport"]),
-        .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch"]),
+        .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch", "KartuliTestSupport"]),
         .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography"]),
         .testTarget(name: "KartuliDatesTests", dependencies: ["KartuliDates", "KartuliTestSupport"]),
         .testTarget(name: "KartuliFormatTests", dependencies: ["KartuliFormat", "KartuliTestSupport"]),

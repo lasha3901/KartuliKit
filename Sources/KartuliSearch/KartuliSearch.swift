@@ -27,7 +27,7 @@ public struct KartuliSearch: Sendable {
         func limit(forWordLength length: Int) -> Int {
             switch self {
             case .none: 0
-            case .automatic: length >= 8 ? 2 : length >= 4 ? 1 : 0
+            case .automatic: SearchScores.automaticTypos.first { length >= $0.minLength }?.typos ?? 0
             case .maximum(let value): max(0, value)
             }
         }
@@ -88,7 +88,7 @@ public struct KartuliSearch: Sendable {
         // Apostrophes (ejective marks) are dropped, so "ts'q'alt'ubo" stays one word.
         // აპოსტროფები (მკვეთრის ნიშანი) იშლება, რომ "ts'q'alt'ubo" ერთ სიტყვად დარჩეს.
         let queryWords = SearchKeys.words(String(query).filter { $0 != "'" && $0 != "\u{2019}" })
-        guard !queryWords.isEmpty else { return 1.0 }
+        guard !queryWords.isEmpty else { return SearchScores.exact }
         let textKeys = SearchKeys.words(text).map { Array(SearchKeys.textKey($0).unicodeScalars) }
         guard !textKeys.isEmpty else { return nil }
         let textStems: [Set<String>] = options.matchesWordForms
@@ -119,11 +119,11 @@ public struct KartuliSearch: Sendable {
     }
 
     private func wordScore(_ query: [Unicode.Scalar], _ text: [Unicode.Scalar], limit: Int) -> Double? {
-        if query == text { return 1.0 }
-        if options.matchesPrefix, text.starts(with: query) { return 0.9 }
+        if query == text { return SearchScores.exact }
+        if options.matchesPrefix, text.starts(with: query) { return SearchScores.prefix }
         guard limit > 0 else { return nil }
         let full = EditDistance.distance(query, text, limit: limit)
-        if full <= limit { return 0.8 - 0.1 * Double(full) }
+        if full <= limit { return SearchScores.typo.base - SearchScores.typo.step * Double(full) }
         if options.matchesPrefix, text.count > query.count {
             // A typo inside a prefix: compare with text prefixes of about the same length.
             // შეცდომა prefix-ში: შედარება ტექსტის თითქმის იმავე სიგრძის დასაწყისებთან.
@@ -131,7 +131,9 @@ public struct KartuliSearch: Sendable {
             for length in max(1, query.count - limit)...min(text.count, query.count + limit) {
                 bestDistance = min(bestDistance, EditDistance.distance(query, Array(text.prefix(length)), limit: limit))
             }
-            if bestDistance <= limit { return 0.7 - 0.1 * Double(bestDistance) }
+            if bestDistance <= limit {
+                return SearchScores.typoInPrefix.base - SearchScores.typoInPrefix.step * Double(bestDistance)
+            }
         }
         return nil
     }
@@ -169,4 +171,19 @@ extension Sequence {
             .sorted { $0.score != $1.score ? $0.score > $1.score : $0.offset < $1.offset }
             .map(\.element)
     }
+}
+
+/// Scores and typo limits. / ქულები და შეცდომების ზღვრები.
+///
+/// Shared source: `rules/data/search/scoring.json`; a test compares them.
+/// საერთო წყარო: `rules/data/search/scoring.json`; ტესტი ადარებს.
+enum SearchScores {
+    static let exact = 1.0
+    static let prefix = 0.9
+    static let wordForm = 0.85
+    static let typo = (base: 0.8, step: 0.1)
+    static let typoInPrefix = (base: 0.7, step: 0.1)
+    /// Typos forgiven by `.automatic`, by query word length; the first row that fits.
+    /// `.automatic`-ის ნაპატიები შეცდომები სიტყვის სიგრძით; პირველი შესაფერისი რიგი.
+    static let automaticTypos: [(minLength: Int, typos: Int)] = [(8, 2), (4, 1), (0, 0)]
 }

@@ -1,0 +1,17 @@
+{
+  "description": {
+    "en": "Scores (0...1) for one query word against one text word; the best text word counts, and a multi-word query scores the average (every word must match). typo: base - step × typos. Typos forgiven by query word length (automatic): the first row whose minLength fits.",
+    "ka": "ქულები (0...1) მოთხოვნის ერთი სიტყვისთვის ტექსტის ერთ სიტყვასთან; ითვლება საუკეთესო, მრავალსიტყვიანი მოთხოვნისთვის საშუალო (ყველა სიტყვა უნდა დაემთხვეს). typo: base - step × შეცდომები. ნაპატიები შეცდომები მოთხოვნის სიტყვის სიგრძით (automatic): პირველი რიგი, რომლის minLength ერგება."
+  },
+  "source": "Lasha 2026-11-29, 2026-11-30 (S1)",
+  "exact": 1.0,
+  "prefix": 0.9,
+  "wordForm": 0.85,
+  "typo": { "base": 0.8, "step": 0.1 },
+  "typoInPrefix": { "base": 0.7, "step": 0.1 },
+  "automaticTypos": [
+    { "minLength": 8, "typos": 2 },
+    { "minLength": 4, "typos": 1 },
+    { "minLength": 0, "typos": 0 }
+  ]
+}
