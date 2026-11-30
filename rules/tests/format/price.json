@@ -1,0 +1,22 @@
+{
+  "function": "formatPrice",
+  "description": {
+    "en": "input.minorUnits (100 = 1.00) of input.currency as a price: point before the minor part, no-break space (U+00A0) between thousands and before the sign, sign after the number. options.alwaysShowsMinor: false by default (whole amounts without .00).",
+    "ka": "input.minorUnits (100 = 1.00) input.currency-ში ფასად: წვრილი ნაწილის წინ წერტილი, ათასებს შორის და ნიშნის წინ უწყვეტი ჰარი (U+00A0), ნიშანი რიცხვის შემდეგ. options.alwaysShowsMinor: ნაგულისხმევად false (მთელ თანხას .00 არ აქვს)."
+  },
+  "source": "Lasha 2026-11-30 (F1-F5)",
+  "cases": [
+    {"input": {"minorUnits": 123450, "currency": "lari"}, "expected": "1\u00a0234.50\u00a0₾"},
+    {"input": {"minorUnits": 123456705, "currency": "lari"}, "expected": "1\u00a0234\u00a0567.05\u00a0₾"},
+    {"input": {"minorUnits": 99999, "currency": "lari"}, "expected": "999.99\u00a0₾"},
+    {"input": {"minorUnits": 30, "currency": "lari"}, "expected": "0.30\u00a0₾"},
+    {"input": {"minorUnits": -550, "currency": "lari"}, "expected": "-5.50\u00a0₾"},
+
+    {"input": {"minorUnits": 500, "currency": "lari"}, "expected": "5\u00a0₾"},
+    {"input": {"minorUnits": 500, "currency": "lari"}, "options": {"alwaysShowsMinor": true}, "expected": "5.00\u00a0₾"},
+    {"input": {"minorUnits": 100000, "currency": "lari"}, "expected": "1\u00a0000\u00a0₾"},
+
+    {"input": {"minorUnits": 500, "currency": "dollar"}, "expected": "5\u00a0$"},
+    {"input": {"minorUnits": 1299, "currency": "euro"}, "expected": "12.99\u00a0€"}
+  ]
+}
