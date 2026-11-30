@@ -5,7 +5,7 @@ import KartuliCasing
 import SwiftUI
 
 struct CasingScreen: View {
-    @State private var text = "თბილისი Tbilisi"
+    @State private var text = "ბაღდათი Baghdati"
     @State private var preserve = false
 
     private var mode: GeorgianUppercasing { preserve ? .preserve : .mtavruli }

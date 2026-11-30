@@ -28,12 +28,13 @@ struct SearchScreen: View {
 
     /// Sample texts to search in. / ტექსტები ძებნისთვის.
     private static let items = [
-        "თბილისი", "ქუთაისი", "ბათუმი", "რუსთავი", "გორი", "ზუგდიდი", "ფოთი", "ხაშური", "სამტრედია",
+        "ბაღდათი", "თბილისი", "ქუთაისი", "ბათუმი", "რუსთავი", "გორი", "ზუგდიდი", "ფოთი", "ხაშური", "სამტრედია",
         "ზესტაფონი", "თელავი", "ახალციხე", "ოზურგეთი", "ქობულეთი", "წყალტუბო", "მცხეთა", "სიღნაღი",
-        "ბორჯომი", "ყვარელი", "ჭიათურა", "შოთა რუსთაველის გამზირი", "თბილისის ზღვა", "საგზაო შემთხვევა",
+        "ბორჯომი", "ყვარელი", "ჭიათურა", "ბაგრატის ტაძარი", "გელათის მონასტერი", "სვეტიცხოველი",
+        "ჯვრის მონასტერი", "ვარძია", "ნარიყალა", "უფლისციხე", "შოთა რუსთაველის გამზირი",
     ]
 
-    @State private var query = "tbil"
+    @State private var query = "bag"
     @State private var matchesPrefix = true
     @State private var typos = Typos.automatic
 
@@ -46,7 +47,7 @@ struct SearchScreen: View {
         let results = Self.items.kartuliSearch(query, using: search) { $0 }
         Form {
             DemoSection("მოთხოვნა") {
-                InputField(title: "მაგალითად tbilisi, wyaltubo, ტბილისი", text: $query)
+                InputField(title: "მაგალითად baghdati, wyaltubo, ბაგრატ", text: $query)
                 ResultRow("key(for: query)", search.key(for: query))
                 Toggle("matchesPrefix", isOn: $matchesPrefix).font(.callout.monospaced())
                 Picker("typoTolerance", selection: $typos) {

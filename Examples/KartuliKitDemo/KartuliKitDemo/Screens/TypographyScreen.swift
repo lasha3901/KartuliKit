@@ -6,7 +6,7 @@ import SwiftUI
 
 struct TypographyScreen: View {
     @State private var text = "აპი \"Right of Way - საგზაო წესები\" და ღილაკი \"Save\""
-    @State private var word = "თბილისი"
+    @State private var word = "ბაგრატის ტაძარი"
 
     var body: some View {
         let issues = text.kartuliTypographyIssues
