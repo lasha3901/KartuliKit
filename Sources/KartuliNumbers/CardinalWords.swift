@@ -6,6 +6,8 @@
 // Before a following number the final ი is dropped: ასი → ას ერთი, ათასი → ათას ცხრაას...
 // მომდევნო რიცხვის წინ ბოლო ი იკვეცება: ასი → ას ერთი, ათასი → ათას ცხრაას...
 
+// Shared source for the tables: `rules/data/numbers/cardinal.json`; a test compares them.
+// ცხრილების საერთო წყარო: `rules/data/numbers/cardinal.json`; ტესტი ადარებს.
 enum GeorgianNumerals {
     /// 0...19
     static let basic = [

@@ -17,6 +17,9 @@ public struct Money: Sendable, Hashable {
         /// ევრო / ცენტი (€, EUR)
         case euro
 
+        // Shared source for the names: `rules/data/numbers/money.json`; a test compares them.
+        // სახელების საერთო წყარო: `rules/data/numbers/money.json`; ტესტი ადარებს.
+
         /// The major unit word. / ძირითადი ერთეულის სახელი.
         public var majorUnitName: String {
             switch self {

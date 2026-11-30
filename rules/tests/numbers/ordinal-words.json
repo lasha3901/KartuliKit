@@ -1,0 +1,39 @@
+{
+  "function": "ordinalWords",
+  "description": {
+    "en": "input (integer) as an ordinal in Georgian words. expected null for 0, negative numbers and numbers above 999 999 999 999 999.",
+    "ka": "input (მთელი რიცხვი) რიგობითად, ქართული სიტყვებით. expected null: 0, უარყოფითი და 999 999 999 999 999-ზე მეტი."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": 1, "expected": "პირველი"},
+    {"input": 2, "expected": "მეორე"},
+    {"input": 3, "expected": "მესამე"},
+    {"input": 8, "expected": "მერვე"},
+    {"input": 9, "expected": "მეცხრე"},
+    {"input": 10, "expected": "მეათე"},
+    {"input": 11, "expected": "მეთერთმეტე"},
+    {"input": 19, "expected": "მეცხრამეტე"},
+    {"input": 20, "expected": "მეოცე"},
+    {"input": 21, "expected": "ოცდამეერთე"},
+    {"input": 22, "expected": "ოცდამეორე"},
+    {"input": 40, "expected": "მეორმოცე"},
+    {"input": 85, "expected": "ოთხმოცდამეხუთე"},
+    {"input": 100, "expected": "მეასე"},
+    {"input": 101, "expected": "ას პირველი"},
+    {"input": 121, "expected": "ას ოცდამეერთე"},
+    {"input": 200, "expected": "მეორასე"},
+    {"input": 1000, "expected": "მეათასე"},
+    {"input": 1001, "expected": "ათას პირველი"},
+    {"input": 1985, "expected": "ათას ცხრაას ოთხმოცდამეხუთე"},
+    {"input": 2000, "expected": "მეორიათასე"},
+    {"input": 3000, "expected": "მესამიათასე"},
+    {"input": 21000, "expected": "მეოცდაერთიათასე"},
+    {"input": 1000000, "expected": "მემილიონე"},
+    {"input": 2000000, "expected": "მეორიმილიონე"},
+    {"input": 1000000000000, "expected": "მეტრილიონე"},
+
+    {"input": 0, "expected": null},
+    {"input": -1, "expected": null}
+  ]
+}

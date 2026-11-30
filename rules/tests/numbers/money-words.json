@@ -1,0 +1,24 @@
+{
+  "function": "moneyWords",
+  "description": {
+    "en": "input.minorUnits (100 = 1.00) of input.currency (lari, dollar, euro) in words. options includeZeroMajor, includeZeroMinor: default false.",
+    "ka": "input.minorUnits (100 = 1.00) input.currency-ში (lari, dollar, euro) სიტყვებით. options includeZeroMajor, includeZeroMinor: ნაგულისხმევად false."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": {"minorUnits": 530, "currency": "lari"}, "expected": "ხუთი ლარი და ოცდაათი თეთრი"},
+    {"input": {"minorUnits": 101, "currency": "lari"}, "expected": "ერთი ლარი და ერთი თეთრი"},
+
+    {"input": {"minorUnits": 500, "currency": "lari"}, "expected": "ხუთი ლარი", "note": "zero tetri is omitted"},
+    {"input": {"minorUnits": 500, "currency": "lari"}, "options": {"includeZeroMinor": true}, "expected": "ხუთი ლარი და ნული თეთრი"},
+
+    {"input": {"minorUnits": 30, "currency": "lari"}, "expected": "ოცდაათი თეთრი", "note": "zero lari is omitted"},
+    {"input": {"minorUnits": 30, "currency": "lari"}, "options": {"includeZeroMajor": true}, "expected": "ნული ლარი და ოცდაათი თეთრი"},
+    {"input": {"minorUnits": 0, "currency": "lari"}, "expected": "ნული ლარი"},
+    {"input": {"minorUnits": 0, "currency": "lari"}, "options": {"includeZeroMajor": true, "includeZeroMinor": true}, "expected": "ნული ლარი და ნული თეთრი"},
+    {"input": {"minorUnits": -30, "currency": "lari"}, "expected": "მინუს ოცდაათი თეთრი"},
+
+    {"input": {"minorUnits": 1299, "currency": "dollar"}, "expected": "თორმეტი დოლარი და ოთხმოცდაცხრამეტი ცენტი"},
+    {"input": {"minorUnits": 10000, "currency": "euro"}, "expected": "ასი ევრო"}
+  ]
+}

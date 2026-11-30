@@ -23,6 +23,14 @@ rules/
 | `data/translit/keyboard-georgian-qwerty.json` | `KeyboardLayout.unshifted`, `.shifted` |
 | `tests/translit/romanize.json` | `romanized(_:)` |
 | `tests/translit/convert-keyboard-layout.json` | `convertingKeyboardLayout(_:layout:)` |
+| `data/numbers/cardinal.json` | `GeorgianNumerals` tables, `kartuliWordsRange` |
+| `data/numbers/money.json` | `Money.Currency` unit names |
+| `data/numbers/alphabetic-numerals.json` | `AlphabeticNumerals` tables |
+| `tests/numbers/cardinal-words.json` | `kartuliWords` |
+| `tests/numbers/ordinal-words.json` | `kartuliOrdinalWords` |
+| `tests/numbers/ordinal-short.json` | `kartuliOrdinalShort` |
+| `tests/numbers/money-words.json` | `Money.kartuliWords(includeZeroMajor:includeZeroMinor:)` |
+| `tests/numbers/alphabetic-numeral.json` | `georgianAlphabeticNumeral(_:)` |
 
 ## Test case files / ტესტების ფაილები
 

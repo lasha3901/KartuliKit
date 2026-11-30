@@ -1,0 +1,31 @@
+{
+  "function": "alphabeticNumeral",
+  "description": {
+    "en": "input (integer) as Georgian alphabetic numerals, 1...10 000, no karagma. options.script: mkhedruli (default) or asomtavruli. expected null outside the range.",
+    "ka": "input (მთელი რიცხვი) ქართული ანბანური რიცხვებით, 1...10 000, ქარაგმის გარეშე. options.script: mkhedruli (ნაგულისხმევი) ან asomtavruli. expected null დიაპაზონს გარეთ."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": 1, "expected": "ა"},
+    {"input": 8, "expected": "ჱ"},
+    {"input": 9, "expected": "თ"},
+    {"input": 10, "expected": "ი"},
+    {"input": 11, "expected": "ია"},
+    {"input": 60, "expected": "ჲ"},
+    {"input": 90, "expected": "ჟ"},
+    {"input": 100, "expected": "რ"},
+    {"input": 400, "expected": "ჳ"},
+    {"input": 900, "expected": "შ"},
+    {"input": 1000, "expected": "ჩ"},
+    {"input": 2026, "expected": "ცკვ"},
+    {"input": 7000, "expected": "ჴ"},
+    {"input": 9999, "expected": "ჰშჟთ"},
+    {"input": 10000, "expected": "ჵ"},
+
+    {"input": 2026, "options": {"script": "asomtavruli"}, "expected": "ႺႩႥ"},
+    {"input": 10000, "options": {"script": "asomtavruli"}, "expected": "Ⴥ"},
+
+    {"input": 0, "expected": null},
+    {"input": 10001, "expected": null}
+  ]
+}
