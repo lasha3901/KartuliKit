@@ -1,0 +1,66 @@
+# CLAUDE.md - KartuliKit
+
+Open-source Swift package for Georgian language support, by Lasha Gogsadze (LashaSoft).
+ქართული ენის მხარდაჭერის Swift პაკეტი. ავტორი: ლაშა გოგსაძე (LashaSoft).
+
+## Hard rules / მკაცრი წესები
+
+1. **Never invent a Georgian language rule.** If unsure (spelling, grammar, romanization, numbers), ask Lasha
+   (native speaker) and write the question into `docs/API-v0.1.md` → "Open questions". Provisional choices are
+   marked `⚠️ Provisional` in code and docs.
+2. **Every language rule has a Swift Testing test with real Georgian examples.**
+3. In Georgian text: short hyphen ` - `, never an em dash `—`; quotes „ასე“.
+4. Glossary terms come from Lasha (e.g. „საგზაო შემთხვევა“, not „ავარია“).
+5. Iterative work, small PRs, no big rewrites. Share API design before writing a lot of code.
+6. Talk to Lasha in Georgian.
+
+## Tech / ტექნიკა
+
+- Swift 6 language mode, `swift-tools-version: 6.0`, SwiftPM, **zero dependencies**.
+- Platforms: iOS 15+, macOS 12+, Linux. No Foundation in Core/Casing/Translit/Numbers.
+  SwiftUI only behind `#if canImport(SwiftUI)`.
+- One target + one library product per module. Tests: one test target per module, `import Testing`.
+- Public API: extensions on `StringProtocol` / `BinaryInteger`, all types `Sendable`.
+  `kartuli` prefix only where a name could clash with Foundation/SwiftUI.
+- Comments and DocC comments are **bilingual**: English line, then Georgian line.
+- License Apache-2.0. Experimental until 1.0.
+
+## Commands
+
+```sh
+swift build
+swift test
+swift test --filter KartuliNumbersTests
+# Linux check without a local toolchain:
+docker run --rm -v "$PWD":/w -w /w swift:6.0-noble swift test
+```
+
+CI: `.github/workflows/ci.yml` (macOS 15 + Xcode 16.4 incl. iOS Simulator build; Linux Swift 6.0 and 6.1).
+
+## Layout
+
+```
+Sources/KartuliCore       scripts, mixed-script words, Mtavruli/Khutsuri conversion, normalization
+Sources/KartuliCasing     kartuliUppercased(georgian:), SwiftUI KartuliText + .georgianUppercasing(_:)
+Sources/KartuliTranslit   National romanization 2002, Georgian QWERTY layout fix
+Sources/KartuliNumbers    words (vigesimal), ordinals, Money, alphabetic numerals
+docs/API-v0.1.md          API design, confirmed decisions, open questions
+docs/HANDOFF.md           status and next steps
+```
+
+## Confirmed language rules (Lasha, 2026-11-29)
+
+- Romanization: National System 2002, **without** ejective apostrophes by default (`tsqaltubo`);
+  `.nationalWithApostrophes` gives `ts'q'alt'ubo`; apostrophe is ASCII `'`.
+- No Georgian letter may remain in romanized output. Archaic letters by pronunciation (⚠️ provisional):
+  ჱ ey, ჲ y, ჳ w, ჴ q, ჵ o, ჶ f, ჷ e, ჹ g, ჼ n; ჸ ჺ ჽ ჾ ჿ dropped. Khutsuri romanized like Mkhedruli.
+- Mtavruli is never a "first capital letter". Whole words/phrases only, for emphasis (headings): ᲗᲑᲘᲚᲘᲡᲘ.
+  Mtavruli → whole-word uppercase Latin (`TBILISI`). Uppercasing keeps Mkhedruli by default (`.preserve`).
+- Georgian QWERTY: Shift changes only რ→ღ, წ→ჭ, ტ→თ, ს→შ, ჯ→ჟ, ზ→ძ, ც→ჩ; same on macOS and iOS.
+- Informal Latin → Georgian needs a word list (`kudi` = ქუდი or კუდი). Postponed until a licensed list is found.
+- Numbers: ნული; ოცდაერთი; ოცდათხუთმეტი; ას ერთი; ათას ცხრაას ოთხმოცდახუთი; ათასი; ორი ათასი; მილიონი; მინუს ხუთი.
+- Ordinals: პირველი, მეორე, ოცდამეერთე, მეასე, ას პირველი, მეათასე, მეორიათასე, მესამიათასე, მეოცდაერთიათასე,
+  მემილიონე, მეორიმილიონე. Short: 1-ლი, მე-2, 21-ე (not მე-21), 101-ე.
+- Money: a zero part is omitted by default ("ხუთი ლარი", "ოცდაათი თეთრი"); `includeZeroMajor` / `includeZeroMinor`.
+  Singular noun after a number (ხუთი ლარი).
+- Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option. Karagma: character unknown yet.
