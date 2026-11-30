@@ -1,0 +1,33 @@
+{
+  "function": "weekdayName",
+  "description": {
+    "en": "Weekday name (input: monday ... sunday) in options.form: nominative, genitive (-ის), dative (-ს), recurring (-ობით), until (-მდე), from (-დან). Weekdays have no -ში form.",
+    "ka": "კვირის დღე (input: monday ... sunday) options.form ფორმაში: nominative, genitive (-ის), dative (-ს), recurring (-ობით), until (-მდე), from (-დან). -ში ფორმა არ აქვს."
+  },
+  "source": "Lasha 2026-11-30 (D1-D6)",
+  "cases": [
+    {"input": "monday", "options": {"form": "nominative"}, "expected": "ორშაბათი"},
+    {"input": "monday", "options": {"form": "genitive"}, "expected": "ორშაბათის"},
+    {"input": "monday", "options": {"form": "dative"}, "expected": "ორშაბათს"},
+    {"input": "monday", "options": {"form": "recurring"}, "expected": "ორშაბათობით"},
+    {"input": "monday", "options": {"form": "until"}, "expected": "ორშაბათამდე"},
+    {"input": "monday", "options": {"form": "from"}, "expected": "ორშაბათიდან"},
+
+    {"input": "sunday", "options": {"form": "nominative"}, "expected": "კვირა"},
+    {"input": "sunday", "options": {"form": "genitive"}, "expected": "კვირის"},
+    {"input": "sunday", "options": {"form": "dative"}, "expected": "კვირას"},
+    {"input": "sunday", "options": {"form": "recurring"}, "expected": "კვირაობით"},
+    {"input": "sunday", "options": {"form": "until"}, "expected": "კვირამდე"},
+    {"input": "sunday", "options": {"form": "from"}, "expected": "კვირიდან"},
+
+    {"input": "friday", "options": {"form": "recurring"}, "expected": "პარასკევობით"},
+
+    {"input": "sunday", "options": {"form": "nominative"}, "expected": "კვირა"},
+    {"input": "monday", "options": {"form": "nominative"}, "expected": "ორშაბათი"},
+    {"input": "tuesday", "options": {"form": "nominative"}, "expected": "სამშაბათი"},
+    {"input": "wednesday", "options": {"form": "nominative"}, "expected": "ოთხშაბათი"},
+    {"input": "thursday", "options": {"form": "nominative"}, "expected": "ხუთშაბათი"},
+    {"input": "friday", "options": {"form": "nominative"}, "expected": "პარასკევი"},
+    {"input": "saturday", "options": {"form": "nominative"}, "expected": "შაბათი"}
+  ]
+}

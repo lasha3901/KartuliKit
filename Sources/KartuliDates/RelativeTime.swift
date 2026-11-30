@@ -45,26 +45,44 @@ extension Date {
             if !past, words.hasSuffix("ი") { words.removeLast() }
             return words
         }
-        func phrase(_ value: Int, past pastForm: String, future futureForm: String) -> String {
-            "\(number(value)) " + (past ? "\(pastForm) წინ" : futureForm)
+        func phrase(_ value: Int, _ unit: RelativeWords.Pair) -> String {
+            "\(number(value)) " + (past ? "\(unit.past) \(RelativeWords.ago)" : unit.future)
         }
 
-        if distance < 60 { return past ? "ახლახან" : "ახლავე" }
-        if distance < 3600 { return phrase(Int(distance / 60), past: "წუთის", future: "წუთში") }
-        if distance < 86400 { return phrase(Int(distance / 3600), past: "საათის", future: "საათში") }
+        if distance < 60 { return past ? RelativeWords.underAMinute.past : RelativeWords.underAMinute.future }
+        if distance < 3600 { return phrase(Int(distance / 60), RelativeWords.minute) }
+        if distance < 86400 { return phrase(Int(distance / 3600), RelativeWords.hour) }
 
         let calendar = Self.calendar(timeZone)
         let from = calendar.startOfDay(for: past ? self : reference)
         let to = calendar.startOfDay(for: past ? reference : self)
         let parts = calendar.dateComponents([.year, .month, .day], from: from, to: to)
         let days = max(1, calendar.dateComponents([.day], from: from, to: to).day ?? 1)
-        if let years = parts.year, years >= 1 { return phrase(years, past: "წლის", future: "წელიწადში") }
-        if let months = parts.month, months >= 1 { return phrase(months, past: "თვის", future: "თვეში") }
+        if let years = parts.year, years >= 1 { return phrase(years, RelativeWords.year) }
+        if let months = parts.month, months >= 1 { return phrase(months, RelativeWords.month) }
         switch days {
-        case 1: return past ? "გუშინ" : "ხვალ"
-        case 2: return past ? "გუშინწინ" : "ზეგ"
-        case 3..<7: return phrase(days, past: "დღის", future: "დღეში")
-        default: return phrase(days / 7, past: "კვირის", future: "კვირაში")
+        case 1: return past ? RelativeWords.oneDay.past : RelativeWords.oneDay.future
+        case 2: return past ? RelativeWords.twoDays.past : RelativeWords.twoDays.future
+        case 3..<7: return phrase(days, RelativeWords.day)
+        default: return phrase(days / 7, RelativeWords.week)
         }
     }
+}
+
+/// Words for relative time. / ფარდობითი დროის სიტყვები.
+///
+/// Shared source: `rules/data/dates/relative-time.json`; a test compares them.
+/// საერთო წყარო: `rules/data/dates/relative-time.json`; ტესტი ადარებს.
+enum RelativeWords {
+    typealias Pair = (past: String, future: String)
+    static let ago = "წინ"
+    static let underAMinute: Pair = ("ახლახან", "ახლავე")
+    static let oneDay: Pair = ("გუშინ", "ხვალ")
+    static let twoDays: Pair = ("გუშინწინ", "ზეგ")
+    static let minute: Pair = ("წუთის", "წუთში")
+    static let hour: Pair = ("საათის", "საათში")
+    static let day: Pair = ("დღის", "დღეში")
+    static let week: Pair = ("კვირის", "კვირაში")
+    static let month: Pair = ("თვის", "თვეში")
+    static let year: Pair = ("წლის", "წელიწადში")
 }

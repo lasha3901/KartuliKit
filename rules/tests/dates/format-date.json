@@ -1,0 +1,14 @@
+{
+  "function": "formatDate",
+  "description": {
+    "en": "input.date (local time 'yyyy-MM-dd HH:mm[:ss]' in input.timeZone) as a date. options.style: long (default) or dayMonthYear; options.includesTime: false by default.",
+    "ka": "input.date (ადგილობრივი დრო 'yyyy-MM-dd HH:mm[:ss]' input.timeZone-ში) თარიღად. options.style: long (ნაგულისხმევი) ან dayMonthYear; options.includesTime: ნაგულისხმევად false."
+  },
+  "source": "Lasha 2026-11-30 (D1-D6)",
+  "cases": [
+    {"input": {"date": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "2026 წლის 30 ნოემბერი"},
+    {"input": {"date": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"style": "dayMonthYear"}, "expected": "30 ნოემბერი, 2026"},
+    {"input": {"date": "1991-04-09 10:00", "timeZone": "Asia/Tbilisi"}, "expected": "1991 წლის 9 აპრილი"},
+    {"input": {"date": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"includesTime": true}, "expected": "2026 წლის 30 ნოემბერი, 14:30"}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "function": "relativeTime",
+  "description": {
+    "en": "How long before or after input.reference input.date is (both local times in input.timeZone). Under 24 hours: minutes and hours; from 24 hours: calendar days. options.numbers: digits (default) or words; in the future a number word drops its final ი.",
+    "ka": "რამდენი ხნით ადრე ან გვიან არის input.date input.reference-თან შედარებით (ორივე ადგილობრივი დრო input.timeZone-ში). 24 საათამდე: წუთები და საათები; 24 საათიდან: კალენდარული დღეები. options.numbers: digits (ნაგულისხმევი) ან words; მომავალში რიცხვის სიტყვას ბოლო ი ეკვეცება."
+  },
+  "source": "Lasha 2026-11-30 (D1-D6)",
+  "cases": [
+    {"input": {"date": "2026-11-30 14:29:30", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "ახლახან"},
+    {"input": {"date": "2026-11-30 14:25", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "5 წუთის წინ"},
+    {"input": {"date": "2026-11-30 13:30", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "1 საათის წინ"},
+    {"input": {"date": "2026-11-30 02:30", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "12 საათის წინ"},
+    {"input": {"date": "2026-11-29 10:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "გუშინ"},
+    {"input": {"date": "2026-11-28 10:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "გუშინწინ"},
+    {"input": {"date": "2026-11-26 10:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "4 დღის წინ"},
+    {"input": {"date": "2026-11-16 10:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "2 კვირის წინ"},
+    {"input": {"date": "2026-09-15 10:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "2 თვის წინ"},
+    {"input": {"date": "2024-11-01 10:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "2 წლის წინ"},
+
+    {"input": {"date": "2026-11-30 14:30:20", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "ახლავე"},
+    {"input": {"date": "2026-11-30 14:35", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "5 წუთში"},
+    {"input": {"date": "2026-11-30 16:30", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "2 საათში"},
+    {"input": {"date": "2026-12-01 16:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "ხვალ"},
+    {"input": {"date": "2026-12-02 16:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "ზეგ"},
+    {"input": {"date": "2026-12-03 16:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "3 დღეში"},
+    {"input": {"date": "2026-12-14 16:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "2 კვირაში"},
+    {"input": {"date": "2027-02-01 16:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "2 თვეში"},
+    {"input": {"date": "2028-12-01 16:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "expected": "2 წელიწადში"},
+
+    {"input": {"date": "2026-11-30 14:25", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"numbers": "words"}, "expected": "ხუთი წუთის წინ"},
+    {"input": {"date": "2028-12-01 16:00", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"numbers": "words"}, "expected": "ორ წელიწადში"},
+    {"input": {"date": "2026-11-30 14:35", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"numbers": "words"}, "expected": "ხუთ წუთში"},
+    {"input": {"date": "2026-11-30 14:40", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"numbers": "words"}, "expected": "ათ წუთში"},
+    {"input": {"date": "2026-11-30 14:38", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"numbers": "words"}, "expected": "რვა წუთში"},
+    {"input": {"date": "2026-11-30 14:39", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"numbers": "words"}, "expected": "ცხრა წუთში"},
+    {"input": {"date": "2026-11-30 15:31", "reference": "2026-11-30 14:30", "timeZone": "Asia/Tbilisi"}, "options": {"numbers": "words"}, "expected": "ერთ საათში"}
+  ]
+}

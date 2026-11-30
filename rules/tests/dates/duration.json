@@ -1,0 +1,19 @@
+{
+  "function": "duration",
+  "description": {
+    "en": "input seconds as days, hours, minutes and seconds; zero parts left out; full style joins with commas and და. options.style: full (default) or short.",
+    "ka": "input წამები დღეებად, საათებად, წუთებად და წამებად; ნულოვანი ნაწილები გამოტოვებულია; full სტილი მძიმეებით და „და“-თი. options.style: full (ნაგულისხმევი) ან short."
+  },
+  "source": "Lasha 2026-11-30 (D1-D6)",
+  "cases": [
+    {"input": 3930, "expected": "1 საათი, 5 წუთი და 30 წამი"},
+    {"input": 7200, "expected": "2 საათი"},
+    {"input": 330, "expected": "5 წუთი და 30 წამი"},
+    {"input": 183600, "expected": "2 დღე და 3 საათი"},
+    {"input": 0, "expected": "0 წამი"},
+    {"input": -90.7, "expected": "1 წუთი და 30 წამი", "note": "sign and fractions are dropped"},
+
+    {"input": 3930, "options": {"style": "short"}, "expected": "1 სთ 5 წთ 30 წმ"},
+    {"input": 183600, "options": {"style": "short"}, "expected": "2 დღ 3 სთ"}
+  ]
+}

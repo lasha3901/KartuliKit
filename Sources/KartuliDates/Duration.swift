@@ -22,12 +22,11 @@ public enum KartuliDurationStyle: Sendable, Hashable, CaseIterable {
 /// ```
 public func kartuliDuration(seconds: Double, style: KartuliDurationStyle = .full) -> String {
     let total = seconds.isFinite ? Int(abs(seconds).rounded(.down)) : 0
-    let units: [(value: Int, full: String, short: String)] = [
-        (total / 86400, "დღე", "დღ"),
-        (total % 86400 / 3600, "საათი", "სთ"),
-        (total % 3600 / 60, "წუთი", "წთ"),
-        (total % 60, "წამი", "წმ"),
-    ]
+    var rest = total
+    let units: [(value: Int, full: String, short: String)] = DurationUnits.all.map { unit in
+        defer { rest %= unit.seconds }
+        return (rest / unit.seconds, unit.full, unit.short)
+    }
     var parts = units.filter { $0.value > 0 }
     if parts.isEmpty { parts = [units[3]] }
     switch style {
@@ -36,6 +35,20 @@ public func kartuliDuration(seconds: Double, style: KartuliDurationStyle = .full
     case .full:
         let words = parts.map { "\($0.value) \($0.full)" }
         guard words.count > 1 else { return words[0] }
-        return words.dropLast().joined(separator: ", ") + " და " + words[words.count - 1]
+        return words.dropLast().joined(separator: ", ") + " \(DurationUnits.joiner) " + words[words.count - 1]
     }
+}
+
+/// Duration units, largest first. / ხანგრძლივობის ერთეულები, უდიდესიდან.
+///
+/// Shared source: `rules/data/dates/duration.json`; a test compares them.
+/// საერთო წყარო: `rules/data/dates/duration.json`; ტესტი ადარებს.
+enum DurationUnits {
+    static let all: [(seconds: Int, full: String, short: String)] = [
+        (86400, "დღე", "დღ"),
+        (3600, "საათი", "სთ"),
+        (60, "წუთი", "წთ"),
+        (1, "წამი", "წმ"),
+    ]
+    static let joiner = "და"
 }
