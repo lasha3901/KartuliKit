@@ -77,7 +77,7 @@ docs/HANDOFF.md           status and next steps
 - Money: a zero part is omitted by default ("ხუთი ლარი", "ოცდაათი თეთრი"); `includeZeroMajor` / `includeZeroMinor`.
   Singular noun after a number (ხუთი ლარი).
 - Search (v0.2): without a dictionary თ/ტ ქ/კ ფ/პ ჩ/ჭ ც/წ both match; query letters = Georgian layout incl. Shift,
-  plus x=ხ g=ღ dj=ჯ y=ყ w=წ/ჭ; prefix on; typos 0/1/2 by length (1-3/4-7/8+); no Cyrillic; cases wait for v0.4.
+  plus x=ხ g=ღ dj=ჯ y=ყ w=წ/ჭ; prefix on; typos 0/1/2 by length (1-3/4-7/8+); no Cyrillic; noun forms since v0.4 (see G8 below).
 - Typography (v0.2): quotes „ “ also nested; fix "…" “…” «…» only if the content has Georgian; '…' untouched;
   dashes are never changed (an em dash in original text stays); never change spacing. Not a grammar tool:
   only Georgian-specific rules. The "no em dash" rule is for text we write ourselves.
@@ -104,5 +104,8 @@ docs/HANDOFF.md           status and next steps
   guessed (built-in months list or `syncopatedStem:`); plural only -ები; „5 ფაილში“, „ხუთ ფაილში“, „ხუთი ფაილის“;
   Latin words and numbers with a hyphen (iPhone-ზე, 5-ში, 2026-ის); „1 ფაილი“ (G5). Extra forms confirmed in PR #13
   review (მანქანასთან, ხისთვის, რადიოსთვის, ნოემბრით, ხეები, ხუთმა ფაილმა, iPhone-იდან ...: MoreFormsTests).
-  Open: G8 search stems, G9 adjectives later, G10 no source yet.
+  Open: G9 adjectives later, G10 no source yet.
+- Search word forms (G8, S1-S4 on 2026-11-30): `matchesWordForms` on by default (ბანკი/ბანკა may meet);
+  stems at least 3 letters; Latin queries too (tbilisshi); plural too (ფაილებში → ფაილი). Score 0.85
+  (below prefix 0.9). Only ა ე ი drop as final vowels (ო უ never: no vocative თბილისო).
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.

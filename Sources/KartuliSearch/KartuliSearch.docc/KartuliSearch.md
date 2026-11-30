@@ -14,6 +14,9 @@ letters follow the Georgian keyboard layout, Shift included, and common habits: 
 (Shift-ითაც) და ჩვევებს: `x` = ხ, `g` = ღ, `dj` = ჯ, `y` = ყ, `w` = წ ან ჭ. ლექსიკონის გარეშე წყვილები
 ორივე ემთხვევა (თ=ტ, ქ=კ, ფ=პ, ჩ=ჭ, ც=წ).
 
+Since v0.4 other forms of a noun match too (`matchesWordForms`, on by default), by the KartuliGrammar rules.
+v0.4-დან სახელის სხვა ფორმებიც ემთხვევა (`matchesWordForms`, ნაგულისხმევად ჩართული), KartuliGrammar-ის წესებით.
+
 ```swift
 import KartuliSearch
 
@@ -21,6 +24,7 @@ import KartuliSearch
 "საქართველო".kartuliMatches("saqartvelo") // true - keyboard layout / განლაგება
 "ხაჭაპური".kartuliMatches("xachapuri")    // true - informal / არაფორმალური
 "თბილისი".kartuliMatches("tbilsii")       // true - one typo / ერთი შეცდომა
+"თბილისი".kartuliMatches("თბილისში")      // true - another form / სხვა ფორმა (v0.4)
 
 ["ბათუმი", "თბილისი", "წყალტუბო"].kartuliSearch("wyaltubo") { $0 }  // ["წყალტუბო"]
 ```

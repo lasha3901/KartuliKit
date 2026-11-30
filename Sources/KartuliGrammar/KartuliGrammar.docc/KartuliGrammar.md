@@ -28,3 +28,7 @@ KartuliNoun("ფაილი").plural.form(.inside)                 // "ფა�
 
 - ``KartuliNoun``
 - ``KartuliNounForm``
+
+### Search stems / ძებნის ფუძეები
+
+- ``NounStems``
