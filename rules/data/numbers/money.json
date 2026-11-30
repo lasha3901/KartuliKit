@@ -1,0 +1,13 @@
+{
+  "description": {
+    "en": "Currency unit words. All have 100 minor units. The noun stays singular after a number (ხუთი ლარი). Parts are joined with და.",
+    "ka": "ვალუტის ერთეულების სახელები. ყველას აქვს 100 წვრილი ერთეული. რიცხვის შემდეგ სახელი მხოლობითშია (ხუთი ლარი). ნაწილები და-თი ერთდება."
+  },
+  "source": "Lasha 2026-11-29",
+  "joiner": "და",
+  "currencies": {
+    "lari": { "major": "ლარი", "minor": "თეთრი" },
+    "dollar": { "major": "დოლარი", "minor": "ცენტი" },
+    "euro": { "major": "ევრო", "minor": "ცენტი" }
+  }
+}

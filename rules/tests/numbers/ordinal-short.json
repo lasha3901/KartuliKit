@@ -1,0 +1,21 @@
+{
+  "function": "ordinalShort",
+  "description": {
+    "en": "input (integer) as a short written ordinal. expected null for 0 and negative numbers.",
+    "ka": "input (მთელი რიცხვი) მოკლე რიგობითი ფორმით. expected null: 0 და უარყოფითი."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": 1, "expected": "1-ლი"},
+    {"input": 2, "expected": "მე-2"},
+    {"input": 5, "expected": "მე-5"},
+    {"input": 20, "expected": "მე-20"},
+    {"input": 21, "expected": "21-ე"},
+    {"input": 85, "expected": "85-ე"},
+    {"input": 100, "expected": "მე-100"},
+    {"input": 101, "expected": "101-ე"},
+
+    {"input": 0, "expected": null},
+    {"input": -1, "expected": null}
+  ]
+}
