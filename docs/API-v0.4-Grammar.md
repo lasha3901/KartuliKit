@@ -1,7 +1,7 @@
 # KartuliGrammar v0.4 - design / დიზაინი
 
-Status: **draft, all questions G1-G10 open** (no code until answered) /
-სტატუსი: **დრაფტი, კითხვები G1-G10 ღიაა** (კოდი პასუხების შემდეგ)
+Status: **G1-G10 approved and implemented, extra forms confirmed** (2026-11-30) /
+სტატუსი: **G1-G10 დადასტურებულია და დაწერილია, დამატებითი ფორმებიც დადასტურებულია**
 
 Goal: the few grammar pieces apps really need, not a full grammar engine and not a spell checker.
 მიზანი: გრამატიკის ის ნაწილი, რაც აპებს მართლა სჭირდება. არა სრული გრამატიკა და არა ორთოგრაფიის შემოწმება.
@@ -20,18 +20,19 @@ Every form below marked ❓ is a guess to confirm. Nothing here is a rule until 
 import KartuliGrammar
 
 let file = KartuliNoun("ფაილი")
-file.form(.genitive)              // "ფაილის"   ❓
-file.form(.dative)                // "ფაილს"    ❓
-file.form(.postposition(.inside)) // "ფაილში"   ❓
-file.plural                       // "ფაილები"  ❓ G6
+file.form(.genitive)              // "ფაილის"
+file.form(.dative)                // "ფაილს"
+file.form(.inside)                // "ფაილში"
+file.plural.word                  // "ფაილები"
 
-5.kartuliCounted(file)                          // "5 ფაილი"  (singular after a number, confirmed for money)
-5.kartuliCounted(file, .postposition(.inside))  // "5 ფაილში" ❓ G5
-5.kartuliCounted(file, numbers: .words, .postposition(.inside)) // "ხუთ ფაილში" ❓ G5
+5.kartuliCounted(file)                          // "5 ფაილი"
+5.kartuliCounted(file, .inside)                 // "5 ფაილში"
+5.kartuliCounted(file, .inside, inWords: true)  // "ხუთ ფაილში"
 
-// Words the rules get wrong: the app gives the forms. / სიტყვები, სადაც წესი ცდება: ფორმებს აპი აძლევს.
-KartuliNoun("ნოემბერი", stem: "ნოემბრ")          // ❓ G3
-"iPhone".kartuliAttached(.postposition(.on))   // "iPhone-ზე" ❓ G7
+// Stems are never guessed: the app gives them (months are built in).
+// ფუძე არ გამოიცნობა: აპი აძლევს (თვეები ჩაშენებულია).
+KartuliNoun("ფანჯარა", syncopatedStem: "ფანჯრ").form(.genitive)  // "ფანჯრის"
+"iPhone".kartuliAttached(.on)                                    // "iPhone-ზე"
 ```
 
 ## Questions / კითხვები (all in one list / ყველა ერთად)
@@ -68,3 +69,22 @@ relative time („ხუთ ფაილში“, „ხუთი ფაილ�
 **G9. Adjectives.** „დიდი ფაილი“ → „დიდ ფაილში“ ❓: needed in v0.4, or later?
 
 **G10. Source.** Is there a grammar book or official source we should cite in docs and tests?
+
+## Answers / პასუხები (Lasha, 2026-11-30)
+
+G1-G10 approved as proposed above. Still open:
+- G5: answered: keep the number, „1 ფაილი“ („ერთი“ is natural in Georgian too).
+- G8: search stems: separate PR, built on these rules.
+- G9: adjectives after v0.4.
+- G10: no source yet.
+
+## More forms / დამატებითი ფორმები (confirmed in the review of PR #13)
+
+Built by the same patterns (`MoreFormsTests`):
+- -ა/-ე/-ო: მანქანად მანქანაზე მანქანასთან მანქანამდე მანქანისთვის; ხედ ხეზე ხესთან ხემდე ხისთვის;
+  რადიოდ რადიოზე რადიოსთან რადიომდე რადიოსთვის.
+- months: ნოემბერმა ნოემბრით ნოემბრად ნოემბრისთვის.
+- plural nominative: მანქანები, ხეები, რადიოები; the plural declines like an -ი noun: ფაილების, ფაილებში.
+- number words: ხუთმა ფაილმა, ხუთი ფაილით, რვა ფაილში, ოცდახუთ ფაილში.
+- Latin: iPhone-მა, iPhone-იდან, iPhone-თან.
+

@@ -115,6 +115,6 @@ let hasErrors = diagnostics.contains { $0.severity == .error }
 if let stampPath, !hasErrors {
     // Lets the build system skip the check until a localization file changes.
     // build სისტემა შემოწმებას გამოტოვებს, სანამ ლოკალიზაციის ფაილი არ შეიცვლება.
-    FileManager.default.createFile(atPath: stampPath, contents: Data("ok\n".utf8))
+    _ = FileManager.default.createFile(atPath: stampPath, contents: Data("ok\n".utf8))
 }
 exit(hasErrors ? 1 : 0)
