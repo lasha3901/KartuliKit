@@ -112,3 +112,60 @@ struct MoreFormsTests {
         #expect("iPhone".kartuliAttached(.at) == "iPhone-თან")
     }
 }
+
+// A1-A3 confirmed by Lasha (2026-11-30). / A1-A3 დადასტურებულია ლაშას მიერ.
+@Suite("Adjectives / ზედსართავები")
+struct AdjectiveTests {
+    @Test func consonantStemAdjective() {
+        // A1: დიდი ფაილი in every form. / A1: დიდი ფაილი ყველა ფორმაში.
+        #expect(forms(KartuliNoun("ფაილი", adjectives: ["დიდი"]), KartuliNounForm.allCases) == [
+            "დიდი ფაილი", "დიდმა ფაილმა", "დიდ ფაილს", "დიდი ფაილის", "დიდი ფაილით", "დიდ ფაილად",
+            "დიდ ფაილში", "დიდ ფაილზე", "დიდ ფაილთან", "დიდი ფაილიდან", "დიდ ფაილამდე", "დიდი ფაილისთვის",
+        ])
+    }
+
+    @Test func noSyncope() {
+        // A1: no syncope in the adjective. / A1: ზედსართავში კვეცა არ ხდება.
+        #expect(KartuliNoun("ვაშლი", adjectives: ["წითელი"]).form(.genitive) == "წითელი ვაშლის")
+        #expect(KartuliNoun("ფაილი", adjectives: ["ახალი"]).form(.inside) == "ახალ ფაილში")
+        #expect(KartuliNoun("ფაილი", adjectives: ["ახალი"]).form(.ergative) == "ახალმა ფაილმა")
+    }
+
+    @Test func vowelStemAdjective() {
+        // A2: never changes. / A2: არასდროს იცვლება.
+        let tree = KartuliNoun("ხე", adjectives: ["მწვანე"])
+        #expect(forms(tree, [.nominative, .ergative, .dative, .genitive, .instrumental, .adverbial]) == [
+            "მწვანე ხე", "მწვანე ხემ", "მწვანე ხეს", "მწვანე ხის", "მწვანე ხით", "მწვანე ხედ",
+        ])
+        #expect(forms(tree, [.inside, .from, .for]) == ["მწვანე ხეში", "მწვანე ხიდან", "მწვანე ხისთვის"])
+        let second = KartuliNoun("ფაილი", adjectives: ["მეორე"])
+        #expect(forms(second, [.ergative, .inside]) == ["მეორე ფაილმა", "მეორე ფაილში"])
+    }
+
+    @Test func pluralAndSeveral() {
+        // A3. / A3.
+        let big = KartuliNoun("ფაილი", adjectives: ["დიდი"]).plural
+        #expect(forms(big, [.nominative, .ergative, .inside, .genitive]) == [
+            "დიდი ფაილები", "დიდმა ფაილებმა", "დიდ ფაილებში", "დიდი ფაილების",
+        ])
+        let bigNew = KartuliNoun("ფაილი", adjectives: ["დიდი", "ახალი"])
+        #expect(bigNew.form(.inside) == "დიდ ახალ ფაილში")
+        #expect(bigNew.form(.ergative) == "დიდმა ახალმა ფაილმა")
+        #expect(KartuliNoun("ხე", adjectives: ["დიდი", "მწვანე"]).form(.on) == "დიდ მწვანე ხეზე")
+    }
+
+    @Test func withNumbers() {
+        // A3: number + adjective + noun. / A3: რიცხვი + ზედსართავი + სახელი.
+        let big = KartuliNoun("ფაილი", adjectives: ["დიდი"])
+        #expect(5.kartuliCounted(big, .inside, inWords: true) == "ხუთ დიდ ფაილში")
+        #expect(5.kartuliCounted(big, .genitive, inWords: true) == "ხუთი დიდი ფაილის")
+        #expect(5.kartuliCounted(big, .inside) == "5 დიდ ფაილში")
+    }
+
+    @Test func singleWord() {
+        #expect("დიდი".kartuliAdjective(.inside) == "დიდ")
+        #expect("დიდი".kartuliAdjective(.ergative) == "დიდმა")
+        #expect("დიდი".kartuliAdjective(.genitive) == "დიდი")
+        #expect("მწვანე".kartuliAdjective(.ergative) == "მწვანე")
+    }
+}

@@ -75,7 +75,7 @@ relative time („ხუთ ფაილში“, „ხუთი ფაილ�
 G1-G10 approved as proposed above. Still open:
 - G5: answered: keep the number, „1 ფაილი“ („ერთი“ is natural in Georgian too).
 - G8: search stems: separate PR, built on these rules.
-- G9: adjectives after v0.4.
+- G9: adjectives after v0.4 (answered later, see A1-A3 below).
 - G10: no source yet.
 
 ## More forms / დამატებითი ფორმები (confirmed in the review of PR #13)
@@ -88,3 +88,14 @@ Built by the same patterns (`MoreFormsTests`):
 - number words: ხუთმა ფაილმა, ხუთი ფაილით, რვა ფაილში, ოცდახუთ ფაილში.
 - Latin: iPhone-მა, iPhone-იდან, iPhone-თან.
 
+
+## Adjectives / ზედსართავები (A1-A3, Lasha, 2026-11-30)
+
+`KartuliNoun("ფაილი", adjectives: ["დიდი"])` and `"დიდი".kartuliAdjective(.inside)` (`AdjectiveTests`).
+
+- A1. An adjective that ends in -ი changes like a number word before a noun: დიდი ფაილი, დიდმა ფაილმა, დიდ ფაილს,
+  დიდი ფაილის, დიდი ფაილით, დიდ ფაილად, დიდ ფაილში/ფაილზე/ფაილთან/ფაილამდე, დიდი ფაილიდან, დიდი ფაილისთვის.
+  No syncope: „წითელი ვაშლის“, „ახალ ფაილში“.
+- A2. Adjectives that end in another vowel never change: მწვანე ხემ, მწვანე ხის, მწვანე ხეში, მეორე ფაილში.
+- A3. No plural in the adjective: დიდი ფაილები, დიდ ფაილებში. Each adjective agrees: დიდ ახალ ფაილში,
+  დიდ მწვანე ხეზე. With numbers: ხუთ დიდ ფაილში, ხუთი დიდი ფაილის.

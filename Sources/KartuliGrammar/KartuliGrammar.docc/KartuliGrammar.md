@@ -1,8 +1,8 @@
 # ``KartuliGrammar``
 
-Noun cases and postpositions, number + noun, Latin words with Georgian endings.
+Noun cases and postpositions, adjectives, number + noun, Latin words with Georgian endings.
 
-ბრუნვები და თანდებულები, რიცხვი + სახელი, ლათინური სიტყვები ქართული დაბოლოებით.
+ბრუნვები და თანდებულები, ზედსართავები, რიცხვი + სახელი, ლათინური სიტყვები ქართული დაბოლოებით.
 
 ## Overview
 
@@ -18,6 +18,7 @@ import KartuliGrammar
 KartuliNoun("ფაილი").form(.inside)                        // "ფაილში"
 KartuliNoun("მანქანა").form(.genitive)                    // "მანქანის"
 KartuliNoun("ფაილი").plural.form(.inside)                 // "ფაილებში"
+KartuliNoun("ფაილი", adjectives: ["დიდი"]).form(.inside)  // "დიდ ფაილში"
 5.kartuliCounted(KartuliNoun("ფაილი"), .inside)           // "5 ფაილში"
 "iPhone".kartuliAttached(.on)                             // "iPhone-ზე"
 ```

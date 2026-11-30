@@ -104,7 +104,11 @@ docs/HANDOFF.md           status and next steps
   guessed (built-in months list or `syncopatedStem:`); plural only -ები; „5 ფაილში“, „ხუთ ფაილში“, „ხუთი ფაილის“;
   Latin words and numbers with a hyphen (iPhone-ზე, 5-ში, 2026-ის); „1 ფაილი“ (G5). Extra forms confirmed in PR #13
   review (მანქანასთან, ხისთვის, რადიოსთვის, ნოემბრით, ხეები, ხუთმა ფაილმა, iPhone-იდან ...: MoreFormsTests).
-  Open: G9 adjectives later, G10 no source yet.
+  Open: G10 no source yet.
+- Adjectives (G9, A1-A3 on 2026-11-30): before a noun an -ი adjective changes like a number word: დიდი ფაილი, დიდმა
+  ფაილმა, დიდ ფაილს/ფაილად/ფაილში/ფაილზე/ფაილთან/ფაილამდე, დიდი ფაილის/ფაილით/ფაილიდან/ფაილისთვის; no syncope
+  (წითელი ვაშლის); other vowels never change (მწვანე ხემ, მეორე ფაილში); no plural (დიდ ფაილებში); each adjective
+  agrees (დიდ ახალ ფაილში, ხუთ დიდ ფაილში).
 - Search word forms (G8, S1-S4 on 2026-11-30): `matchesWordForms` on by default (ბანკი/ბანკა may meet);
   stems at least 3 letters; Latin queries too (tbilisshi); plural too (ფაილებში → ფაილი). Score 0.85
   (below prefix 0.9). Only ა ე ი drop as final vowels (ო უ never: no vocative თბილისო).
