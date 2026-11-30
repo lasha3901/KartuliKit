@@ -2,6 +2,8 @@
 
 ## Unreleased (0.2.0)
 
+- `KartuliDates`: month forms (-ის, -ს, -ში, -მდე, -დან) and weekday forms (-ის, -ს, -ობით, -მდე, -დან), „2026 წლის 30 ნოემბერი“ (and „30 ნოემბერი, 2026“), 24-hour time „09:05“, relative time („5 წუთის წინ“, „გუშინ“, „2 წელიწადში“), durations („1 საათი, 5 წუთი და 30 წამი“, „1 სთ 5 წთ 30 წმ“). Works on Linux.
+
 - `KartuliSearch`: search keys, Georgian keyboard layout and informal habits (x, g, dj, y, w), prefix and typo-tolerant matching, ranked `kartuliSearch`.
 - `KartuliLint` and the `kartuli-lint` CLI: checks Georgian translations in `.xcstrings` and `<language>.lproj/*.strings` (glossary with stems like `ავარი*`, quotes, mixed scripts, untranslated strings, placeholders as errors, em dash opt-in). Glossary in JSON or YAML, `.kartuli-lint.json` configuration, small opt-in built-in glossary. Output in Xcode's format or JSON.
 - `KartuliTypography`: Georgian quotes „…“ (fixes "…", “…”, «…» around Georgian text), word count, `TypographyIssue` for `kartuli-lint`.

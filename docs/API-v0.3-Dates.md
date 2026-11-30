@@ -1,6 +1,6 @@
 # KartuliDates v0.3 - design / დიზაინი
 
-Status: **draft, questions D1-D6 open** / სტატუსი: **დრაფტი, კითხვები D1-D6 ღიაა**
+Status: **decided and implemented** (D1-D6 answered 2026-11-30) / სტატუსი: **გადაწყვეტილია და დაწერილია**
 
 Goal: Georgian dates that read naturally: month and weekday names in the right case, relative time
 ("5 წუთის წინ"), durations. Works the same on Linux (Foundation on Linux has no `RelativeDateTimeFormatter`).
@@ -24,20 +24,26 @@ Months: იანვარი … დეკემბერი; weekdays: კვ�
 import KartuliDates
 
 KartuliMonth.november.name(.nominative)      // "ნოემბერი"
-KartuliMonth.november.name(.genitive)        // "ნოემბრის"  ❓ D2
-KartuliMonth.november.name(.inside)          // "ნოემბერში" ❓ D2
-KartuliWeekday.monday.name(.dative)          // "ორშაბათს"  ❓ D3
+KartuliMonth.november.name(.genitive)        // "ნოემბრის"
+KartuliMonth.november.name(.inside)          // "ნოემბერში"
+KartuliWeekday.monday.name(.dative)          // "ორშაბათს"
+KartuliWeekday.monday.name(.recurring)       // "ორშაბათობით"
 
-date.kartuliFormatted(.long)                 // ❓ D1
-date.kartuliRelative(to: now)                // "5 წუთის წინ", "5 წუთში", "გუშინ" ❓ D4
-Duration.seconds(7500).kartuliWords          // "2 საათი და 5 წუთი" ❓ D5
+date.kartuliFormatted()                      // "2026 წლის 30 ნოემბერი"
+date.kartuliFormatted(.dayMonthYear)         // "30 ნოემბერი, 2026"
+date.kartuliFormatted(includesTime: true)    // "2026 წლის 30 ნოემბერი, 14:30"
+date.kartuliRelative(to: now)                // "5 წუთის წინ", "5 წუთში", "გუშინ", "2 წელიწადში"
+kartuliDuration(seconds: 3930)               // "1 საათი, 5 წუთი და 30 წამი"
+kartuliDuration(seconds: 3930, style: .short) // "1 სთ 5 წთ 30 წმ"
 ```
 
-## Questions / კითხვები (one at a time / სათითაოდ)
+## Decisions / გადაწყვეტილებები (Lasha, 2026-11-30)
 
-- **D1.** The default long date: `30 ნოემბერი, 2026` (Apple) or `2026 წლის 30 ნოემბერი`?
-- **D2.** Month case forms we need, and irregular stems (ნოემბერი → ნოემბრის).
-- **D3.** Weekday forms: ორშაბათს, ორშაბათის, ორშაბათობით?
-- **D4.** Relative time words: ახლახან, წუთის წინ, გუშინ, გუშინწინ, ხვალ, ზეგ; numbers as digits or words?
-- **D5.** Durations: `2 საათი და 5 წუთი`, short form `2 სთ 5 წთ`?
-- **D6.** Time: 24-hour only (`14:30`)?
+- **D1.** Default `2026 წლის 30 ნოემბერი`; option `30 ნოემბერი, 2026`.
+- **D2.** Month forms: nominative, -ის, -ს, -ში, -მდე, -დან (table in `MonthsAndWeekdays.swift`; ნოემბრის but ნოემბერში).
+- **D3.** Weekday forms: nominative, -ის, -ს, -ობით, -მდე, -დან; no -ში.
+- **D4.** ახლახან / ახლავე, N წუთის წინ / N წუთში, … N წლის წინ / N წელიწადში; „1 საათის წინ“; digits by default, words as an option.
+- **D5.** `1 საათი, 5 წუთი და 30 წამი`, zero parts left out; short `1 სთ 5 წთ 30 წმ`, days `2 დღე` / `2 დღ`.
+- **D6.** 24-hour, two-digit hour `09:05`; date with time `2026 წლის 30 ნოემბერი, 14:30`; no AM/PM.
+
+Open / ღია: number words before -ში („ორი წელიწადში“ or „ორ წელიწადში“?).

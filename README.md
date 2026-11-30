@@ -43,7 +43,7 @@ targets: [
 | `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), keyboard layout, prefix and typo-tolerant matching | v0.2, in progress |
 | `KartuliTypography` | „Quotes“, word count, issues for the linter | v0.2, in progress |
 | `KartuliLint`, `kartuli-lint` | Checks `.xcstrings` / `.strings`: glossary, quotes, mixed scripts, untranslated strings, placeholders, em dash (opt-in) | v0.2 (CLI), v0.3 (build plugin) |
-| `KartuliDates` | Months and weekdays in the right case, relative time | v0.3 |
+| `KartuliDates` | Month and weekday forms, „2026 წლის 30 ნოემბერი“, relative time, durations | v0.3, in progress |
 | `KartuliFormat` | Phone numbers (+995), prices in lari (₾) | v0.3 |
 | `KartuliGrammar` | Number + noun, basic cases, postpositions with stem changes | v0.4 |
 | `KartuliUI` | Font fallback, line height, language switcher (optional) | v1.0 |
@@ -96,6 +96,17 @@ import KartuliNumbers
 21.kartuliOrdinalShort                                   // "21-ე"
 Money(5, 30, .lari).kartuliWords()                       // "ხუთი ლარი და ოცდაათი თეთრი"
 2026.georgianAlphabeticNumeral()                         // "ცკვ"
+```
+
+### Dates
+
+```swift
+import KartuliDates
+
+KartuliMonth.november.name(.genitive)                    // "ნოემბრის"
+date.kartuliFormatted(includesTime: true)                // "2026 წლის 30 ნოემბერი, 14:30"
+date.kartuliRelative(to: now)                            // "5 წუთის წინ"
+kartuliDuration(seconds: 3930)                           // "1 საათი, 5 წუთი და 30 წამი"
 ```
 
 ### Checking translations: kartuli-lint
