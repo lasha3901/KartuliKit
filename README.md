@@ -22,7 +22,7 @@ and a linter for your `.xcstrings`.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "0.1.0"),
+    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "0.3.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -36,16 +36,16 @@ targets: [
 
 | Module | What it does | Status |
 |---|---|---|
-| `KartuliCore` | Script detection (Mkhedruli, Mtavruli, Asomtavruli, Nuskhuri, Latin, Cyrillic), mixed-script words, normalization | v0.1, in progress |
-| `KartuliCasing` | Uppercasing with control over Mtavruli, SwiftUI `KartuliText` | v0.1, in progress |
-| `KartuliTranslit` | National romanization (2002), keyboard layout fix, informal Latin → Georgian | v0.1, in progress |
-| `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1, in progress |
-| `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), keyboard layout, prefix and typo-tolerant matching | v0.2, in progress |
-| `KartuliTypography` | „Quotes“, word count, issues for the linter | v0.2, in progress |
+| `KartuliCore` | Script detection (Mkhedruli, Mtavruli, Asomtavruli, Nuskhuri, Latin, Cyrillic), mixed-script words, normalization | v0.1 |
+| `KartuliCasing` | Uppercasing with control over Mtavruli, SwiftUI `KartuliText` | v0.1 |
+| `KartuliTranslit` | National romanization (2002), keyboard layout fix, informal Latin → Georgian | v0.1 |
+| `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1 |
+| `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), keyboard layout, prefix and typo-tolerant matching | v0.2 |
+| `KartuliTypography` | „Quotes“, word count, issues for the linter | v0.2 |
 | `KartuliLint`, `kartuli-lint` | Checks `.xcstrings` / `.strings`: glossary, quotes, mixed scripts, untranslated strings, placeholders, em dash (opt-in) | v0.2 (CLI), v0.3 (build and command plugins) |
-| `KartuliDates` | Month and weekday forms, „2026 წლის 30 ნოემბერი“, relative time, durations | v0.3, in progress |
-| `KartuliFormat` | Prices „1 234.50 ₾“, phone numbers „+995 555 12 34 56“ | v0.3, in progress |
-| `KartuliGrammar` | Number + noun, basic cases, postpositions with stem changes | v0.4 |
+| `KartuliDates` | Month and weekday forms, „2026 წლის 30 ნოემბერი“, relative time, durations | v0.3 |
+| `KartuliFormat` | Prices „1 234.50 ₾“, phone numbers „+995 555 12 34 56“ | v0.3 |
+| `KartuliGrammar` | Noun cases and postpositions (ფაილში, მანქანის), number + noun, iPhone-ზე | v0.4, in progress |
 | `KartuliUI` | Font fallback, line height, language switcher (optional) | v1.0 |
 
 ## Quick tour
@@ -116,6 +116,16 @@ import KartuliFormat
 
 Money(1234, 50, .lari).kartuliFormatted()                // "1 234.50 ₾"
 KartuliPhoneNumber("555-12-34-56")?.formatted()          // "+995 555 12 34 56"
+```
+
+### Grammar
+
+```swift
+import KartuliGrammar
+
+KartuliNoun("ფაილი").form(.inside)                       // "ფაილში"
+5.kartuliCounted(KartuliNoun("ფაილი"), .inside)          // "5 ფაილში"
+"iPhone".kartuliAttached(.on)                            // "iPhone-ზე"
 ```
 
 ### Checking translations: kartuli-lint
@@ -211,7 +221,7 @@ Swift-ის დეველოპერებისთვის. ის ერ�
 
 ### ინსტალაცია
 
-Swift Package Manager: `https://github.com/lasha3901/KartuliKit.git`, ვერსია `0.1.0`-დან.
+Swift Package Manager: `https://github.com/lasha3901/KartuliKit.git`, ვერსია `0.3.0`-დან.
 შემდეგ დაამატე საჭირო მოდული, მაგალითად `KartuliCasing`.
 
 ### დემო აპი
