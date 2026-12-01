@@ -33,5 +33,4 @@ import KartuliTranslit
 
 ### Keyboard layout / კლავიატურის განლაგება
 
-- ``KeyboardLayout``
 - ``LayoutConversion``

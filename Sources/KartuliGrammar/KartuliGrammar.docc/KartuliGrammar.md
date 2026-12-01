@@ -32,4 +32,3 @@ KartuliNoun("ფაილი", adjectives: ["დიდი"]).form(.inside)  // "
 
 ### Search stems / ძებნის ფუძეები
 
-- ``NounStems``

@@ -5,23 +5,23 @@ extension KartuliNoun {
     /// Endings of the noun forms (``KartuliNounForm``), longest first. The plural adds ებ before them.
     ///
     /// სახელის ფორმების დაბოლოებები (``KartuliNounForm``), გრძელიდან მოკლისკენ. მრავლობითი მათ წინ ებ-ს ამატებს.
-    public static var formEndings: [String] { NounTables.formEndings }
+    package static var formEndings: [String] { NounTables.formEndings }
 
     /// The plural marker before a case ending: ფაილ-ებ-ში. / მრავლობითის ნიშანი: ფაილ-ებ-ში.
-    public static var pluralMarker: String { NounTables.pluralMarker }
+    package static var pluralMarker: String { NounTables.pluralMarker }
 
     /// Final vowels that some forms drop (ფაილი → ფაილს, მანქანა → მანქანის). ო and უ always stay (რადიოს).
     /// ბოლო ხმოვნები, რომლებიც ზოგ ფორმაში იკვეცება. ო და უ ყოველთვის რჩება (რადიოს).
-    public static var droppedFinalVowels: [String] { NounTables.droppedFinalVowels }
+    package static var droppedFinalVowels: [String] { NounTables.droppedFinalVowels }
 
     /// Syncopated stem → full stem, from the built-in list (იანვრ → იანვარ).
     /// შეკვეცილი ფუძე → სრული ფუძე, ჩაშენებული სიიდან (იანვრ → იანვარ).
-    public static let unsyncopatedStems: [String: String] = Dictionary(
+    package static let unsyncopatedStems: [String: String] = Dictionary(
         uniqueKeysWithValues: knownStems.map { ($0.value, String($0.key.dropLast())) }
     )
 
     /// The shortest stem used for search, in letters (S2). / ძებნის ფუძის მინიმალური სიგრძე (S2).
-    public static var minimumStemLength: Int { NounTables.minimumStemLength }
+    package static var minimumStemLength: Int { NounTables.minimumStemLength }
 }
 
 extension StringProtocol {
@@ -57,13 +57,13 @@ extension StringProtocol {
 
 /// The stemming steps, shared with search, which runs them on romanized keys.
 /// ფუძის პოვნის ნაბიჯები; ძებნაც იყენებს რომანიზებულ გასაღებებზე.
-public enum NounStems {
+package enum NounStems {
     /// Possible stems of `word` with the given endings (Georgian or romanized).
     /// `length` counts letters, so a romanized „sh“ can count as one.
     ///
     /// `word`-ის შესაძლო ფუძეები მოცემული დაბოლოებებით (ქართული ან რომანიზებული).
     /// `length` ასოებს ითვლის, რომ რომანიზებული „sh“ ერთ ასოდ ჩაითვალოს.
-    public static func stems(
+    package static func stems(
         of word: String,
         endings: [String],
         pluralMarker: String,

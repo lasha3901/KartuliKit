@@ -6,8 +6,9 @@
 
 import KartuliCore
 
-/// A Georgian keyboard layout. / ქართული კლავიატურის განლაგება.
-public enum KeyboardLayout: Sendable, Hashable, CaseIterable {
+/// A Georgian keyboard layout. Internal until a second layout exists: a new case would break `switch` in apps.
+/// ქართული კლავიატურის განლაგება. შიდაა, სანამ მეორე განლაგება გაჩნდება: ახალი case აპების `switch`-ს გატეხავდა.
+enum KeyboardLayout: Sendable, Hashable, CaseIterable {
     /// The standard phonetic layout on top of US QWERTY, the same on macOS and iOS.
     /// Shift gives a different letter on seven keys: R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ.
     ///
@@ -71,9 +72,9 @@ extension StringProtocol {
     /// ეს კლავიშ-კლავიშ გადაყვანაა და არა ტრანსლიტერაცია: `chemi` ხდება `ცჰემი`.
     /// არაფორმალური ლათინურისთვის იხილე დაგეგმილი `InformalTransliteration`.
     public func convertingKeyboardLayout(
-        _ conversion: LayoutConversion,
-        layout: KeyboardLayout = .georgianQWERTY
+        _ conversion: LayoutConversion
     ) -> String {
+        let layout = KeyboardLayout.georgianQWERTY
         var result = ""
         for character in self {
             let mapped: Character? = switch conversion {
