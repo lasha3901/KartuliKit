@@ -157,15 +157,12 @@ private fun isLetterOrNumber(codePoint: Int): Boolean = Character.isAlphabetic(c
 public val CharSequence.kartuliWordCount: Int
     get() {
         var count = 0
-        var inWord = false
         var counted = false
         for (codePoint in codePointList()) {
             if (isUnicodeWhitespace(codePoint)) {
-                inWord = false
                 counted = false
                 continue
             }
-            inWord = true
             if (!counted && isLetterOrNumber(codePoint)) {
                 count++
                 counted = true

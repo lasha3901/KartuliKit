@@ -52,7 +52,7 @@ docker run --rm -v "$PWD":/w -w /w swift:6.0-noble swift test
 
 CI: `.github/workflows/ci.yml` (macOS 15 + Xcode 16.4 incl. iOS Simulator build; DocC build that fails on
 broken links; Linux Swift 6.0 and 6.1; skipped when only js/ changes) and `.github/workflows/typescript.yml`
-(Node 18 and 22; runs when js/ or rules/ change) and `.github/workflows/kotlin.yml` (JDK 17 and 21; kotlin/ or rules/). GitHub: `lasha3901/KartuliKit`. PRs via `gh api` REST (GraphQL is blocked).
+(Node 18 and 22; runs when js/ or rules/ change) and `.github/workflows/kotlin.yml` (JDK 17 and 21; kotlin/ or rules/); `.github/workflows/kotlin-publish.yml` (manual, Maven Central via vanniktech plugin, secrets by Lasha). GitHub: `lasha3901/KartuliKit`. PRs via `gh api` REST (GraphQL is blocked).
 
 ## Layout
 

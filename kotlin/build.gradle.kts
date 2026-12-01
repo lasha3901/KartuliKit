@@ -1,10 +1,15 @@
 // KartuliKit for Kotlin: one library (JVM bytecode 1.8, works on Android), zero runtime dependencies.
 // KartuliKit Kotlin-ისთვის: ერთი ბიბლიოთეკა (JVM 1.8 bytecode, მუშაობს Android-ზე), runtime dependency-ების გარეშე.
 
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinJvm
+import com.vanniktech.maven.publish.SonatypeHost
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     kotlin("jvm") version "2.1.21"
+    id("com.vanniktech.maven.publish") version "0.30.0"
 }
 
 group = "com.lashasoft"
@@ -12,7 +17,11 @@ version = "0.1.0"
 
 kotlin {
     explicitApi()
+    // Usable from projects on Kotlin 1.9 and newer. / გამოიყენება Kotlin 1.9 და უფრო ახალ პროექტებში.
+    coreLibrariesVersion = "1.9.24"
     compilerOptions {
+        apiVersion.set(KotlinVersion.KOTLIN_1_9)
+        languageVersion.set(KotlinVersion.KOTLIN_1_9)
         jvmTarget.set(JvmTarget.JVM_1_8)
         freeCompilerArgs.add("-Xjdk-release=1.8")
     }
@@ -21,6 +30,44 @@ kotlin {
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+// Maven Central (central.sonatype.com): `./gradlew publishAndReleaseToMavenCentral`, run by
+// .github/workflows/kotlin-publish.yml with the secrets in Lasha's to-do list. `./gradlew publishToMavenLocal` needs no keys.
+// Maven Central: `./gradlew publishAndReleaseToMavenCentral`, უშვებს .github/workflows/kotlin-publish.yml.
+mavenPublishing {
+    configure(KotlinJvm(javadocJar = JavadocJar.Empty(), sourcesJar = true))
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
+    coordinates("com.lashasoft", "kartulikit", version.toString())
+    pom {
+        name.set("KartuliKit")
+        description.set(
+            "Georgian language support for Kotlin and Android: scripts, Mtavruli, romanization, numbers in words, " +
+                "dates, grammar, search. Same rules and tests as the KartuliKit Swift package.",
+        )
+        inceptionYear.set("2026")
+        url.set("https://kartulikit.lashasoft.com")
+        licenses {
+            license {
+                name.set("Apache-2.0")
+                url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                distribution.set("repo")
+            }
+        }
+        developers {
+            developer {
+                id.set("lasha3901")
+                name.set("Lasha Gogsadze")
+                url.set("https://github.com/lasha3901")
+            }
+        }
+        scm {
+            url.set("https://github.com/lasha3901/KartuliKit")
+            connection.set("scm:git:https://github.com/lasha3901/KartuliKit.git")
+            developerConnection.set("scm:git:ssh://git@github.com/lasha3901/KartuliKit.git")
+        }
+    }
 }
 
 dependencies {

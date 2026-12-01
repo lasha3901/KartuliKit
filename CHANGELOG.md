@@ -2,6 +2,10 @@
 
 ## Unreleased (0.4.0)
 
+### Kotlin port / Kotlin ვერსია
+
+- `kotlin/`: the Android/JVM library `com.lashasoft:kartulikit` (not published yet; Java 8 bytecode, Android minSdk 21, Kotlin 1.9+, zero runtime dependencies besides the Kotlin standard library) with the packages `com.lashasoft.kartulikit.core`, `.casing`, `.translit`, `.numbers`, `.format`, `.dates` (`java.time`), `.typography`, `.grammar` and `.search` (every module except `KartuliLint` and the SwiftUI parts), built from the same `rules/data` and passing the same `rules/tests` cases. Names match the Swift API (`"თბილისი".kartuliRomanized()`, `21.kartuliWords`). Publishing: `.github/workflows/kotlin-publish.yml` (manual). / Android/JVM ბიბლიოთეკა, იგივე წესები და ტესტები.
+
 ### TypeScript port (start) / TypeScript ვერსია (დასაწყისი)
 
 - `js/`: the npm package `kartulikit` (not published yet) with `kartulikit/core`, `kartulikit/casing`, `kartulikit/translit`, `kartulikit/numbers`, `kartulikit/format`, `kartulikit/dates`, `kartulikit/typography`, `kartulikit/grammar` and `kartulikit/search` (every module except `KartuliLint` and the SwiftUI parts), built from the same `rules/data` and passing the same `rules/tests` cases. Names match the Swift API. / npm პაკეტი `kartulikit` (ჯერ გამოუქვეყნებელი), იგივე წესები და ტესტები.
