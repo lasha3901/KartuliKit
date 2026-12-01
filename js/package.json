@@ -40,6 +40,10 @@
     "./translit": {
       "types": "./dist/translit/index.d.ts",
       "default": "./dist/translit/index.js"
+    },
+    "./numbers": {
+      "types": "./dist/numbers/index.d.ts",
+      "default": "./dist/numbers/index.js"
     }
   },
   "files": [
@@ -50,9 +54,10 @@
   "scripts": {
     "generate": "node scripts/generate-rules.mjs",
     "check-generated": "node scripts/generate-rules.mjs --check",
-    "build": "tsc -p tsconfig.build.json",
-    "test": "tsc -p tsconfig.json && node --test .build/test/*.test.js",
-    "prepack": "npm run check-generated && npm run build && cp ../LICENSE LICENSE"
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "test": "npm run clean && tsc -p tsconfig.json && node --test .build/test/*.test.js",
+    "prepack": "npm run check-generated && npm run build && cp ../LICENSE LICENSE",
+    "clean": "node -e \"for (const d of ['.build', 'dist']) require('fs').rmSync(d, { recursive: true, force: true })\""
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
