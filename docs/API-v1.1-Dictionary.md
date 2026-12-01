@@ -1,7 +1,7 @@
 # KartuliDictionary: informal Latin → Georgian (after 1.0) / ჩატის ლათინური → ქართული (1.0-ის შემდეგ)
 
-Status: **proposal**, waiting for Lasha's answers (D1-D5). Not part of 1.0; 1.0 behavior does not change.
-სტატუსი: **წინადადება**, ველოდებით ლაშას პასუხებს (D1-D5). 1.0-ში არ შედის; 1.0-ის ქცევა არ იცვლება.
+Status: **confirmed** (D1-D5, Lasha 2026-12-01). Swift done; npm and Kotlin next. Not part of 1.0; 1.0 behavior does not change.
+სტატუსი: **დადასტურებულია** (D1-D5). Swift მზადაა; შემდეგ npm და Kotlin. 1.0-ში არ შედის; 1.0-ის ქცევა არ იცვლება.
 
 ## Problem / პრობლემა
 
@@ -35,8 +35,8 @@ import KartuliDictionary
 "kudi".kartuliInformalCandidates(limit: 5)           // ["ქუდი", "კუდი"]  (most frequent first)
 "tbilisshi".kartuliFromInformalLatin()               // "თბილისში"
 
-KartuliDictionary.shared.contains("ქუდი")            // true
-KartuliDictionary.shared.frequency(of: "ქუდი")       // 4561
+KartuliWordList.shared.contains("ქუდი")            // true
+KartuliWordList.shared.frequency(of: "ქუდი")       // 4561
 ```
 
 - A Latin word becomes all Georgian words whose letters fit (D1), and the most frequent one wins.
@@ -64,9 +64,26 @@ Kotlin: `"kudi".kartuliFromInformalLatin()`, `"kudi".kartuliInformalCandidates(l
   with the first choice of each letter (t→თ, k→ქ, p→ფ, ch→ჩ, ts→ც, g→გ, q→ყ, w→წ) - which of the pair should be
   first is Lasha's call. Other option: leave it in Latin.
 - **D3.** Mixed text with English words (iPhone, ok, OK). Recommendation: a word with a capital letter after
-  the first one or with a digit (iPhone, MP3) stays Latin; everything else is converted (ok → ოკ).
+  the first one or with a digit (iPhone, MP3) stays Latin; everything else is converted (ok → ოქ, by D2).
 - **D4.** npm and Kotlin packaging. Recommendation: separate packages so the main ones stay small:
   npm `kartulikit-dictionary`, Maven `com.lashasoft:kartulikit-dictionary`. Other option: npm subpath
   `kartulikit/dictionary` (every install downloads +1 MB).
 - **D5.** Size: forms seen at least 50 times (~200k forms, ~1.1 MB gzip). Recommendation: yes. Smaller option:
   at least 200 times (~169k forms, ~0.9 MB gzip; Hunspell words always stay).
+
+## Answers / პასუხები (Lasha, 2026-12-01)
+
+- D1: yes, the search letters („კი“).
+- D2: convert letter by letter with t→თ, k→ქ, p→პ, ch→ჩ, ts→ც; ჭ comes from `tch` rather than `ch`
+  („ჭ უფრო გადადის არა ch-დან არამედ tch-დან“), so `tch` = ჭ is added; f→ფ.
+- D3: yes („კი“).
+- D4: separate packages („ცალკე“): npm `kartulikit-dictionary`, Maven `com.lashasoft:kartulikit-dictionary`.
+- D5: at least 50 („50“).
+
+Implementation notes / განხორციელება:
+- A Latin word may be split into units in every way (`ts` = ც/წ, or ტ/თ + ს), the list decides; `tch` also
+  allows თ/ტ + ჩ/ჭ. Ties in frequency: code point order.
+- Letters: `rules/data/dictionary/informal-letters.json`; the first letter of each list is the D2 choice.
+- The word list type is `KartuliWordList` (not `KartuliDictionary`, so it does not share the module name).
+- Swift reads a bundled copy of `words.tsv` (SwiftPM resources must be inside the target folder); a test
+  checks it equals `rules/data/dictionary/words.tsv`.

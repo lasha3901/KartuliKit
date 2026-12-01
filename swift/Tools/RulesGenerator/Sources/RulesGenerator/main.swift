@@ -371,6 +371,23 @@ func search() throws -> String {
     """
 }
 
+func dictionary() throws -> String {
+    let letters = try load("dictionary/informal-letters")
+    func options(_ json: JSON) throws -> String { "[" + (try json.strings.map(literal)).joined(separator: ", ") + "]" }
+    let units = try letters["units"].members.map { "\(literal($0.key)): \(try options($0.value))" }
+    let singles = try letters["singles"].members.map { "\(literal($0.key)): \(try options($0.value))" }
+    return header(["dictionary/informal-letters"]) + """
+    extension InformalLetters {
+        /// Multi-letter units, matched case-insensitively. / რამდენიმეასოიანი ერთეულები, რეგისტრის გარეშე.
+        static let units: [String: [String]] = \(list(units, perLine: 4))
+
+        /// One typed character, exact first, then lowercase. / ერთი სიმბოლო, ჯერ ზუსტად, მერე lowercase.
+        static let singles: [Character: [String]] = \(list(singles, perLine: 4))
+    }
+
+    """
+}
+
 func typography() throws -> String {
     let quotes = try load("typography/quotes")
     return header(["typography/quotes"]) + """
@@ -429,6 +446,7 @@ let outputs: [(module: String, make: () throws -> String)] = [
     ("KartuliGrammar", grammar),
     ("KartuliSearch", search),
     ("KartuliTypography", typography),
+    ("KartuliDictionary", dictionary),
 ]
 
 var outdated: [String] = []

@@ -1,0 +1,73 @@
+{
+  "function": "informalCandidates",
+  "description": {
+    "en": "Georgian words from the list that one Latin word can be, most frequent first. options.limit: default 5.",
+    "ka": "სიის ქართული სიტყვები, რომლებიც ერთი ლათინური სიტყვა შეიძლება იყოს, ხშირი პირველი. options.limit: ნაგულისხმევად 5."
+  },
+  "source": "Lasha 2026-12-01 (D1-D5); counts from rules/data/dictionary/words.tsv",
+  "cases": [
+    {
+      "input": "kudi",
+      "expected": [
+        "ქუდი",
+        "კუდი"
+      ]
+    },
+    {
+      "input": "chiti",
+      "expected": [
+        "ჩიტი",
+        "ჩითი"
+      ]
+    },
+    {
+      "input": "pasi",
+      "expected": [
+        "ფასი",
+        "პასი"
+      ]
+    },
+    {
+      "input": "tari",
+      "expected": [
+        "ტარი",
+        "თარი"
+      ]
+    },
+    {
+      "input": "kari",
+      "expected": [
+        "კარი",
+        "ქარი"
+      ]
+    },
+    {
+      "input": "kudi",
+      "options": {
+        "limit": 1
+      },
+      "expected": [
+        "ქუდი"
+      ]
+    },
+    {
+      "input": "gamarjoba",
+      "expected": [
+        "გამარჯობა"
+      ]
+    },
+    {
+      "input": "lashasoft",
+      "expected": []
+    },
+    {
+      "input": "iPhone",
+      "expected": []
+    },
+    {
+      "input": "kudi rame",
+      "expected": [],
+      "note": "one word only / მხოლოდ ერთი სიტყვა"
+    }
+  ]
+}

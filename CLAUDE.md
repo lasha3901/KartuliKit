@@ -67,6 +67,7 @@ swift/Sources/KartuliTypography quotes „…“, word count, KartuliTypographyI
 swift/Sources/KartuliDates      month/weekday forms, long date, 24h time, relative time, durations (v0.3)
 swift/Sources/KartuliFormat     prices „1 234.50 ₾“, KartuliPhoneNumber (v0.3)
 swift/Sources/KartuliGrammar    KartuliNoun cases/postpositions, plural, kartuliCounted, kartuliAttached (v0.4)
+swift/Sources/KartuliDictionary informal Latin → Georgian with words.tsv (after 1.0; Foundation, bundled resource)
 swift/Sources/KartuliLint       readers (.xcstrings, .strings), rules, glossary JSON/YAML, config (v0.2)
 swift/Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
 swift/Plugins/KartuliLintPlugin build tool plugin (SwiftPM + Xcode), stamp file output (v0.3)
@@ -91,7 +92,7 @@ docs/HANDOFF.md           status and next steps
   Mtavruli → whole-word uppercase Latin (`TBILISI`). `kartuliUppercased()` gives Mtavruli by default
   (when Latin is uppercased, Georgian is too); `.preserve` keeps Mkhedruli. Khutsuri keeps Unicode casing (ⴀ ↔ Ⴀ).
 - Georgian QWERTY: Shift changes only რ→ღ, წ→ჭ, ტ→თ, ს→შ, ჯ→ჟ, ზ→ძ, ც→ჩ; same on macOS and iOS.
-- Informal Latin → Georgian needs a word list (`kudi` = ქუდი or კუდი). Postponed until a licensed list is found.
+- Informal Latin → Georgian needs a word list (`kudi` = ქუდი or კუდი): KartuliDictionary, see D1-D5 below.
 - Numbers: ნული; ოცდაერთი; ოცდათხუთმეტი; ას ერთი; ათას ცხრაას ოთხმოცდახუთი; ათასი; ორი ათასი; მილიონი;
   მილიარდი; ტრილიონი (max 999 999 999 999 999); მინუს ხუთი.
 - Ordinals: პირველი, მეორე, ოცდამეერთე, მეასე, ას პირველი, მეათასე, მეორიათასე, მესამიათასე, მეოცდაერთიათასე,
@@ -134,4 +135,8 @@ docs/HANDOFF.md           status and next steps
 - Search word forms (G8, S1-S4 on 2026-11-30): `matchesWordForms` on by default (ბანკი/ბანკა may meet);
   stems at least 3 letters; Latin queries too (tbilisshi); plural too (ფაილებში → ფაილი). Score 0.85
   (below prefix 0.9). Only ა ე ი drop as final vowels (ო უ never: no vocative თბილისო).
+- Informal Latin → Georgian (KartuliDictionary, D1-D5 on 2026-12-01): word list = Hunspell ka ∪ Irakli frequency
+  forms seen ≥50 times (rules/data/dictionary/words.tsv, credits in NOTICE); letters as in search plus tch=ჭ;
+  most frequent fitting word wins; not in list → letter by letter t→თ k→ქ p→პ ch→ჩ ts→ც tch→ჭ f→ფ; a word with a
+  digit or an inner capital (iPhone, MP3, OK) stays Latin; npm/Kotlin as separate packages `kartulikit-dictionary`.
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.
