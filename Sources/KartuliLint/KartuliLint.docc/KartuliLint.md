@@ -44,7 +44,4 @@ linter.check("Cancel", source: "Cancel").map(\.rule)     // [.untranslated]
 ### Files / ფაილები
 
 - ``LocalizedEntry``
-- ``StringCatalogReader``
-- ``StringsFileReader``
-- ``Placeholder``
 - ``LintInputError``

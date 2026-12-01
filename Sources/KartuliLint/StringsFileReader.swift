@@ -6,17 +6,17 @@ import Foundation
 /// Reads `"key" = "value";` pairs from a `.strings` file (UTF-8 or UTF-16), with comments.
 ///
 /// კითხულობს `"key" = "value";` წყვილებს `.strings` ფაილიდან (UTF-8 ან UTF-16), კომენტარებით.
-public enum StringsFileReader {
+enum StringsFileReader {
     /// One pair with its 1-based line. / ერთი წყვილი და მისი ხაზი (1-დან).
-    public struct Pair: Sendable, Hashable {
-        public var key: String
-        public var value: String
-        public var line: Int
+    struct Pair: Sendable, Hashable {
+        var key: String
+        var value: String
+        var line: Int
     }
 
     /// Decodes the file's text: UTF-16 with a BOM, otherwise UTF-8, otherwise UTF-16.
     /// ფაილის ტექსტის გაშიფვრა: BOM-ით UTF-16, სხვა შემთხვევაში UTF-8, ან UTF-16.
-    public static func text(of data: Data) throws -> String {
+    static func text(of data: Data) throws -> String {
         let bytes = [UInt8](data.prefix(2))
         if bytes == [0xFF, 0xFE] || bytes == [0xFE, 0xFF], let text = String(data: data, encoding: .utf16) {
             return text
@@ -27,7 +27,7 @@ public enum StringsFileReader {
     }
 
     /// All pairs in order. / ყველა წყვილი რიგით.
-    public static func pairs(in text: String) throws -> [Pair] {
+    static func pairs(in text: String) throws -> [Pair] {
         var scanner = Scanner(Array(text))
         var result: [Pair] = []
         while true {

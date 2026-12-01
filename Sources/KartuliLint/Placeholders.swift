@@ -2,17 +2,17 @@
 // ფორმატის placeholder-ები: `%@`, `%d`, `%1$@`, `%#@files@`, `{name}`.
 
 /// A placeholder in a localized string. / placeholder ლოკალიზებულ სტრიქონში.
-public struct Placeholder: Sendable, Hashable, CustomStringConvertible {
+struct Placeholder: Sendable, Hashable, CustomStringConvertible {
     /// The text as written (`%1$@`). / ტექსტი, როგორც წერია (`%1$@`).
-    public var text: String
+    var text: String
     /// The argument number: explicit (`%2$d` → 2) or counted in order. `nil` for `{name}`.
     /// არგუმენტის ნომერი: მითითებული (`%2$d` → 2) ან რიგით დათვლილი. `{name}`-ისთვის `nil`.
-    public var position: Int?
+    var position: Int?
     /// The type that must match: `@`, `d`, `lld`, `f`, `#@files@`, `{name}`. `%i` counts as `%d`.
     /// ტიპი, რომელიც უნდა ემთხვეოდეს: `@`, `d`, `lld`, `f`, `#@files@`, `{name}`. `%i` = `%d`.
-    public var type: String
+    var type: String
 
-    public var description: String { text }
+    var description: String { text }
 
     /// All placeholders in `text`, in order. `%%` is a literal percent sign, not a placeholder.
     /// ყველა placeholder `text`-ში, რიგით. `%%` პროცენტის ნიშანია და არა placeholder.
@@ -20,7 +20,7 @@ public struct Placeholder: Sendable, Hashable, CustomStringConvertible {
     /// ```swift
     /// Placeholder.all(in: "%1$@: %2$lld ფაილი, 50%%").map(\.type)  // ["@", "lld"]
     /// ```
-    public static func all(in text: String) -> [Placeholder] {
+    static func all(in text: String) -> [Placeholder] {
         let characters = Array(text)
         var result: [Placeholder] = []
         var counter = 0
