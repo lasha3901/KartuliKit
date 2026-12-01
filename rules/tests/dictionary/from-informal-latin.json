@@ -1,8 +1,8 @@
 {
   "function": "fromInformalLatin",
   "description": {
-    "en": "input (chat-style Latin) converted to Georgian with the bundled word list.",
-    "ka": "input (ჩატის ლათინური) ქართულად, ჩაშენებული სიტყვების სიით."
+    "en": "input (Georgian typed in Latin letters) converted to Georgian with the bundled word list.",
+    "ka": "input (ლათინური ასოებით აკრეფილი ქართული) ქართულად, ჩაშენებული სიტყვების სიით."
   },
   "source": "Lasha 2026-12-01 (D1-D5); counts from rules/data/dictionary/words.tsv",
   "cases": [

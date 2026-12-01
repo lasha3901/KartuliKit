@@ -17,8 +17,8 @@ internal object SharedRules {
     )
 
     /**
-     * Informal (chat) Latin → Georgian letters. Same letters as search (query-letters.json, D1) plus tch=ჭ. Multi-letter units match case-insensitively; a single character is looked up exactly, then in lowercase. The first letter of each list is used for words that are not in the word list (D2: t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ); other first letters follow the Georgian keyboard layout.
-     * ჩატის ლათინური → ქართული ასოები. იგივე ასოები, რაც ძებნაში (query-letters.json, D1), პლუს tch=ჭ. რამდენიმეასოიანი ერთეულები რეგისტრის გარეშე ემთხვევა; ერთი სიმბოლო ჯერ ზუსტად, მერე lowercase-ით. თითოეული სიის პირველი ასო გამოიყენება სიტყვებისთვის, რომლებიც სიაში არ არის (D2: t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ); დანარჩენი პირველი ასოები ქართული განლაგებიდანაა.
+     * Latin → Georgian letters. Same letters as search (query-letters.json, D1) plus tch=ჭ. Multi-letter units match case-insensitively; a single character is looked up exactly, then in lowercase. The first letter of each list is used for words that are not in the word list (D2: t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ); other first letters follow the Georgian keyboard layout.
+     * ლათინური → ქართული ასოები. იგივე ასოები, რაც ძებნაში (query-letters.json, D1), პლუს tch=ჭ. რამდენიმეასოიანი ერთეულები რეგისტრის გარეშე ემთხვევა; ერთი სიმბოლო ჯერ ზუსტად, მერე lowercase-ით. თითოეული სიის პირველი ასო გამოიყენება სიტყვებისთვის, რომლებიც სიაში არ არის (D2: t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ); დანარჩენი პირველი ასოები ქართული განლაგებიდანაა.
      * Source / წყარო: Lasha 2026-11-29 (search letters), 2026-12-01 (D1, D2)
      */
     val informalLetters: Map<String, Any?> = mapOf(

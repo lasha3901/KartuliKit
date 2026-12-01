@@ -1,10 +1,10 @@
 # kartulikit-dictionary
 
-Chat-style Latin → Georgian with a word list of about 200 000 forms and frequencies.
+Latin → Georgian with a word list of about 200 000 forms and frequencies.
 An optional companion of [`kartulikit`](https://www.npmjs.com/package/kartulikit), kept separate because the
 list is large (~1 MB download, ~6.5 MB unpacked). Same rules and test cases as the Swift module `KartuliDictionary`.
 
-ჩატის ლათინური → ქართული, დაახლოებით 200 000 ფორმის სიით. `kartulikit`-ის არასავალდებულო დამატება.
+ლათინურიდან ქართულად, დაახლოებით 200 000 ფორმის სიით. `kartulikit`-ის არასავალდებულო დამატება.
 
 ```sh
 npm install kartulikit-dictionary

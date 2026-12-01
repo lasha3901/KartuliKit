@@ -1,5 +1,5 @@
 // Tests for informal Latin → Georgian with the word list.
-// ტესტები: ჩატის ლათინური → ქართული სიტყვების სიით.
+// ტესტები: ლათინურიდან ქართულად სიტყვების სიით.
 //
 // Examples live in `rules/tests/dictionary/*.json`, shared with the other language ports.
 // მაგალითები `rules/tests/dictionary/*.json`-შია, საერთო სხვა ენების ვერსიებთან.
@@ -9,7 +9,7 @@ import Testing
 import KartuliTestSupport
 @testable import KartuliDictionary
 
-@Suite("Informal Latin / ჩატის ლათინური")
+@Suite("Latin to Georgian / ლათინურიდან ქართულად")
 struct InformalLatinTests {
     @Test("Shared cases: from informal Latin / საერთო მაგალითები", arguments: SharedRules.cases("dictionary/from-informal-latin"))
     func fromInformalLatin(_ example: SharedCase) throws {

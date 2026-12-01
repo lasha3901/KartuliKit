@@ -1,15 +1,15 @@
-// Informal (chat) Latin → Georgian with the word list: „gamarjoba“ → „გამარჯობა“, „kudi“ → „ქუდი“.
-// ჩატის ლათინური → ქართული სიტყვების სიით: „gamarjoba“ → „გამარჯობა“, „kudi“ → „ქუდი“.
+// Latin → Georgian with the word list: „gamarjoba“ → „გამარჯობა“, „kudi“ → „ქუდი“.
+// ლათინურიდან ქართულად სიტყვების სიით: „gamarjoba“ → „გამარჯობა“, „kudi“ → „ქუდი“.
 //
 // Rules D1-D5 (Lasha, 2026-12-01), see docs/API-v1.1-Dictionary.md.
 // წესები D1-D5 (ლაშა, 2026-12-01), იხ. docs/API-v1.1-Dictionary.md.
 
 extension StringProtocol {
-    /// Turns chat-style Latin into Georgian. Each Latin word becomes the most frequent Georgian word
+    /// Turns Georgian typed in Latin letters into Georgian script. Each Latin word becomes the most frequent Georgian word
     /// whose letters fit it; a word that is not in the list is converted letter by letter
     /// (t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ).
     ///
-    /// ჩატის ლათინურს გადაიყვანს ქართულად. თითოეული ლათინური სიტყვა ხდება ყველაზე ხშირი ქართული სიტყვა,
+    /// ლათინური ასოებით აკრეფილ ქართულს გადაიყვანს ქართულ ასოებზე. თითოეული ლათინური სიტყვა ხდება ყველაზე ხშირი ქართული სიტყვა,
     /// რომელიც ასოებით ერგება; სიაში არმყოფი სიტყვა ასო-ასო გადადის (t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ).
     ///
     /// ```swift

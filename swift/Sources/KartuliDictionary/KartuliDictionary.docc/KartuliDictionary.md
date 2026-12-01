@@ -1,8 +1,8 @@
 # ``KartuliDictionary``
 
-Turn chat-style Latin into Georgian with a word list: `gamarjoba` → „გამარჯობა“, `kudi` → „ქუდი“.
+Turn Georgian typed in Latin letters into Georgian script with a word list: `gamarjoba` → „გამარჯობა“, `kudi` → „ქუდი“.
 
-ჩატის ლათინური ქართულად, სიტყვების სიით: `gamarjoba` → „გამარჯობა“, `kudi` → „ქუდი“.
+ლათინურიდან ქართულად, სიტყვების სიით: `gamarjoba` → „გამარჯობა“, `kudi` → „ქუდი“.
 
 ## Overview
 
