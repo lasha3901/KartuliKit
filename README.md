@@ -175,7 +175,8 @@ screen per module: type something and see every result live. Open
 - **v0.3** - Dates, Format, lint build plugin
 - **v0.4** - Grammar
 - **v1.0** - Stable API, full DocC, KartuliUI; language rules, data and test cases in shared JSON
-- **After 1.0** - TypeScript, then Kotlin ports built from the same JSON
+- **TypeScript** - npm package `kartulikit` in [`js/`](js) (all modules except the linter and SwiftUI; not published yet), built from the same JSON
+- **Later** - Kotlin port from the same JSON
 
 The v0.1 API design is in [docs/API-v0.1.md](docs/API-v0.1.md); status and next steps in [docs/HANDOFF.md](docs/HANDOFF.md).
 
@@ -237,7 +238,8 @@ Swift Package Manager: `https://github.com/lasha3901/KartuliKit.git`, ვერ�
 - **v0.3** - Dates, Format, lint build plugin
 - **v0.4** - Grammar
 - **v1.0** - სტაბილური API, DocC, KartuliUI; ენის წესები, მონაცემები და ტესტები საერთო JSON-ში
-- **1.0-ის შემდეგ** - TypeScript, მერე Kotlin, იმავე JSON-იდან
+- **TypeScript** - npm პაკეტი `kartulikit` [`js/`](js)-ში (ყველა მოდული, გარდა linter-ისა და SwiftUI-სი; ჯერ გამოუქვეყნებელი), იმავე JSON-იდან
+- **მერე** - Kotlin, იმავე JSON-იდან
 
 ### წვლილის შეტანა
 
