@@ -1,14 +1,21 @@
-# Publishes the Kotlin library com.lashasoft:kartulikit to Maven Central. Run it by hand:
-# Actions → "Publish Kotlin" → Run workflow. The version is `version` in kotlin/build.gradle.kts.
+# Publishes a Kotlin library to Maven Central. Run it by hand: Actions → "Publish Kotlin" → Run workflow, and pick
+# the artifact: com.lashasoft:kartulikit (version in kotlin/build.gradle.kts) or com.lashasoft:kartulikit-dictionary
+# (version in kotlin/dictionary/build.gradle.kts).
 # Secrets (Settings → Secrets and variables → Actions): MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD
 # (a user token from central.sonatype.com), SIGNING_KEY (ASCII-armored private GPG key), SIGNING_KEY_PASSWORD.
 #
-# აქვეყნებს Kotlin ბიბლიოთეკას com.lashasoft:kartulikit Maven Central-ზე. ხელით ეშვება:
-# Actions → „Publish Kotlin“ → Run workflow. ვერსია არის `version` kotlin/build.gradle.kts-ში.
+# აქვეყნებს Kotlin ბიბლიოთეკას Maven Central-ზე. ხელით ეშვება: Actions → „Publish Kotlin“ → Run workflow,
+# აირჩიე artifact: kartulikit ან kartulikit-dictionary.
 name: Publish Kotlin
 
 on:
   workflow_dispatch:
+    inputs:
+      artifact:
+        description: "Artifact / artifact"
+        type: choice
+        options: [kartulikit, kartulikit-dictionary]
+        default: kartulikit
 
 jobs:
   publish:
@@ -27,7 +34,9 @@ jobs:
       - name: Check (generated tables, tests)
         run: ./gradlew check
       - name: Publish
-        run: ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache
+        # `:` = the root project only; `:dictionary:` = the dictionary artifact only.
+        # `:` - მხოლოდ ძირითადი პროექტი; `:dictionary:` - მხოლოდ ლექსიკონი.
+        run: ./gradlew ${{ inputs.artifact == 'kartulikit-dictionary' && ':dictionary:' || ':' }}publishAndReleaseToMavenCentral --no-configuration-cache
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}

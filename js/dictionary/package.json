@@ -1,0 +1,51 @@
+{
+  "name": "kartulikit-dictionary",
+  "version": "0.1.0",
+  "description": "Chat-style Latin → Georgian with a word list of ~200k forms and frequencies (kudi → ქუდი, gamarjoba → გამარჯობა). Optional companion of the kartulikit package.",
+  "keywords": [
+    "georgian",
+    "kartuli",
+    "transliteration",
+    "translit",
+    "dictionary",
+    "ქართული"
+  ],
+  "license": "Apache-2.0",
+  "author": "Lasha Gogsadze (LashaSoft)",
+  "homepage": "https://kartulikit.lashasoft.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lasha3901/KartuliKit.git",
+    "directory": "js/dictionary"
+  },
+  "bugs": "https://github.com/lasha3901/KartuliKit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check-generated": "node scripts/generate.mjs --check",
+    "build": "npm run clean && node scripts/generate.mjs && tsc -p tsconfig.build.json",
+    "test": "npm run clean && node scripts/generate.mjs && tsc -p tsconfig.json && node --test .build/test/*.test.js",
+    "prepack": "npm run check-generated && npm run build && cp ../../LICENSE LICENSE && cp ../../NOTICE NOTICE",
+    "clean": "node -e \"for (const d of ['.build', 'dist']) require('fs').rmSync(d, { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.7.2"
+  }
+}

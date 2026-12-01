@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.build/
+LICENSE
+NOTICE
+*.tgz
+src/words.generated.ts

@@ -1,0 +1,121 @@
+{
+  "function": "fromInformalLatin",
+  "description": {
+    "en": "input (chat-style Latin) converted to Georgian with the bundled word list.",
+    "ka": "input (ჩატის ლათინური) ქართულად, ჩაშენებული სიტყვების სიით."
+  },
+  "source": "Lasha 2026-12-01 (D1-D5); counts from rules/data/dictionary/words.tsv",
+  "cases": [
+    {
+      "input": "gamarjoba, rogor xar?",
+      "expected": "გამარჯობა, როგორ ხარ?"
+    },
+    {
+      "input": "kudi",
+      "expected": "ქუდი",
+      "note": "the more frequent of ქუდი / კუდი"
+    },
+    {
+      "input": "tbilisshi",
+      "expected": "თბილისში",
+      "note": "a case form from the list"
+    },
+    {
+      "input": "Tbilisi",
+      "expected": "თბილისი"
+    },
+    {
+      "input": "saqartvelo",
+      "expected": "საქართველო"
+    },
+    {
+      "input": "sakartvelo",
+      "expected": "საქართველო"
+    },
+    {
+      "input": "me miyvars kartuli ena",
+      "expected": "მე მიყვარს ქართული ენა"
+    },
+    {
+      "input": "khachapuri",
+      "expected": "ხაჭაპური"
+    },
+    {
+      "input": "xachapuri",
+      "expected": "ხაჭაპური",
+      "note": "x = ხ"
+    },
+    {
+      "input": "tsqali",
+      "expected": "წყალი"
+    },
+    {
+      "input": "wyali",
+      "expected": "წყალი",
+      "note": "w = წ, y = ყ"
+    },
+    {
+      "input": "tchiqa",
+      "expected": "ჭიქა",
+      "note": "tch = ჭ (D2)"
+    },
+    {
+      "input": "Wiqa",
+      "expected": "ჭიქა",
+      "note": "Shift-W = ჭ"
+    },
+    {
+      "input": "bagdati",
+      "expected": "ბაღდათი",
+      "note": "g = გ or ღ"
+    },
+    {
+      "input": "gaumarjos!",
+      "expected": "გაუმარჯოს!"
+    },
+    {
+      "input": "lashasoft",
+      "expected": "ლაშასოფთ",
+      "note": "not in the list: letter by letter, f→ფ, t→თ (D2)"
+    },
+    {
+      "input": "kartulikit",
+      "expected": "ქართულიქით",
+      "note": "not in the list: k→ქ, t→თ (D2)"
+    },
+    {
+      "input": "ok",
+      "expected": "ოკ",
+      "note": "added by hand in extra-words.json (Lasha 2026-12-01); otherwise k→ქ"
+    },
+    {
+      "input": "axali iPhone",
+      "expected": "ახალი iPhone",
+      "note": "capital letter inside: stays Latin (D3)"
+    },
+    {
+      "input": "MP3",
+      "expected": "MP3",
+      "note": "digit: stays Latin (D3)"
+    },
+    {
+      "input": "OK",
+      "expected": "OK",
+      "note": "stays Latin (D3)"
+    },
+    {
+      "input": "gamarjoba 2026!",
+      "expected": "გამარჯობა 2026!",
+      "note": "digits and punctuation are kept"
+    },
+    {
+      "input": "ბაღდათი ჩემი",
+      "expected": "ბაღდათი ჩემი",
+      "note": "Georgian text is kept"
+    },
+    {
+      "input": "",
+      "expected": ""
+    }
+  ]
+}

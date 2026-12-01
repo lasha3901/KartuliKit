@@ -77,6 +77,7 @@ dependencies {
 | Typography | „Quotes“, word count | ✓ | ✓ | ✓ |
 | SwiftUI | `KartuliText`, `.kartuliUppercasing(_:)` | ✓ | | |
 | Lint | `kartuli-lint` CLI and Xcode / SwiftPM plugins for `.xcstrings` / `.strings` | ✓ | | |
+| Dictionary (after 1.0, optional) | Chat-style Latin → Georgian with a ~200k word list: `kudi` → ქუდი, `gamarjoba` → გამარჯობა | ✓ | | |
 
 Swift modules are named `KartuliCore`, `KartuliCasing` ...; npm subpaths `kartulikit/core`, `kartulikit/casing` ...;
 Kotlin packages `com.lashasoft.kartulikit.core`, `com.lashasoft.kartulikit.casing` ...
@@ -269,6 +270,9 @@ they are merged: please include real examples and, if possible, a source. See
 
 Apache License 2.0. See [LICENSE](LICENSE).
 
+The optional `KartuliDictionary` word list is built from Hunspell ka (MIT; GeoWordsDatabase, MIT; Crúbadán
+by Kevin Scannell, CC BY 4.0) and Irakli's Frequency_Dictionary_GE_363_202 (MIT). See [NOTICE](NOTICE).
+
 Made by Lasha Gogsadze ([LashaSoft](https://github.com/lasha3901)), author of Tvali.
 
 ---
@@ -357,3 +361,6 @@ Issue-ები და pull request-ები მისასალმებე�
 ### ლიცენზია
 
 Apache-2.0. ავტორი: ლაშა გოგსაძე (LashaSoft).
+
+არასავალდებულო `KartuliDictionary`-ის სიტყვების სია აწყობილია Hunspell ka-სა (MIT; GeoWordsDatabase, MIT;
+Crúbadán, Kevin Scannell, CC BY 4.0) და ირაკლის Frequency_Dictionary_GE_363_202-იდან (MIT). იხ. [NOTICE](NOTICE).

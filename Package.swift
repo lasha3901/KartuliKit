@@ -24,6 +24,7 @@ let package = Package(
         .library(name: "KartuliFormat", targets: ["KartuliFormat"]),
         .library(name: "KartuliGrammar", targets: ["KartuliGrammar"]),
         .library(name: "KartuliLint", targets: ["KartuliLint"]),
+        .library(name: "KartuliDictionary", targets: ["KartuliDictionary"]),
         .executable(name: "kartuli-lint", targets: ["kartuli-lint"]),
         .plugin(name: "KartuliLintPlugin", targets: ["KartuliLintPlugin"]),
         .plugin(name: "KartuliLintCommand", targets: ["KartuliLintCommand"]),
@@ -64,6 +65,13 @@ let package = Package(
         // ბრუნვები და თანდებულები, რიცხვი + სახელი, ლათინური სიტყვები დაბოლოებით.
         .target(name: "KartuliGrammar", dependencies: ["KartuliNumbers"], path: "swift/Sources/KartuliGrammar"),
 
+        // Optional word list (~200k forms, ~6 MB resource): informal Latin → Georgian (kudi → ქუდი).
+        // არასავალდებულო სიტყვების სია (~200 ათასი ფორმა, ~6 MB): ჩატის ლათინური → ქართული (kudi → ქუდი).
+        .target(
+            name: "KartuliDictionary", path: "swift/Sources/KartuliDictionary",
+            resources: [.copy("Resources/words.tsv")]
+        ),
+
         // Checks Georgian translations (.xcstrings, .strings): glossary, quotes, placeholders.
         // ქართული თარგმანების შემოწმება (.xcstrings, .strings): გლოსარი, ბრჭყალები, placeholder-ები.
         .target(name: "KartuliLint", dependencies: ["KartuliCore", "KartuliTypography"], path: "swift/Sources/KartuliLint"),
@@ -97,6 +105,7 @@ let package = Package(
         .testTarget(name: "KartuliDatesTests", dependencies: ["KartuliDates", "KartuliNumbers", "KartuliTestSupport"], path: "swift/Tests/KartuliDatesTests"),
         .testTarget(name: "KartuliFormatTests", dependencies: ["KartuliFormat", "KartuliTestSupport"], path: "swift/Tests/KartuliFormatTests"),
         .testTarget(name: "KartuliGrammarTests", dependencies: ["KartuliGrammar", "KartuliNumbers", "KartuliTestSupport"], path: "swift/Tests/KartuliGrammarTests"),
+        .testTarget(name: "KartuliDictionaryTests", dependencies: ["KartuliDictionary", "KartuliTestSupport"], path: "swift/Tests/KartuliDictionaryTests"),
         .testTarget(name: "KartuliLintTests", dependencies: ["KartuliLint"], path: "swift/Tests/KartuliLintTests"),
     ],
     swiftLanguageModes: [.v6]

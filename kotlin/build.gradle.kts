@@ -176,7 +176,12 @@ fun allGeneratedRules(): Map<File, String> {
     val sourceRoot = projectDir.resolve("src/main/kotlin")
     return dataRoot.listFiles { f -> f.isDirectory }!!.sortedBy { it.name }
         .filter { sourceRoot.resolve(it.name).isDirectory }
-        .associate { sourceRoot.resolve("${it.name}/SharedRules.generated.kt") to generatedRules(it.name, it) }
+        .associate { sourceRoot.resolve("${it.name}/SharedRules.generated.kt") to generatedRules(it.name, it) } +
+        // The separate dictionary artifact (subproject dictionary/). / ცალკე ლექსიკონის artifact.
+        mapOf(
+            projectDir.resolve("dictionary/src/main/kotlin/dictionary/SharedRules.generated.kt") to
+                generatedRules("dictionary", dataRoot.resolve("dictionary")),
+        )
 }
 
 tasks.register("generateRules") {

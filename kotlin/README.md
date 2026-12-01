@@ -79,6 +79,21 @@ Mkhedruli → Mtavruli in `kartuliUppercased()` is done by KartuliKit itself, so
 The built-in `lowercase()` turns Mtavruli into Mkhedruli on Android 9+ (Unicode 11); on older versions use
 `kartuliNormalized()`.
 
+## Optional: chat-style Latin → Georgian / ჩატის ლათინური → ქართული
+
+A separate artifact `com.lashasoft:kartulikit-dictionary` (not published yet) bundles a ~6 MB list of about
+200 000 word forms with frequencies (credits in `META-INF/NOTICE`):
+
+ცალკე artifact `com.lashasoft:kartulikit-dictionary` (ჯერ გამოუქვეყნებელი), დაახლოებით 200 000 ფორმის სიით:
+
+```kotlin
+import com.lashasoft.kartulikit.dictionary.*
+
+"gamarjoba, rogor xar?".kartuliFromInformalLatin()  // "გამარჯობა, როგორ ხარ?"
+"kudi".kartuliInformalCandidates()                  // ["ქუდი", "კუდი"]
+KartuliWordList.shared.frequency("ქუდი")            // 4561
+```
+
 ## Development
 
 ```sh

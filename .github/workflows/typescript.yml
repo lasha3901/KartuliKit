@@ -39,3 +39,27 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+
+  dictionary:
+    name: kartulikit-dictionary (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18", "22"]
+    defaults:
+      run:
+        working-directory: js/dictionary
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install
+        run: npm ci
+      - name: Generated letter table is up to date
+        run: npm run check-generated
+      - name: Test (shared cases from rules/tests/dictionary)
+        run: npm test
+      - name: Build
+        run: npm run build

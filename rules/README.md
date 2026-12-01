@@ -57,6 +57,11 @@ rules/
 | `tests/search/matches.json`, `score.json` | `KartuliSearch.matches(_:in:)`, `score(_:in:)` |
 | `tests/search/rank.json` | `kartuliSearch(_:using:by:)` |
 | `data/typography/quotes.json` | `GeorgianQuotes` |
+| `data/dictionary/informal-letters.json` | `InformalLetters.units`, `singles` |
+| `data/dictionary/extra-words.json` | merged into `words.tsv` by `rules/tools/build-dictionary.mjs` |
+| `data/dictionary/words.tsv` | `KartuliWordList.shared` (bundled copy, see `data/dictionary/README.md`) |
+| `tests/dictionary/from-informal-latin.json` | `kartuliFromInformalLatin(dictionary:)` |
+| `tests/dictionary/informal-candidates.json` | `kartuliInformalCandidates(limit:dictionary:)` |
 | `tests/typography/fix.json`, `issues.json` | `kartuliTypographyFixed(_:)`, `kartuliTypographyIssues` |
 | `tests/typography/quoted.json`, `word-count.json` | `kartuliQuoted()`, `kartuliWordCount` |
 | `tests/casing/uppercase.json`, `lowercase.json`, `contains-mtavruli.json` | `kartuliUppercased(georgian:)`, `lowercased()` (Swift; Mtavruli → Mkhedruli), `containsMtavruli` |
