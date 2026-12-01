@@ -5,11 +5,6 @@
 
 **ქართული ენის მხარდაჭერა Android-ისა და JVM-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
-> [!WARNING]
-> **Not on Maven Central yet.** All language modules are ported; the library will be published after a review.
->
-> **Maven Central-ზე ჯერ არ არის.** ენის ყველა მოდული გადმოტანილია; ბიბლიოთეკა გამოქვეყნდება შემოწმების შემდეგ.
-
 - Kotlin/JVM library, Java 8 bytecode: works on Android (minSdk 21) and any JVM
 - **Zero runtime dependencies** (only the Kotlin standard library)
 - One artifact `com.lashasoft:kartulikit`, one package per module: `com.lashasoft.kartulikit.core`, `.casing` ...
@@ -18,7 +13,7 @@
 
 ## Installation
 
-After the first release (Gradle, Kotlin DSL):
+From [Maven Central](https://central.sonatype.com/artifact/com.lashasoft/kartulikit) (Gradle, Kotlin DSL):
 
 ```kotlin
 dependencies {
