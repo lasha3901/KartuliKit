@@ -5,9 +5,9 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore: ["js/**", ".github/workflows/typescript.yml"]
+    paths-ignore: ["js/**", ".github/workflows/typescript.yml", "kotlin/**", ".github/workflows/kotlin.yml"]
   pull_request:
-    paths-ignore: ["js/**", ".github/workflows/typescript.yml"]
+    paths-ignore: ["js/**", ".github/workflows/typescript.yml", "kotlin/**", ".github/workflows/kotlin.yml"]
 
 concurrency:
   group: ci-${{ github.ref }}
