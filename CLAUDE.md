@@ -28,6 +28,9 @@ Open-source Swift package for Georgian language support, by Lasha Gogsadze (Lash
 - TypeScript port (`js/`): same names as Swift 1.0 (Lasha 2026-12-01): a member on String/Int becomes a function
   taking the value first (`kartuliRomanized("თბილისი")`), argument labels become an options object; ESM, zero
   runtime deps, Node 18+ and browsers; one subpath export per module (`kartulikit/core`).
+- Kotlin port (`kotlin/`): one Kotlin/JVM library `com.lashasoft:kartulikit` (Java 8 bytecode, Android minSdk 21),
+  zero runtime deps, package per module (`com.lashasoft.kartulikit.core`); Swift names as extensions
+  (`"თბილისი".kartuliRomanized()`), labels become named parameters, enum cases UPPER_CASE (`KartuliScript.MKHEDRULI`).
 - Comments and DocC comments are **bilingual**: English line, then Georgian line.
 - License Apache-2.0. Experimental until 1.0.
 
@@ -41,13 +44,15 @@ swift test --filter KartuliNumbersTests
 swift run --package-path Tools/RulesGenerator rules-generator
 # TypeScript port (npm package `kartulikit`, folder js/):
 cd js && npm install && npm test        # npm run generate after changing rules/data/*.json
+# Kotlin port (folder kotlin/, JDK 17+):
+cd kotlin && ./gradlew check            # ./gradlew generateRules after changing rules/data/*.json
 # Linux check without a local toolchain:
 docker run --rm -v "$PWD":/w -w /w swift:6.0-noble swift test
 ```
 
 CI: `.github/workflows/ci.yml` (macOS 15 + Xcode 16.4 incl. iOS Simulator build; DocC build that fails on
 broken links; Linux Swift 6.0 and 6.1; skipped when only js/ changes) and `.github/workflows/typescript.yml`
-(Node 18 and 22; runs when js/ or rules/ change). GitHub: `lasha3901/KartuliKit`. PRs via `gh api` REST (GraphQL is blocked).
+(Node 18 and 22; runs when js/ or rules/ change) and `.github/workflows/kotlin.yml` (JDK 17 and 21; kotlin/ or rules/). GitHub: `lasha3901/KartuliKit`. PRs via `gh api` REST (GraphQL is blocked).
 
 ## Layout
 
@@ -69,6 +74,7 @@ Examples/LintPluginSample sample package that CI builds to check the plugin
 rules/                    shared JSON: data/<module>/*.json tables, tests/<module>/*.json cases (see rules/README.md)
 Tests/KartuliTestSupport  loads rules/ JSON for Swift tests (Foundation, tests only)
 js/                       TypeScript port (npm `kartulikit`): src/<module>/, test/ reads rules/tests, scripts/generate-rules.mjs
+kotlin/                   Kotlin port (Gradle): src/main/kotlin/<module>/, src/test/kotlin reads rules/tests
 Tools/RulesGenerator      generates Sources/*/SharedRules.generated.swift from rules/data (CI: --check)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps

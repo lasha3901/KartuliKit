@@ -128,3 +128,14 @@ JSON-ში კომენტარი არ იწერება, ამი�
 - TypeScript tests (`js/test/*.test.ts`) read `rules/tests/<module>/*.json`, and fail if a case file of a ported module
   is not used. / TypeScript-ის ტესტები `rules/tests`-ს კითხულობს და ჩავარდება, თუ გადმოტანილი მოდულის რომელიმე
   ფაილი არ არის გამოყენებული.
+
+## How Kotlin uses them / როგორ იყენებს Kotlin
+
+- `./gradlew generateRules` (in `kotlin/`) writes `kotlin/src/main/kotlin/<module>/SharedRules.generated.kt` from
+  `rules/data/<module>/*.json` for every module that already has a folder in `kotlin/src/main/kotlin`; `./gradlew check`
+  fails if a generated file is out of date. The library never reads JSON at run time.
+  `./gradlew generateRules` (`kotlin/`-ში) წერს `SharedRules.generated.kt`-ს იმ მოდულებისთვის, რომლებსაც
+  `kotlin/src/main/kotlin`-ში საქაღალდე აქვს; `./gradlew check` ჩავარდება, თუ გენერირებული ფაილი ძველია.
+- Kotlin tests (`kotlin/src/test/kotlin`) read `rules/tests/<module>/*.json`, and fail if a case file of a ported module
+  is not used. / Kotlin-ის ტესტები `rules/tests`-ს კითხულობს და ჩავარდება, თუ გადმოტანილი მოდულის რომელიმე ფაილი
+  არ არის გამოყენებული.
