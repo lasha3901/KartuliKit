@@ -6,3 +6,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
+
+// Optional word list, published separately as com.lashasoft:kartulikit-dictionary (D4).
+// არასავალდებულო სიტყვების სია, ცალკე: com.lashasoft:kartulikit-dictionary (D4).
+include(":dictionary")
