@@ -40,6 +40,10 @@
     "./translit": {
       "types": "./dist/translit/index.d.ts",
       "default": "./dist/translit/index.js"
+    },
+    "./numbers": {
+      "types": "./dist/numbers/index.d.ts",
+      "default": "./dist/numbers/index.js"
     }
   },
   "files": [

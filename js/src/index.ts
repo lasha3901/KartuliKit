@@ -30,3 +30,16 @@ export {
     kartuliRomanized,
     kartuliKeyboardLayoutFixed,
 } from "./translit/index.js";
+export {
+    type KartuliInteger,
+    type KartuliNumberStyle,
+    type KartuliAlphabeticNumeralScript,
+    type KartuliCurrency,
+    kartuliWordsRange,
+    kartuliWords,
+    kartuliOrdinalWords,
+    kartuliOrdinalShort,
+    kartuliAlphabeticNumeral,
+    kartuliCurrencyCases,
+    KartuliMoney,
+} from "./numbers/index.js";
