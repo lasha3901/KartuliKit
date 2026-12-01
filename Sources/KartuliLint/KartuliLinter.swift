@@ -74,7 +74,7 @@ public struct KartuliLinter: Sendable {
             add(.untranslated, "no Georgian letters: „\(value)“")
         }
 
-        for word in letters.mixedScriptWords {
+        for word in letters.kartuliMixedScriptWords {
             let foreign = word.filter { $0.isLetter && !String($0).containsGeorgian }
             add(.mixedScript, "„\(word)“ mixes Georgian with other letters: \(String(foreign))")
         }

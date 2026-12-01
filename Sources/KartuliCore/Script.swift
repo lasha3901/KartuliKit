@@ -12,7 +12,7 @@
 /// ქართულს სამი ისტორიული დამწერლობა აქვს. თანამედროვე ტექსტი **მხედრულით** იწერება.
 /// **მთავრული** მხედრულის „მთავრული“ ფორმაა (Unicode 11, 2018).
 /// **ასომთავრული** და **ნუსხური** ერთად ხუცურს ქმნიან.
-public enum Script: String, Sendable, Hashable, CaseIterable {
+public enum KartuliScript: String, Sendable, Hashable, CaseIterable {
     /// Modern Georgian letters, U+10D0-U+10FF. / თანამედროვე ქართული, U+10D0-U+10FF.
     case mkhedruli
     /// Georgian capitals, U+1C90-U+1CBF. / მთავრული, U+1C90-U+1CBF.
@@ -47,7 +47,7 @@ extension Unicode.Scalar {
     /// ("Ა" as Unicode.Scalar).kartuliScript  // .mtavruli
     /// ("1" as Unicode.Scalar).kartuliScript  // nil
     /// ```
-    public var kartuliScript: Script? {
+    public var kartuliScript: KartuliScript? {
         // The ranges: SharedRules.generated.swift, from `rules/data/core/scripts.json`.
         // დიაპაზონები: SharedRules.generated.swift, `rules/data/core/scripts.json`-იდან.
         // U+10FB (paragraph separator) is punctuation, U+10FC is a modifier letter: no script.
@@ -64,7 +64,7 @@ extension Character {
     /// The script of the character's first scalar. See ``Unicode/Scalar/kartuliScript``.
     ///
     /// სიმბოლოს პირველი scalar-ის დამწერლობა.
-    public var kartuliScript: Script? {
+    public var kartuliScript: KartuliScript? {
         unicodeScalars.first?.kartuliScript
     }
 

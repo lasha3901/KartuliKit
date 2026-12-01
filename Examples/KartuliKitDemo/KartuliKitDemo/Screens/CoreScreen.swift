@@ -21,13 +21,13 @@ struct CoreScreen: View {
                 ResultRow("kartuliScripts", scripts)
                 ResultRow("dominantKartuliScript", text.dominantKartuliScript?.rawValue)
                 ResultRow("containsGeorgian", String(text.containsGeorgian))
-                ResultRow("mixedScriptWords", text.mixedScriptWords.map(String.init).joined(separator: ", "))
+                ResultRow("kartuliMixedScriptWords", text.kartuliMixedScriptWords.map(String.init).joined(separator: ", "))
             }
             DemoSection("გადაყვანა") {
-                ResultRow("mkhedruliToMtavruli()", text.mkhedruliToMtavruli())
-                ResultRow("mtavruliToMkhedruli()", text.mtavruliToMkhedruli())
-                ResultRow("mkhedruliToAsomtavruli()", text.mkhedruliToAsomtavruli())
-                ResultRow("toMkhedruli()", text.toMkhedruli())
+                ResultRow("kartuliConverted(to: .mtavruli)", text.kartuliConverted(to: .mtavruli))
+                ResultRow("kartuliConverted(to: .mkhedruli)", text.kartuliConverted(to: .mkhedruli))
+                ResultRow("kartuliConverted(to: .asomtavruli)", text.kartuliConverted(to: .asomtavruli))
+                ResultRow("kartuliConverted(to: .nuskhuri)", text.kartuliConverted(to: .nuskhuri))
             }
             DemoSection("ნორმალიზაცია") {
                 ResultRow("kartuliNormalized()", text.kartuliNormalized())

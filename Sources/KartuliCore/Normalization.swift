@@ -4,24 +4,24 @@
 /// Steps that ``Swift/StringProtocol/kartuliNormalized(_:)`` can apply.
 ///
 /// ნაბიჯები, რომლებსაც ``Swift/StringProtocol/kartuliNormalized(_:)`` ასრულებს.
-public struct NormalizationOptions: OptionSet, Sendable, Hashable {
+public struct KartuliNormalizationOptions: OptionSet, Sendable, Hashable {
     public let rawValue: Int
     public init(rawValue: Int) { self.rawValue = rawValue }
 
     /// Mtavruli → Mkhedruli. / მთავრული → მხედრული.
-    public static let mtavruliToMkhedruli = NormalizationOptions(rawValue: 1 << 0)
+    public static let mtavruliToMkhedruli = KartuliNormalizationOptions(rawValue: 1 << 0)
     /// Asomtavruli and Nuskhuri → Mkhedruli. / ასომთავრული და ნუსხური → მხედრული.
-    public static let khutsuriToMkhedruli = NormalizationOptions(rawValue: 1 << 1)
+    public static let khutsuriToMkhedruli = KartuliNormalizationOptions(rawValue: 1 << 1)
     /// Removes invisible characters: zero-width space/joiners, BOM, soft hyphen.
     /// შლის უხილავ სიმბოლოებს: zero-width space/joiner, BOM, soft hyphen.
-    public static let removeInvisibles = NormalizationOptions(rawValue: 1 << 2)
+    public static let removeInvisibles = KartuliNormalizationOptions(rawValue: 1 << 2)
     /// Replaces runs of whitespace with one space and trims the ends.
     /// ზედმეტ ჰარებს ერთით ცვლის და კიდეებს ასუფთავებს.
-    public static let collapseWhitespace = NormalizationOptions(rawValue: 1 << 3)
+    public static let collapseWhitespace = KartuliNormalizationOptions(rawValue: 1 << 3)
 
     /// Safe default: Mtavruli → Mkhedruli and invisible characters removed.
     /// უსაფრთხო ნაგულისხმევი: მთავრული → მხედრული და უხილავი სიმბოლოების წაშლა.
-    public static let `default`: NormalizationOptions = [.mtavruliToMkhedruli, .removeInvisibles]
+    public static let `default`: KartuliNormalizationOptions = [.mtavruliToMkhedruli, .removeInvisibles]
 }
 
 extension StringProtocol {
@@ -35,7 +35,7 @@ extension StringProtocol {
     ///
     /// Swift already compares strings by canonical equivalence, so Unicode NFC is not needed here.
     /// Swift სტრიქონებს უკვე კანონიკური ეკვივალენტობით ადარებს, ამიტომ NFC აქ საჭირო არ არის.
-    public func kartuliNormalized(_ options: NormalizationOptions = .default) -> String {
+    public func kartuliNormalized(_ options: KartuliNormalizationOptions = .default) -> String {
         var scalars = String.UnicodeScalarView()
         var pendingSpace = false
         for var scalar in unicodeScalars {

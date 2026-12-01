@@ -15,7 +15,7 @@ extension Unicode.Scalar {
     /// The Mkhedruli letter for a Mtavruli, Asomtavruli or Nuskhuri letter, otherwise `self`.
     ///
     /// შესაბამისი მხედრული ასო მთავრულის, ასომთავრულის ან ნუსხურისთვის, სხვა შემთხვევაში `self`.
-    public var mkhedruliEquivalent: Unicode.Scalar {
+    package var mkhedruliEquivalent: Unicode.Scalar {
         let base: UInt32
         switch kartuliScript {
         case .mtavruli: base = ScalarOffsets.mtavruliStart
@@ -30,7 +30,7 @@ extension Unicode.Scalar {
     /// Mkhedruli letters without a Mtavruli form (U+10FB, U+10FC) stay as they are.
     ///
     /// შესაბამისი მთავრული ასო მხედრულისთვის, სხვა შემთხვევაში `self`.
-    public var mtavruliEquivalent: Unicode.Scalar {
+    package var mtavruliEquivalent: Unicode.Scalar {
         guard kartuliScript == .mkhedruli,
               let scalar = Unicode.Scalar(value - ScalarOffsets.mkhedruliStart + ScalarOffsets.mtavruliStart),
               scalar.kartuliScript == .mtavruli
@@ -42,7 +42,7 @@ extension Unicode.Scalar {
 extension Unicode.Scalar {
     /// The Asomtavruli letter for a Mkhedruli letter, otherwise `self`.
     /// შესაბამისი ასომთავრული ასო მხედრულისთვის, სხვა შემთხვევაში `self`.
-    public var asomtavruliEquivalent: Unicode.Scalar {
+    package var asomtavruliEquivalent: Unicode.Scalar {
         guard kartuliScript == .mkhedruli,
               let scalar = Unicode.Scalar(value - ScalarOffsets.mkhedruliStart + ScalarOffsets.asomtavruliStart),
               scalar.kartuliScript == .asomtavruli
@@ -51,45 +51,50 @@ extension Unicode.Scalar {
     }
 }
 
+extension Unicode.Scalar {
+    /// The Nuskhuri letter for a Mkhedruli letter, otherwise `self`.
+    /// შესაბამისი ნუსხური ასო მხედრულისთვის, სხვა შემთხვევაში `self`.
+    package var nuskhuriEquivalent: Unicode.Scalar {
+        guard kartuliScript == .mkhedruli,
+              let scalar = Unicode.Scalar(value - ScalarOffsets.mkhedruliStart + ScalarOffsets.nuskhuriStart),
+              scalar.kartuliScript == .nuskhuri
+        else { return self }
+        return scalar
+    }
+
+    /// This Georgian letter in `script`, or `self` when there is no such letter.
+    /// ეს ქართული ასო `script` დამწერლობაში, ან `self`, თუ ასეთი ასო არ არსებობს.
+    func converted(to script: KartuliScript) -> Unicode.Scalar {
+        guard kartuliScript?.isGeorgian == true else { return self }
+        let mkhedruli = mkhedruliEquivalent
+        let result: Unicode.Scalar = switch script {
+        case .mkhedruli: mkhedruli
+        case .mtavruli: mkhedruli.mtavruliEquivalent
+        case .asomtavruli: mkhedruli.asomtavruliEquivalent
+        case .nuskhuri: mkhedruli.nuskhuriEquivalent
+        case .latin, .cyrillic: self
+        }
+        return result.kartuliScript == script ? result : self
+    }
+}
+
 extension StringProtocol {
-    /// Converts Mkhedruli letters to Asomtavruli. Everything else is unchanged.
+    /// Converts the letters of every Georgian script to `script`. Letters without a form in `script`
+    /// (for example U+10FC in Mtavruli), and everything that is not a Georgian letter, are unchanged.
+    /// `.latin` and `.cyrillic` change nothing: for Latin use `kartuliRomanized()`.
     ///
-    /// მხედრულ ასოებს ასომთავრულად აქცევს. დანარჩენი უცვლელია.
-    ///
-    /// ```swift
-    /// "ქართველი".mkhedruliToAsomtavruli()  // "ႵႠႰႧႥႤႪႨ"
-    /// ```
-    public func mkhedruliToAsomtavruli() -> String {
-        mapScalars(\.asomtavruliEquivalent)
-    }
-
-    /// Converts Mtavruli letters to Mkhedruli. Everything else is unchanged.
-    ///
-    /// მთავრულ ასოებს მხედრულად აქცევს. დანარჩენი უცვლელია.
+    /// ყველა ქართული დამწერლობის ასოებს `script`-ში გადაიყვანს. ასოები, რომლებსაც `script`-ში ფორმა არ აქვს
+    /// (მაგალითად U+10FC მთავრულში), და ყველაფერი, რაც ქართული ასო არ არის, უცვლელია.
+    /// `.latin` და `.cyrillic` არაფერს ცვლის: ლათინურისთვის გამოიყენე `kartuliRomanized()`.
     ///
     /// ```swift
-    /// "ᲗᲑᲘᲚᲘᲡᲘ".mtavruliToMkhedruli()  // "თბილისი"
+    /// "ᲗᲑᲘᲚᲘᲡᲘ".kartuliConverted(to: .mkhedruli)     // "თბილისი"
+    /// "საქართველო".kartuliConverted(to: .mtavruli)    // "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ"
+    /// "ქართველი".kartuliConverted(to: .asomtavruli)   // "ႵႠႰႧႥႤႪႨ"
+    /// "ႵႠႰႧႥႤႪႨ".kartuliConverted(to: .mkhedruli)     // "ქართველი"
     /// ```
-    public func mtavruliToMkhedruli() -> String {
-        mapScalars { $0.kartuliScript == .mtavruli ? $0.mkhedruliEquivalent : $0 }
-    }
-
-    /// Converts Mkhedruli letters to Mtavruli. Everything else is unchanged.
-    ///
-    /// მხედრულ ასოებს მთავრულად აქცევს. დანარჩენი უცვლელია.
-    public func mkhedruliToMtavruli() -> String {
-        mapScalars(\.mtavruliEquivalent)
-    }
-
-    /// Converts letters of every Georgian script (Mtavruli, Asomtavruli, Nuskhuri) to Mkhedruli.
-    ///
-    /// ყველა ქართული დამწერლობის ასოებს (მთავრული, ასომთავრული, ნუსხური) მხედრულად აქცევს.
-    ///
-    /// ```swift
-    /// "ႵႠႰႧႥႤႪႨ".toMkhedruli()  // "ქართველი"
-    /// ```
-    public func toMkhedruli() -> String {
-        mapScalars(\.mkhedruliEquivalent)
+    public func kartuliConverted(to script: KartuliScript) -> String {
+        mapScalars { $0.converted(to: script) }
     }
 
     func mapScalars(_ transform: (Unicode.Scalar) -> Unicode.Scalar) -> String {

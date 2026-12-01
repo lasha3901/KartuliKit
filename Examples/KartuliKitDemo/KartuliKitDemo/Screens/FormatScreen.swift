@@ -7,7 +7,7 @@ import SwiftUI
 
 struct FormatScreen: View {
     @State private var amountText = "1234.50"
-    @State private var currency = Money.Currency.lari
+    @State private var currency = KartuliMoney.Currency.lari
     @State private var alwaysShowsMinor = false
     @State private var phoneText = "555-12-34-56"
 
@@ -20,13 +20,13 @@ struct FormatScreen: View {
                     .keyboardType(.numbersAndPunctuation)
                     #endif
                 Picker("ვალუტა", selection: $currency) {
-                    ForEach(Money.Currency.allCases, id: \.self) { Text($0.symbol).tag($0) }
+                    ForEach(KartuliMoney.Currency.allCases, id: \.self) { Text($0.symbol).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 Toggle("alwaysShowsMinor", isOn: $alwaysShowsMinor).font(.callout.monospaced())
-                if let money = Money(parsing: amountText, currency: currency) {
-                    ResultRow("kartuliFormatted()", money.kartuliFormatted(alwaysShowsMinor: alwaysShowsMinor))
-                    ResultRow("kartuliWords()", money.kartuliWords())
+                if let money = KartuliMoney(parsing: amountText, currency: currency) {
+                    ResultRow("formatted()", money.formatted(alwaysShowsMinor: alwaysShowsMinor))
+                    ResultRow("words()", money.words())
                 } else {
                     Text("მაგალითად 1234.50").foregroundStyle(.secondary)
                 }

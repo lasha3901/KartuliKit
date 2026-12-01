@@ -73,6 +73,6 @@ extension View {
     /// ყველა ეკრანის ფორმის სტილი; სექციის სათაურები მხედრულად რჩება.
     func demoForm() -> some View {
         formStyle(.grouped)
-            .georgianUppercasing(.preserve)
+            .kartuliUppercasing(.preserve)
     }
 }

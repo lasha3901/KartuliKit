@@ -4,7 +4,7 @@
 /// One typography issue in a string. `kartuli-lint` reports these.
 ///
 /// ერთი ტიპოგრაფიული შეცდომა სტრიქონში. ამას `kartuli-lint` აჩვენებს.
-public struct TypographyIssue: Sendable, Hashable {
+public struct KartuliTypographyIssue: Sendable, Hashable {
     /// The kind of issue. / შეცდომის სახე.
     public enum Kind: Sendable, Hashable, CaseIterable {
         /// Straight `"`, curly `“ ”` or angle `« »` quotes around Georgian text.
@@ -36,13 +36,13 @@ public struct TypographyIssue: Sendable, Hashable {
 /// Which fixes ``Swift/StringProtocol/kartuliTypographyFixed(_:)`` applies.
 ///
 /// რომელ გასწორებებს ასრულებს ``Swift/StringProtocol/kartuliTypographyFixed(_:)``.
-public struct TypographyOptions: OptionSet, Sendable, Hashable {
+public struct KartuliTypographyOptions: OptionSet, Sendable, Hashable {
     public let rawValue: Int
     public init(rawValue: Int) { self.rawValue = rawValue }
 
     /// "…", “…”, «…» around Georgian text → „…“. / ქართული ტექსტის ბრჭყალები → „…“.
-    public static let quotes = TypographyOptions(rawValue: 1 << 0)
+    public static let quotes = KartuliTypographyOptions(rawValue: 1 << 0)
 
     /// All fixes. / ყველა გასწორება.
-    public static let `default`: TypographyOptions = [.quotes]
+    public static let `default`: KartuliTypographyOptions = [.quotes]
 }

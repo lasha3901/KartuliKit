@@ -1,26 +1,26 @@
 {
   "function": "counted",
   "description": {
-    "en": "input.number with input.noun (as in noun-form) in options.form (default nominative). The noun stays singular. options.inWords (default false): the number in words, agreeing like an adjective.",
-    "ka": "input.number input.noun-ით (როგორც noun-form-ში) options.form ფორმაში (ნაგულისხმევად nominative). სახელი მხოლობითშია. options.inWords (ნაგულისხმევად false): რიცხვი სიტყვებით, ზედსართავივით ეთანხმება."
+    "en": "input.number with input.noun (as in noun-form) in options.form (default nominative). The noun stays singular. options.numbers (\"digits\" by default, or \"words\"): with \"words\" the number is written in words and agrees like an adjective.",
+    "ka": "input.number input.noun-ით (როგორც noun-form-ში) options.form ფორმაში (ნაგულისხმევად nominative). სახელი მხოლობითშია. options.numbers (ნაგულისხმევად \"digits\", ან \"words\"): \"words\"-ით რიცხვი სიტყვებით იწერება და ზედსართავივით ეთანხმება."
   },
   "source": "Lasha 2026-11-30 (G1-G7, PR #13 review, A1-A3)",
   "cases": [
     {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "expected": "5 ფაილი"},
     {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "inside"}, "expected": "5 ფაილში"},
     {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "genitive"}, "expected": "5 ფაილის"},
-    {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "inside", "inWords": true}, "expected": "ხუთ ფაილში"},
-    {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "genitive", "inWords": true}, "expected": "ხუთი ფაილის"},
+    {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "inside", "numbers": "words"}, "expected": "ხუთ ფაილში"},
+    {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "genitive", "numbers": "words"}, "expected": "ხუთი ფაილის"},
     {"input": {"number": 1, "noun": {"word": "ფაილი"}}, "expected": "1 ფაილი", "note": "G5"},
-    {"input": {"number": 1, "noun": {"word": "ფაილი"}}, "options": {"inWords": true}, "expected": "ერთი ფაილი"},
+    {"input": {"number": 1, "noun": {"word": "ფაილი"}}, "options": {"numbers": "words"}, "expected": "ერთი ფაილი"},
 
-    {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "ergative", "inWords": true}, "expected": "ხუთმა ფაილმა"},
-    {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "instrumental", "inWords": true}, "expected": "ხუთი ფაილით"},
-    {"input": {"number": 8, "noun": {"word": "ფაილი"}}, "options": {"form": "inside", "inWords": true}, "expected": "რვა ფაილში"},
-    {"input": {"number": 25, "noun": {"word": "ფაილი"}}, "options": {"form": "inside", "inWords": true}, "expected": "ოცდახუთ ფაილში"},
+    {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "ergative", "numbers": "words"}, "expected": "ხუთმა ფაილმა"},
+    {"input": {"number": 5, "noun": {"word": "ფაილი"}}, "options": {"form": "instrumental", "numbers": "words"}, "expected": "ხუთი ფაილით"},
+    {"input": {"number": 8, "noun": {"word": "ფაილი"}}, "options": {"form": "inside", "numbers": "words"}, "expected": "რვა ფაილში"},
+    {"input": {"number": 25, "noun": {"word": "ფაილი"}}, "options": {"form": "inside", "numbers": "words"}, "expected": "ოცდახუთ ფაილში"},
 
-    {"input": {"number": 5, "noun": {"word": "ფაილი", "adjectives": ["დიდი"]}}, "options": {"form": "inside", "inWords": true}, "expected": "ხუთ დიდ ფაილში"},
-    {"input": {"number": 5, "noun": {"word": "ფაილი", "adjectives": ["დიდი"]}}, "options": {"form": "genitive", "inWords": true}, "expected": "ხუთი დიდი ფაილის"},
+    {"input": {"number": 5, "noun": {"word": "ფაილი", "adjectives": ["დიდი"]}}, "options": {"form": "inside", "numbers": "words"}, "expected": "ხუთ დიდ ფაილში"},
+    {"input": {"number": 5, "noun": {"word": "ფაილი", "adjectives": ["დიდი"]}}, "options": {"form": "genitive", "numbers": "words"}, "expected": "ხუთი დიდი ფაილის"},
     {"input": {"number": 5, "noun": {"word": "ფაილი", "adjectives": ["დიდი"]}}, "options": {"form": "inside"}, "expected": "5 დიდ ფაილში"}
   ]
 }

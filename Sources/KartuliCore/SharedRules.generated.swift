@@ -5,7 +5,7 @@
 extension Unicode.Scalar {
     /// The script whose Unicode range holds this scalar. Latin and Cyrillic still need a letter check.
     /// დამწერლობა, რომლის Unicode დიაპაზონშიც არის ეს სიმბოლო. ლათინურსა და კირილიცას ასოს შემოწმებაც სჭირდება.
-    var scriptRange: Script? {
+    var scriptRange: KartuliScript? {
         switch value {
         case 0x10D0...0x10FA, 0x10FD...0x10FF: .mkhedruli
         case 0x1C90...0x1CBA, 0x1CBD...0x1CBF: .mtavruli

@@ -6,10 +6,10 @@ import Foundation
 /// Reads the Georgian strings from an Xcode string catalog, including plural and device variations.
 ///
 /// კითხულობს ქართულ სტრიქონებს Xcode-ის string catalog-იდან, მრავლობითისა და მოწყობილობის ვარიაციებით.
-public enum StringCatalogReader {
+enum StringCatalogReader {
     /// Entries for `language`. Keys with `"shouldTranslate": false` are skipped.
     /// ჩანაწერები `language`-ისთვის. `"shouldTranslate": false` გასაღებები გამოტოვებულია.
-    public static func entries(from data: Data, language: String = "ka") throws -> [LocalizedEntry] {
+    static func entries(from data: Data, language: String = "ka") throws -> [LocalizedEntry] {
         let object: Any
         do {
             object = try JSONSerialization.jsonObject(with: data)

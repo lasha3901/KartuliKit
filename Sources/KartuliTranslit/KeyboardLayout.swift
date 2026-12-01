@@ -6,8 +6,9 @@
 
 import KartuliCore
 
-/// A Georgian keyboard layout. / ქართული კლავიატურის განლაგება.
-public enum KeyboardLayout: Sendable, Hashable, CaseIterable {
+/// A Georgian keyboard layout. Internal until a second layout exists: a new case would break `switch` in apps.
+/// ქართული კლავიატურის განლაგება. შიდაა, სანამ მეორე განლაგება გაჩნდება: ახალი case აპების `switch`-ს გატეხავდა.
+enum KeyboardLayout: Sendable, Hashable, CaseIterable {
     /// The standard phonetic layout on top of US QWERTY, the same on macOS and iOS.
     /// Shift gives a different letter on seven keys: R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ.
     ///
@@ -43,7 +44,7 @@ public enum KeyboardLayout: Sendable, Hashable, CaseIterable {
 }
 
 /// The direction of a keyboard layout fix. / კლავიატურის გასწორების მიმართულება.
-public enum LayoutConversion: Sendable, Hashable {
+public enum KartuliLayoutConversion: Sendable, Hashable {
     /// Text typed on the Latin layout that was meant to be Georgian: `gamarjoba` → `გამარჯობა`.
     /// ლათინურ განლაგებაზე აკრეფილი ქართული: `gamarjoba` → `გამარჯობა`.
     case latinToGeorgian
@@ -60,9 +61,9 @@ extension StringProtocol {
     /// სიმბოლოები, რომლებსაც განლაგებაში კლავიში არ აქვს (ციფრები, პუნქტუაცია, ჰარი), უცვლელია.
     ///
     /// ```swift
-    /// "gamarjoba".convertingKeyboardLayout(.latinToGeorgian)  // "გამარჯობა"
-    /// "Tbilisi".convertingKeyboardLayout(.latinToGeorgian)    // "თბილისი"
-    /// "ჰელლო".convertingKeyboardLayout(.georgianToLatin)      // "hello"
+    /// "gamarjoba".kartuliKeyboardLayoutFixed(.latinToGeorgian)  // "გამარჯობა"
+    /// "Tbilisi".kartuliKeyboardLayoutFixed(.latinToGeorgian)    // "თბილისი"
+    /// "ჰელლო".kartuliKeyboardLayoutFixed(.georgianToLatin)      // "hello"
     /// ```
     ///
     /// This is a key-by-key mapping, not transliteration: `chemi` becomes `ცჰემი`.
@@ -70,10 +71,10 @@ extension StringProtocol {
     ///
     /// ეს კლავიშ-კლავიშ გადაყვანაა და არა ტრანსლიტერაცია: `chemi` ხდება `ცჰემი`.
     /// არაფორმალური ლათინურისთვის იხილე დაგეგმილი `InformalTransliteration`.
-    public func convertingKeyboardLayout(
-        _ conversion: LayoutConversion,
-        layout: KeyboardLayout = .georgianQWERTY
+    public func kartuliKeyboardLayoutFixed(
+        _ conversion: KartuliLayoutConversion
     ) -> String {
+        let layout = KeyboardLayout.georgianQWERTY
         var result = ""
         for character in self {
             let mapped: Character? = switch conversion {

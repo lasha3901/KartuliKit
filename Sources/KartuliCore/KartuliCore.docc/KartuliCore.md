@@ -18,7 +18,7 @@ KartuliCore მათ ერთმანეთისგან, ლათინ�
 import KartuliCore
 
 "Hello გამარჯობა".kartuliScripts       // [.latin, .mkhedruli]
-"თბილისი და ქუთaისი".mixedScriptWords  // ["ქუთaისი"] - Latin "a" / ლათინური "a"
+"თბილისი და ქუთaისი".kartuliMixedScriptWords  // ["ქუთaისი"] - Latin "a" / ლათინური "a"
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliNormalized()          // "თბილისი"
 ```
 
@@ -26,8 +26,8 @@ import KartuliCore
 
 ### Scripts / დამწერლობები
 
-- ``Script``
+- ``KartuliScript``
 
 ### Normalization / ნორმალიზაცია
 
-- ``NormalizationOptions``
+- ``KartuliNormalizationOptions``

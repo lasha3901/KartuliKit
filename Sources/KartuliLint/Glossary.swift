@@ -113,6 +113,6 @@ public struct Glossary: Sendable, Hashable {
     }
 
     private static func key(_ word: String) -> String {
-        word.mtavruliToMkhedruli().lowercased()
+        word.lowercased()
     }
 }

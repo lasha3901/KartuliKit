@@ -1,17 +1,19 @@
 {
-  "function": "convertScript",
+  "function": "kartuliConverted",
   "description": {
-    "en": "input converted by options.conversion: mtavruliToMkhedruli, mkhedruliToMtavruli, mkhedruliToAsomtavruli, toMkhedruli (from Mtavruli, Asomtavruli and Nuskhuri). Other characters are unchanged.",
-    "ka": "input გადაყვანილი options.conversion-ით: mtavruliToMkhedruli, mkhedruliToMtavruli, mkhedruliToAsomtavruli, toMkhedruli (მთავრულიდან, ასომთავრულიდან, ნუსხურიდან). სხვა სიმბოლოები უცვლელია."
+    "en": "input with the letters of every Georgian script converted to options.to (mkhedruli, mtavruli, asomtavruli, nuskhuri). Letters without a form in that script and other characters are unchanged.",
+    "ka": "input, რომლის ყველა ქართული დამწერლობის ასო options.to-შია გადაყვანილი (mkhedruli, mtavruli, asomtavruli, nuskhuri). ასოები, რომლებსაც იმ დამწერლობაში ფორმა არ აქვს, და სხვა სიმბოლოები უცვლელია."
   },
   "source": "Lasha 2026-11-29",
   "cases": [
-    {"input": "ᲗᲑᲘᲚᲘᲡᲘ", "options": {"conversion": "mtavruliToMkhedruli"}, "expected": "თბილისი"},
-    {"input": "ᲗᲑᲘᲚᲘᲡᲘ Tbilisi", "options": {"conversion": "mtavruliToMkhedruli"}, "expected": "თბილისი Tbilisi"},
-    {"input": "საქართველო", "options": {"conversion": "mkhedruliToMtavruli"}, "expected": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ"},
-    {"input": "\u10fc\u10fb", "options": {"conversion": "mkhedruliToMtavruli"}, "expected": "\u10fc\u10fb", "note": "letters without a Mtavruli form stay"},
-    {"input": "ქართველი", "options": {"conversion": "mkhedruliToAsomtavruli"}, "expected": "ႵႠႰႧႥႤႪႨ"},
-    {"input": "ႵႠႰႧႥႤႪႨ", "options": {"conversion": "toMkhedruli"}, "expected": "ქართველი"},
-    {"input": "ⴕⴀⴐⴇⴅⴄⴊⴈ", "options": {"conversion": "toMkhedruli"}, "expected": "ქართველი"}
+    {"input": "ᲗᲑᲘᲚᲘᲡᲘ", "options": {"to": "mkhedruli"}, "expected": "თბილისი"},
+    {"input": "ᲗᲑᲘᲚᲘᲡᲘ Tbilisi", "options": {"to": "mkhedruli"}, "expected": "თბილისი Tbilisi"},
+    {"input": "საქართველო", "options": {"to": "mtavruli"}, "expected": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ"},
+    {"input": "\u10fc\u10fb", "options": {"to": "mtavruli"}, "expected": "\u10fc\u10fb", "note": "letters without a Mtavruli form stay"},
+    {"input": "ქართველი", "options": {"to": "asomtavruli"}, "expected": "ႵႠႰႧႥႤႪႨ"},
+    {"input": "ႵႠႰႧႥႤႪႨ", "options": {"to": "mkhedruli"}, "expected": "ქართველი"},
+    {"input": "ⴕⴀⴐⴇⴅⴄⴊⴈ", "options": {"to": "mkhedruli"}, "expected": "ქართველი"},
+    {"input": "ქართველი", "options": {"to": "nuskhuri"}, "expected": "ⴕⴀⴐⴇⴅⴄⴊⴈ", "note": "Unicode letter mapping (1.0 API review)"},
+    {"input": "ႵႠႰႧႥႤႪႨ", "options": {"to": "mtavruli"}, "expected": "ᲥᲐᲠᲗᲕᲔᲚᲘ", "note": "Unicode letter mapping (1.0 API review)"}
   ]
 }

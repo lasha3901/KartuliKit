@@ -90,9 +90,9 @@ let package = Package(
         .testTarget(name: "KartuliNumbersTests", dependencies: ["KartuliNumbers", "KartuliTestSupport"]),
         .testTarget(name: "KartuliSearchTests", dependencies: ["KartuliSearch", "KartuliTestSupport"]),
         .testTarget(name: "KartuliTypographyTests", dependencies: ["KartuliTypography", "KartuliTestSupport"]),
-        .testTarget(name: "KartuliDatesTests", dependencies: ["KartuliDates", "KartuliTestSupport"]),
+        .testTarget(name: "KartuliDatesTests", dependencies: ["KartuliDates", "KartuliNumbers", "KartuliTestSupport"]),
         .testTarget(name: "KartuliFormatTests", dependencies: ["KartuliFormat", "KartuliTestSupport"]),
-        .testTarget(name: "KartuliGrammarTests", dependencies: ["KartuliGrammar", "KartuliTestSupport"]),
+        .testTarget(name: "KartuliGrammarTests", dependencies: ["KartuliGrammar", "KartuliNumbers", "KartuliTestSupport"]),
         .testTarget(name: "KartuliLintTests", dependencies: ["KartuliLint"]),
     ],
     swiftLanguageModes: [.v6]

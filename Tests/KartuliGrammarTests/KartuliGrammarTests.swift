@@ -10,6 +10,7 @@
 import Testing
 import KartuliTestSupport
 @testable import KartuliGrammar
+import KartuliNumbers
 
 let formIDs: [String: KartuliNounForm] = [
     "nominative": .nominative, "ergative": .ergative, "dative": .dative, "genitive": .genitive,
@@ -51,8 +52,8 @@ struct NounFormTests {
     @Test("Number + noun / რიცხვი + სახელი", arguments: SharedRules.cases("grammar/counted"))
     func counted(_ example: SharedCase) throws {
         let number = try #require(example.input["number"]?.int)
-        let inWords = example.options["inWords"]?.bool ?? false
-        #expect(number.kartuliCounted(try noun(example.input["noun"]), try form(example), inWords: inWords)
+        let numbers: KartuliNumberStyle = example.options["numbers"]?.string == "words" ? .words : .digits
+        #expect(number.kartuliCounted(try noun(example.input["noun"]), try form(example), numbers: numbers)
             == example.expected.string)
     }
 

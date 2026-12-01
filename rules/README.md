@@ -19,18 +19,18 @@ rules/
 
 | File / ფაილი | Swift |
 | --- | --- |
-| `data/translit/romanization.json` | `Romanization.table`, `Romanization.archaic` |
+| `data/translit/romanization.json` | `KartuliRomanization.table`, `KartuliRomanization.archaic` |
 | `data/translit/keyboard-georgian-qwerty.json` | `KeyboardLayout.unshifted`, `.shifted` |
-| `tests/translit/romanize.json` | `romanized(_:)` |
-| `tests/translit/convert-keyboard-layout.json` | `convertingKeyboardLayout(_:layout:)` |
+| `tests/translit/romanize.json` | `kartuliRomanized(_:)` |
+| `tests/translit/convert-keyboard-layout.json` | `kartuliKeyboardLayoutFixed(_:layout:)` |
 | `data/numbers/cardinal.json` | `GeorgianNumerals` tables, `kartuliWordsRange` |
-| `data/numbers/money.json` | `Money.Currency` unit names |
+| `data/numbers/money.json` | `KartuliMoney.Currency` unit names |
 | `data/numbers/alphabetic-numerals.json` | `AlphabeticNumerals` tables |
 | `tests/numbers/cardinal-words.json` | `kartuliWords` |
 | `tests/numbers/ordinal-words.json` | `kartuliOrdinalWords` |
 | `tests/numbers/ordinal-short.json` | `kartuliOrdinalShort` |
-| `tests/numbers/money-words.json` | `Money.kartuliWords(includeZeroMajor:includeZeroMinor:)` |
-| `tests/numbers/alphabetic-numeral.json` | `georgianAlphabeticNumeral(_:)` |
+| `tests/numbers/money-words.json` | `KartuliMoney.words(includeZeroMajor:includeZeroMinor:)` |
+| `tests/numbers/alphabetic-numeral.json` | `kartuliAlphabeticNumeral(_:)` |
 | `data/dates/months.json` | `KartuliMonth.table` |
 | `data/dates/weekdays.json` | `KartuliWeekday.table` |
 | `data/dates/relative-time.json` | `RelativeWords` |
@@ -39,16 +39,16 @@ rules/
 | `tests/dates/format-date.json`, `format-time.json` | `kartuliFormatted(_:includesTime:timeZone:)`, `kartuliTime(timeZone:)` |
 | `tests/dates/relative-time.json` | `kartuliRelative(to:numbers:timeZone:)` |
 | `tests/dates/duration.json` | `kartuliDuration(seconds:style:)` |
-| `data/format/price.json` | `Money.Currency.symbol` |
+| `data/format/price.json` | `KartuliMoney.Currency.symbol` |
 | `data/format/phone-number.json` | `KartuliPhoneNumber.groups` |
-| `tests/format/price.json` | `Money.kartuliFormatted(alwaysShowsMinor:)` |
-| `tests/format/grouped.json` | `kartuliGrouped(_:)` |
+| `tests/format/price.json` | `KartuliMoney.formatted(alwaysShowsMinor:)` |
+| `tests/format/grouped.json` | `kartuliGrouped` |
 | `tests/format/phone-number.json` | `KartuliPhoneNumber(_:)`, `formatted(_:)`, `e164` |
 | `data/grammar/nouns.json` | `NounTables.classes`, `attachedEndings`, `knownStems` |
 | `data/grammar/adjectives.json` | `NounTables.adjectiveForms` |
 | `data/grammar/noun-stems.json` | `NounTables.formEndings`, `pluralMarker`, `droppedFinalVowels`, `minimumStemLength` |
 | `tests/grammar/noun-form.json`, `plural.json` | `KartuliNoun.form(_:)`, `plural` |
-| `tests/grammar/counted.json` | `kartuliCounted(_:_:inWords:)` |
+| `tests/grammar/counted.json` | `kartuliCounted(_:_:numbers:)` |
 | `tests/grammar/attached.json`, `adjective.json` | `kartuliAttached(_:)`, `kartuliAdjective(_:)` |
 | `tests/grammar/noun-stems.json` | `kartuliNounStems` |
 | `data/search/query-letters.json` | `SearchKeys.digraphs`, `singles`, `maxVariants` |
@@ -59,9 +59,9 @@ rules/
 | `data/typography/quotes.json` | `GeorgianQuotes` |
 | `tests/typography/fix.json`, `issues.json` | `kartuliTypographyFixed(_:)`, `kartuliTypographyIssues` |
 | `tests/typography/quoted.json`, `word-count.json` | `kartuliQuoted()`, `kartuliWordCount` |
-| `tests/casing/uppercase.json`, `lowercase.json`, `contains-mtavruli.json` | `kartuliUppercased(georgian:)`, `kartuliLowercased()`, `containsMtavruli` |
+| `tests/casing/uppercase.json`, `lowercase.json`, `contains-mtavruli.json` | `kartuliUppercased(georgian:)`, `lowercased()` (Swift; Mtavruli → Mkhedruli), `containsMtavruli` |
 | `data/core/scripts.json` | `Unicode.Scalar.kartuliScript` ranges, normalization invisibles |
-| `tests/core/scripts.json`, `contains-georgian.json`, `mixed-script-words.json` | `kartuliScripts`, `dominantKartuliScript`, `containsGeorgian`, `mixedScriptWords` |
+| `tests/core/scripts.json`, `contains-georgian.json`, `mixed-script-words.json` | `kartuliScripts`, `dominantKartuliScript`, `containsGeorgian`, `kartuliMixedScriptWords` |
 | `tests/core/convert-script.json`, `normalize.json` | script conversions, `kartuliNormalized(_:)` |
 
 `KartuliLint` stays Swift-only for now: its rules read files and configuration, not language data.

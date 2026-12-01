@@ -1,4 +1,4 @@
-// Money amounts in Georgian words: "ხუთი ლარი და ოცდაათი თეთრი".
+// KartuliMoney amounts in Georgian words: "ხუთი ლარი და ოცდაათი თეთრი".
 // თანხა ქართული სიტყვებით: „ხუთი ლარი და ოცდაათი თეთრი“.
 //
 // Georgian uses the singular noun after a number: ხუთი ლარი (not ლარები).
@@ -7,7 +7,7 @@
 /// An amount of money stored as whole minor units (tetri, cents), so there is no rounding.
 ///
 /// თანხა მთელ წვრილ ერთეულებში (თეთრი, ცენტი), რომ დამრგვალება არ მოხდეს.
-public struct Money: Sendable, Hashable {
+public struct KartuliMoney: Sendable, Hashable {
     /// A currency with 100 minor units. / ვალუტა 100 წვრილი ერთეულით.
     public enum Currency: Sendable, Hashable, CaseIterable {
         /// ლარი / თეთრი (₾, GEL)
@@ -32,16 +32,21 @@ public struct Money: Sendable, Hashable {
     /// The currency. / ვალუტა.
     public var currency: Currency
 
-    /// `Money(minorUnits: 530, currency: .lari)` is 5 lari 30 tetri.
-    /// `Money(minorUnits: 530, currency: .lari)` არის 5 ლარი და 30 თეთრი.
+    /// `KartuliMoney(minorUnits: 530, currency: .lari)` is 5 lari 30 tetri.
+    /// `KartuliMoney(minorUnits: 530, currency: .lari)` არის 5 ლარი და 30 თეთრი.
     public init(minorUnits: Int, currency: Currency) {
         self.minorUnits = minorUnits
         self.currency = currency
     }
 
-    /// `Money(5, 30, .lari)` is 5 lari 30 tetri. / `Money(5, 30, .lari)` არის 5 ლარი და 30 თეთრი.
+    /// `KartuliMoney(5, 30, .lari)` is 5 lari 30 tetri, `KartuliMoney(-5, 30, .lari)` is minus 5 lari 30 tetri.
+    /// `minor` must be 0...99; the sign comes from `major`. For -0.30 use `init(minorUnits:currency:)`.
+    ///
+    /// `KartuliMoney(5, 30, .lari)` არის 5 ლარი და 30 თეთრი, `KartuliMoney(-5, 30, .lari)` - მინუს 5 ლარი და 30 თეთრი.
+    /// `minor` უნდა იყოს 0...99; ნიშანს `major` განსაზღვრავს. -0.30-ისთვის გამოიყენე `init(minorUnits:currency:)`.
     public init(_ major: Int, _ minor: Int = 0, _ currency: Currency) {
-        self.init(minorUnits: major * 100 + minor, currency: currency)
+        precondition((0...99).contains(minor), "minor must be 0...99 / minor უნდა იყოს 0...99")
+        self.init(minorUnits: major < 0 ? major * 100 - minor : major * 100 + minor, currency: currency)
     }
 
     /// Whole major units. / მთელი ძირითადი ერთეულები.
@@ -56,11 +61,11 @@ public struct Money: Sendable, Hashable {
     /// ნულოვანი ნაწილი ნაგულისხმევად გამოტოვებულია; ნულოვანი თანხა არის „ნული ლარი“.
     ///
     /// ```swift
-    /// Money(5, 30, .lari).kartuliWords()                         // "ხუთი ლარი და ოცდაათი თეთრი"
-    /// Money(5, 0, .lari).kartuliWords()                          // "ხუთი ლარი"
-    /// Money(5, 0, .lari).kartuliWords(includeZeroMinor: true)    // "ხუთი ლარი და ნული თეთრი"
-    /// Money(0, 30, .lari).kartuliWords()                         // "ოცდაათი თეთრი"
-    /// Money(0, 30, .lari).kartuliWords(includeZeroMajor: true)   // "ნული ლარი და ოცდაათი თეთრი"
+    /// KartuliMoney(5, 30, .lari).words()                         // "ხუთი ლარი და ოცდაათი თეთრი"
+    /// KartuliMoney(5, 0, .lari).words()                          // "ხუთი ლარი"
+    /// KartuliMoney(5, 0, .lari).words(includeZeroMinor: true)    // "ხუთი ლარი და ნული თეთრი"
+    /// KartuliMoney(0, 30, .lari).words()                         // "ოცდაათი თეთრი"
+    /// KartuliMoney(0, 30, .lari).words(includeZeroMajor: true)   // "ნული ლარი და ოცდაათი თეთრი"
     /// ```
     ///
     /// - Parameters:
@@ -68,7 +73,7 @@ public struct Money: Sendable, Hashable {
     ///     „ნული ლარი“-ს დაწერა, როცა ძირითადი ერთეული არ არის. ნაგულისხმევად `false`.
     ///   - includeZeroMinor: Also write "ნული თეთრი" when there are no minor units. Default `false`.
     ///     „ნული თეთრი“-ს დაწერა, როცა წვრილი ერთეული არ არის. ნაგულისხმევად `false`.
-    public func kartuliWords(includeZeroMajor: Bool = false, includeZeroMinor: Bool = false) -> String? {
+    public func words(includeZeroMajor: Bool = false, includeZeroMinor: Bool = false) -> String? {
         guard let majorWords = major.kartuliWords, let minorWords = minor.kartuliWords else { return nil }
         let majorPart = majorWords + " " + currency.majorUnitName
         let minorPart = minorWords + " " + currency.minorUnitName

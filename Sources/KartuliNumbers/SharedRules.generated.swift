@@ -28,9 +28,9 @@ extension GeorgianNumerals {
     static let maximum = 999999999999999
 }
 
-extension Money.Currency {
+extension KartuliMoney.Currency {
     /// Unit names. / ერთეულების სახელები.
-    static let unitNames: [Money.Currency: (major: String, minor: String)] = [
+    static let unitNames: [KartuliMoney.Currency: (major: String, minor: String)] = [
         .dollar: (major: "დოლარი", minor: "ცენტი"),
         .euro: (major: "ევრო", minor: "ცენტი"),
         .lari: (major: "ლარი", minor: "თეთრი"),

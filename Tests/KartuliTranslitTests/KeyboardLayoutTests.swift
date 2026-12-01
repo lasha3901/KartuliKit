@@ -14,9 +14,9 @@ struct KeyboardLayoutTests {
     @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("translit/convert-keyboard-layout"))
     func shared(_ example: SharedCase) throws {
         let direction = try #require(example.options["direction"]?.string)
-        let conversion: LayoutConversion = direction == "georgianToLatin" ? .georgianToLatin : .latinToGeorgian
+        let conversion: KartuliLayoutConversion = direction == "georgianToLatin" ? .georgianToLatin : .latinToGeorgian
         let input = try #require(example.input.string)
-        #expect(input.convertingKeyboardLayout(conversion) == example.expected.string)
+        #expect(input.kartuliKeyboardLayoutFixed(conversion) == example.expected.string)
     }
 
     @Test("Swift table = shared JSON table / Swift-ის ცხრილი = საერთო JSON ცხრილი")
@@ -36,9 +36,9 @@ struct KeyboardLayoutTests {
     @Test("Round trip for every key / ორმხრივი გადაყვანა ყველა კლავიშისთვის")
     func roundTrip() {
         let keys = "abcdefghijklmnopqrstuvwxyzWRTSJZC"
-        let georgian = keys.convertingKeyboardLayout(.latinToGeorgian)
+        let georgian = keys.kartuliKeyboardLayoutFixed(.latinToGeorgian)
         #expect(georgian.kartuliScripts == [.mkhedruli])
         #expect(Set(georgian).count == 33)  // all 33 modern letters / ანბანის 33 ასო
-        #expect(georgian.convertingKeyboardLayout(.georgianToLatin) == keys)
+        #expect(georgian.kartuliKeyboardLayoutFixed(.georgianToLatin) == keys)
     }
 }

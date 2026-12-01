@@ -13,7 +13,7 @@ struct TypographyTests {
     @Test("Fixes / გასწორება", arguments: SharedRules.cases("typography/fix"))
     func fix(_ example: SharedCase) throws {
         let text = try #require(example.input.string)
-        let options: TypographyOptions = example.options["quotes"]?.bool == false ? [] : .default
+        let options: KartuliTypographyOptions = example.options["quotes"]?.bool == false ? [] : .default
         #expect(text.kartuliTypographyFixed(options) == example.expected.string)
     }
 
@@ -21,7 +21,7 @@ struct TypographyTests {
     func issues(_ example: SharedCase) throws {
         let text = try #require(example.input.string)
         let expected = try #require(example.expected.array).map { item in
-            TypographyIssue(
+            KartuliTypographyIssue(
                 kind: item["kind"]?.string == "unbalancedQuote" ? .unbalancedQuote : .nonGeorgianQuotes,
                 offset: item["offset"]?.int ?? -1,
                 found: item["found"]?.string?.first ?? " ",

@@ -31,6 +31,5 @@ kartuliDuration(seconds: 3930)                         // "1 საათი, 5 
 ### Formatting / ფორმატირება
 
 - ``KartuliDateStyle``
-- ``KartuliNumberStyle``
 - ``KartuliDurationStyle``
 - ``kartuliDuration(seconds:style:)``

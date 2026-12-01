@@ -26,5 +26,5 @@ import KartuliTypography
 
 ### Issues / შეცდომები
 
-- ``TypographyIssue``
-- ``TypographyOptions``
+- ``KartuliTypographyIssue``
+- ``KartuliTypographyOptions``

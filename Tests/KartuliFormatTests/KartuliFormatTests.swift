@@ -16,29 +16,29 @@ struct PriceTests {
     @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("format/price"))
     func shared(_ example: SharedCase) throws {
         let minorUnits = try #require(example.input["minorUnits"]?.int)
-        let currency: Money.Currency = switch example.input["currency"]?.string {
+        let currency: KartuliMoney.Currency = switch example.input["currency"]?.string {
         case "dollar": .dollar
         case "euro": .euro
         default: .lari
         }
         let alwaysShowsMinor = example.options["alwaysShowsMinor"]?.bool ?? false
-        #expect(Money(minorUnits: minorUnits, currency: currency).kartuliFormatted(alwaysShowsMinor: alwaysShowsMinor)
+        #expect(KartuliMoney(minorUnits: minorUnits, currency: currency).formatted(alwaysShowsMinor: alwaysShowsMinor)
             == example.expected.string)
     }
 
     @Test("Grouping / დაჯგუფება", arguments: SharedRules.cases("format/grouped"))
     func grouping(_ example: SharedCase) throws {
         let value = try #require(example.input.int)
-        #expect(kartuliGrouped(value) == example.expected.string)
+        #expect(value.kartuliGrouped == example.expected.string)
     }
 
     @Test("Swift signs = shared JSON / Swift-ის ნიშნები = საერთო JSON")
     func symbolsMatchSharedData() {
         let data = SharedRules.json("data/format/price")
-        #expect(data["symbols"]?["lari"]?.string == Money.Currency.lari.symbol)
-        #expect(data["symbols"]?["dollar"]?.string == Money.Currency.dollar.symbol)
-        #expect(data["symbols"]?["euro"]?.string == Money.Currency.euro.symbol)
-        #expect(data["symbols"]?.object?.count == Money.Currency.allCases.count)
+        #expect(data["symbols"]?["lari"]?.string == KartuliMoney.Currency.lari.symbol)
+        #expect(data["symbols"]?["dollar"]?.string == KartuliMoney.Currency.dollar.symbol)
+        #expect(data["symbols"]?["euro"]?.string == KartuliMoney.Currency.euro.symbol)
+        #expect(data["symbols"]?.object?.count == KartuliMoney.Currency.allCases.count)
     }
 }
 

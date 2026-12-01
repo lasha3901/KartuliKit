@@ -2,7 +2,7 @@
 // Do not edit: change the JSON and run `swift run --package-path Tools/RulesGenerator rules-generator`.
 // გენერირებულია Tools/RulesGenerator-ით. არ შეცვალო: შეცვალე JSON და გაუშვი ზემოთ მოცემული ბრძანება.
 
-extension Romanization {
+extension KartuliRomanization {
     /// The 33 letters of the modern alphabet. / თანამედროვე ანბანის 33 ასო.
     static let table: [Unicode.Scalar: Entry] = [
         "ა": Entry(latin: "a", isEjective: false),

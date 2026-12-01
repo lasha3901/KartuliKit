@@ -14,7 +14,7 @@ import KartuliCore
 /// What uppercasing does with Georgian (Mkhedruli) letters.
 ///
 /// რას აკეთებს uppercase ქართულ (მხედრულ) ასოებთან.
-public enum GeorgianUppercasing: Sendable, Hashable {
+public enum KartuliUppercasing: Sendable, Hashable {
     /// Convert Mkhedruli to Mtavruli, like `String.uppercased()` does. This is the default:
     /// when Latin is uppercased, Georgian is too.
     /// მხედრული გადადის მთავრულში, როგორც `String.uppercased()`. ნაგულისხმევი:
@@ -39,7 +39,7 @@ extension StringProtocol {
     ///
     /// Asomtavruli and Nuskhuri (Khutsuri) keep their standard Unicode casing in both modes.
     /// ასომთავრული და ნუსხური (ხუცური) ორივე რეჟიმში Unicode-ის სტანდარტულ რეგისტრს იცავს.
-    public func kartuliUppercased(georgian: GeorgianUppercasing = .mtavruli) -> String {
+    public func kartuliUppercased(georgian: KartuliUppercasing = .mtavruli) -> String {
         switch georgian {
         case .mtavruli:
             return uppercased()
@@ -50,15 +50,6 @@ extension StringProtocol {
             // (მაგალითად "ß" → "SS") თითოეულ მონაკვეთში იმუშაოს.
             return transformingRuns(where: { $0.kartuliScript != .mkhedruli }) { $0.uppercased() }
         }
-    }
-
-    /// Lowercases the string. Mtavruli becomes Mkhedruli, other scripts are lowercased normally.
-    /// This is the same as `lowercased()`; it exists for symmetry and discoverability.
-    ///
-    /// lowercase. მთავრული ხდება მხედრული, სხვა დამწერლობები ჩვეულებრივ გადადის.
-    /// იგივეა, რაც `lowercased()`; არსებობს სიმეტრიისთვის.
-    public func kartuliLowercased() -> String {
-        lowercased()
     }
 
     /// `true` if the string contains at least one Mtavruli letter.

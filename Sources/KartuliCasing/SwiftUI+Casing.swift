@@ -3,25 +3,25 @@
 //
 // SwiftUI's `.textCase(.uppercase)` (also applied by default to some List section headers)
 // turns Georgian into Mtavruli. `KartuliText` reads the same environment value and applies
-// `kartuliUppercased(georgian:)`, so `.georgianUppercasing(.preserve)` can keep Mkhedruli.
+// `kartuliUppercased(georgian:)`, so `.kartuliUppercasing(.preserve)` can keep Mkhedruli.
 //
 // SwiftUI-ის `.textCase(.uppercase)` (ზოგ List-ის სექციის სათაურზე ნაგულისხმევად ჩართულია)
 // ქართულს მთავრულად აქცევს. `KartuliText` იმავე environment-ს კითხულობს და
-// `kartuliUppercased(georgian:)`-ს იყენებს, ამიტომ `.georgianUppercasing(.preserve)` მხედრულს დატოვებს.
+// `kartuliUppercased(georgian:)`-ს იყენებს, ამიტომ `.kartuliUppercasing(.preserve)` მხედრულს დატოვებს.
 
 #if canImport(SwiftUI)
 import SwiftUI
 
-private struct GeorgianUppercasingKey: EnvironmentKey {
-    static let defaultValue: GeorgianUppercasing = .mtavruli
+private struct KartuliUppercasingKey: EnvironmentKey {
+    static let defaultValue: KartuliUppercasing = .mtavruli
 }
 
 extension EnvironmentValues {
     /// How ``KartuliText`` uppercases Georgian when the environment text case is `.uppercase`.
     /// როგორ აქცევს ``KartuliText`` ქართულს uppercase-ში, როცა environment-ის textCase `.uppercase`-ია.
-    public var georgianUppercasing: GeorgianUppercasing {
-        get { self[GeorgianUppercasingKey.self] }
-        set { self[GeorgianUppercasingKey.self] = newValue }
+    public var kartuliUppercasing: KartuliUppercasing {
+        get { self[KartuliUppercasingKey.self] }
+        set { self[KartuliUppercasingKey.self] = newValue }
     }
 }
 
@@ -36,28 +36,28 @@ extension View {
     /// } header: {
     ///     KartuliText("პარამეტრები Settings")  // "პარამეტრები SETTINGS"
     /// }
-    /// .georgianUppercasing(.preserve)
+    /// .kartuliUppercasing(.preserve)
     /// ```
-    public func georgianUppercasing(_ mode: GeorgianUppercasing) -> some View {
-        environment(\.georgianUppercasing, mode)
+    public func kartuliUppercasing(_ mode: KartuliUppercasing) -> some View {
+        environment(\.kartuliUppercasing, mode)
     }
 }
 
 /// A `Text` replacement whose `.textCase` handling of Georgian you control with
-/// `georgianUppercasing(_:)`. By default it uppercases Georgian to Mtavruli, like `Text`.
+/// `kartuliUppercasing(_:)`. By default it uppercases Georgian to Mtavruli, like `Text`.
 ///
-/// `Text`-ის შემცვლელი, სადაც `.textCase`-ის დროს ქართულის ქცევას `georgianUppercasing(_:)`-ით
+/// `Text`-ის შემცვლელი, სადაც `.textCase`-ის დროს ქართულის ქცევას `kartuliUppercasing(_:)`-ით
 /// აკონტროლებ. ნაგულისხმევად ქართულს მთავრულად აქცევს, როგორც `Text`.
 ///
 /// ```swift
 /// KartuliText("შენახვა Save")
 ///     .textCase(.uppercase)              // "ᲨᲔᲜᲐᲮᲕᲐ SAVE"
-///     .georgianUppercasing(.preserve)    // "შენახვა SAVE"
+///     .kartuliUppercasing(.preserve)    // "შენახვა SAVE"
 /// ```
 public struct KartuliText: View {
     private let content: String
     @Environment(\.textCase) private var textCase
-    @Environment(\.georgianUppercasing) private var georgianUppercasing
+    @Environment(\.kartuliUppercasing) private var kartuliUppercasing
 
     /// Creates a view that displays a string without localizing it.
     /// ქმნის view-ს, რომელიც სტრიქონს ლოკალიზაციის გარეშე აჩვენებს.
@@ -84,8 +84,8 @@ public struct KartuliText: View {
 
     private var cased: String {
         switch textCase {
-        case .uppercase?: content.kartuliUppercased(georgian: georgianUppercasing)
-        case .lowercase?: content.kartuliLowercased()
+        case .uppercase?: content.kartuliUppercased(georgian: kartuliUppercasing)
+        case .lowercase?: content.lowercased()
         default: content
         }
     }

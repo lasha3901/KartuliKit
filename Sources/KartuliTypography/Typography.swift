@@ -21,7 +21,7 @@ enum QuoteStyle: Equatable {
 }
 
 struct QuoteScan {
-    var issues: [TypographyIssue] = []
+    var issues: [KartuliTypographyIssue] = []
     /// Character offset → replacement. / პოზიცია → ჩანაცვლება.
     var replacements: [Int: Character] = [:]
 
@@ -72,14 +72,14 @@ struct QuoteScan {
         guard content.containsGeorgian else { return }
         replacements[open.offset] = GeorgianQuotes.open
         replacements[offset] = GeorgianQuotes.close
-        issues.append(TypographyIssue(kind: .nonGeorgianQuotes, offset: open.offset,
+        issues.append(KartuliTypographyIssue(kind: .nonGeorgianQuotes, offset: open.offset,
                                       found: characters[open.offset], suggestion: GeorgianQuotes.open))
-        issues.append(TypographyIssue(kind: .nonGeorgianQuotes, offset: offset,
+        issues.append(KartuliTypographyIssue(kind: .nonGeorgianQuotes, offset: offset,
                                       found: characters[offset], suggestion: GeorgianQuotes.close))
     }
 
     private mutating func unbalanced(at offset: Int, _ character: Character) {
-        issues.append(TypographyIssue(kind: .unbalancedQuote, offset: offset, found: character, suggestion: nil))
+        issues.append(KartuliTypographyIssue(kind: .unbalancedQuote, offset: offset, found: character, suggestion: nil))
     }
 }
 
@@ -101,7 +101,7 @@ extension StringProtocol {
     /// "ფილმი \"მამა\"".kartuliTypographyIssues.map(\.kind)
     /// // [.nonGeorgianQuotes, .nonGeorgianQuotes]
     /// ```
-    public var kartuliTypographyIssues: [TypographyIssue] {
+    public var kartuliTypographyIssues: [KartuliTypographyIssue] {
         let issues = QuoteScan(Array(self)).issues
         // Unbalanced quotes matter only in Georgian strings. / წყვილის გარეშე ბრჭყალი მხოლოდ ქართულ სტრიქონში.
         return containsGeorgian ? issues : issues.filter { $0.kind != .unbalancedQuote }
@@ -116,7 +116,7 @@ extension StringProtocol {
     /// "ღილაკი \"Save\"".kartuliTypographyFixed()             // unchanged / უცვლელი
     /// "თბილისი — დედაქალაქი".kartuliTypographyFixed()        // unchanged / უცვლელი
     /// ```
-    public func kartuliTypographyFixed(_ options: TypographyOptions = .default) -> String {
+    public func kartuliTypographyFixed(_ options: KartuliTypographyOptions = .default) -> String {
         let characters = Array(self)
         let quotes = options.contains(.quotes) ? QuoteScan(characters).replacements : [:]
         var result = ""

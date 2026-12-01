@@ -62,9 +62,11 @@ public struct KartuliSearch: Sendable {
         self.options = options
     }
 
-    /// The search key of a text: one key per word, joined by spaces. Store it to search faster.
+    /// The search key of a text: one key per word, joined by spaces. It shows what search compares,
+    /// for debugging or for an index of your own. ``matches(_:in:)`` and ``score(_:in:)`` take the original text.
     ///
-    /// ტექსტის საძიებო გასაღები: სიტყვების გასაღებები ჰარით. შეინახე სწრაფი ძებნისთვის.
+    /// ტექსტის საძიებო გასაღები: სიტყვების გასაღებები ჰარით. აჩვენებს, რას ადარებს ძებნა: შესამოწმებლად
+    /// ან საკუთარი ინდექსისთვის. ``matches(_:in:)`` და ``score(_:in:)`` თავდაპირველ ტექსტს იღებს.
     ///
     /// ```swift
     /// KartuliSearch().key(for: "ᲗᲑᲘᲚᲘᲡᲘ, ქუთაისი")  // "tbilisi kutaisi"
