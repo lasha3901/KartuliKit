@@ -6,9 +6,9 @@
 **ქართული ენის მხარდაჭერა Android-ისა და JVM-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
 > [!WARNING]
-> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing, Translit, Numbers, Format, Dates, Typography, Grammar.
+> **Not on Maven Central yet.** All language modules are ported; the library will be published after a review.
 >
-> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing, Translit, Numbers, Format, Dates, Typography, Grammar.
+> **Maven Central-ზე ჯერ არ არის.** ენის ყველა მოდული გადმოტანილია; ბიბლიოთეკა გამოქვეყნდება შემოწმების შემდეგ.
 
 - Kotlin/JVM library, Java 8 bytecode: works on Android (minSdk 21) and any JVM
 - **Zero runtime dependencies** (only the Kotlin standard library)
@@ -27,6 +27,7 @@ import com.lashasoft.kartulikit.format.*
 import com.lashasoft.kartulikit.dates.*
 import com.lashasoft.kartulikit.typography.*
 import com.lashasoft.kartulikit.grammar.*
+import com.lashasoft.kartulikit.search.*
 
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliConverted(to = KartuliScript.MKHEDRULI)       // "თბილისი"
 "ᲗᲑᲘᲚᲘ​ᲡᲘ".kartuliNormalized()                             // "თბილისი"
@@ -54,6 +55,10 @@ KartuliMonth.NOVEMBER.name(KartuliMonth.Form.INSIDE)            // "ნოემ
 KartuliNoun("ფაილი", adjectives = listOf("დიდი")).form(KartuliNounForm.INSIDE) // "დიდ ფაილში"
 KartuliNoun("ნოემბერი").form(KartuliNounForm.GENITIVE)          // "ნოემბრის"
 5.kartuliCounted(KartuliNoun("ფაილი"), KartuliNounForm.INSIDE, KartuliNumberStyle.WORDS) // "ხუთ ფაილში"
+"თბილისი".kartuliMatches("tbilisshi")                           // true
+listOf("ბათუმი", "თბილისი").kartuliSearch("Tbilisi")             // ["თბილისი"]
+cities.kartuliSearch("tbilisi") { it.name }                     // any type, by its text
+KartuliSearch().key("ᲗᲑᲘᲚᲘᲡᲘ, ქუთაისი")                         // "tbilisi kutaisi" (for a database index)
 ```
 
 Names follow the Swift 1.0 API: Swift members on `String` or `Int` are Kotlin extensions with the same name
