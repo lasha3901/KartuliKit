@@ -85,6 +85,14 @@ struct MoneyTests {
     func initializers() {
         #expect(Money(minorUnits: 530, currency: .lari) == Money(5, 30, .lari))
     }
+
+    @Test("A negative amount keeps its tetri / უარყოფით თანხას თეთრი არ ეკარგება")
+    func negativeAmount() {
+        let money = Money(-5, 30, .lari)
+        #expect(money.minorUnits == -530)
+        #expect(money.major == 5 && money.minor == 30)
+        #expect(money.kartuliWords() == "მინუს ხუთი ლარი და ოცდაათი თეთრი")
+    }
 }
 
 @Suite("Alphabetic numerals / ანბანური რიცხვები")

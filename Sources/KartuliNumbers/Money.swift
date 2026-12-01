@@ -39,9 +39,14 @@ public struct Money: Sendable, Hashable {
         self.currency = currency
     }
 
-    /// `Money(5, 30, .lari)` is 5 lari 30 tetri. / `Money(5, 30, .lari)` არის 5 ლარი და 30 თეთრი.
+    /// `Money(5, 30, .lari)` is 5 lari 30 tetri, `Money(-5, 30, .lari)` is minus 5 lari 30 tetri.
+    /// `minor` must be 0...99; the sign comes from `major`. For -0.30 use `init(minorUnits:currency:)`.
+    ///
+    /// `Money(5, 30, .lari)` არის 5 ლარი და 30 თეთრი, `Money(-5, 30, .lari)` - მინუს 5 ლარი და 30 თეთრი.
+    /// `minor` უნდა იყოს 0...99; ნიშანს `major` განსაზღვრავს. -0.30-ისთვის გამოიყენე `init(minorUnits:currency:)`.
     public init(_ major: Int, _ minor: Int = 0, _ currency: Currency) {
-        self.init(minorUnits: major * 100 + minor, currency: currency)
+        precondition((0...99).contains(minor), "minor must be 0...99 / minor უნდა იყოს 0...99")
+        self.init(minorUnits: major < 0 ? major * 100 - minor : major * 100 + minor, currency: currency)
     }
 
     /// Whole major units. / მთელი ძირითადი ერთეულები.
