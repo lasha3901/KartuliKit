@@ -79,15 +79,25 @@ internal fun isUnicodeWhitespace(codePoint: Int): Boolean = when (codePoint) {
     else -> false
 }
 
+// `\X` (Java 9+, and ICU on Android) knows emoji sequences; Java 8 falls back to BreakIterator.
+// `\X` (Java 9+, და Android-ის ICU) emoji-ს თანმიმდევრობებს ცნობს; Java 8-ზე BreakIterator გამოიყენება.
+private val graphemePattern: java.util.regex.Pattern? =
+    try { java.util.regex.Pattern.compile("\\X") } catch (_: IllegalArgumentException) { null }
+
 /**
  * The user-perceived characters (grapheme clusters) of the text, like Swift's `Character`s.
  * ტექსტის ხილული სიმბოლოები (grapheme cluster), როგორც Swift-ის `Character`.
  */
 internal fun CharSequence.graphemes(): List<String> {
     val text = toString()
+    val result = ArrayList<String>(text.length)
+    if (graphemePattern != null) {
+        val matcher = graphemePattern.matcher(text)
+        while (matcher.find()) result.add(matcher.group())
+        return result
+    }
     val iterator = java.text.BreakIterator.getCharacterInstance(java.util.Locale.ROOT)
     iterator.setText(text)
-    val result = ArrayList<String>()
     var start = iterator.first()
     var end = iterator.next()
     while (end != java.text.BreakIterator.DONE) {
