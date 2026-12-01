@@ -58,5 +58,5 @@ KartuliText("შენახვა Save")
 ### SwiftUI views / SwiftUI view-ები
 
 - ``KartuliText``
-- ``SwiftUI/View/kartuliUppercasing(_:)``
-- ``SwiftUI/EnvironmentValues/kartuliUppercasing``
+- ``SwiftUICore/View/kartuliUppercasing(_:)``
+- ``SwiftUICore/EnvironmentValues/kartuliUppercasing``
