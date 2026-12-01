@@ -16,7 +16,7 @@ One set of language rules, three libraries. The rules, data tables and test case
 
 | | Swift | TypeScript / JavaScript | Kotlin |
 |---|---|---|---|
-| Package | SwiftPM `KartuliKit` | npm [`kartulikit`](https://www.npmjs.com/package/kartulikit) | Maven `com.lashasoft:kartulikit` (coming soon) |
+| Package | SwiftPM `KartuliKit` | npm [`kartulikit`](https://www.npmjs.com/package/kartulikit) | Maven Central [`com.lashasoft:kartulikit`](https://central.sonatype.com/artifact/com.lashasoft/kartulikit) |
 | Runs on | iOS 15+, macOS 12+, Linux | Browsers, Node.js 18+ | Android (minSdk 21), JVM (Java 8+) |
 | Folder | [`swift/`](swift) | [`js/`](js) | [`kotlin/`](kotlin) |
 | Docs | DocC in each module | [js/README.md](js/README.md) | [kotlin/README.md](kotlin/README.md) |
@@ -52,9 +52,9 @@ npm install kartulikit
 import { kartuliRomanized } from "kartulikit/translit";
 ```
 
-### Kotlin (Gradle) - coming soon
+### Kotlin (Gradle, Android / JVM)
 
-The library is ready in [`kotlin/`](kotlin) but not on Maven Central yet. After the first release:
+From Maven Central ([`kotlin/`](kotlin)):
 
 ```kotlin
 dependencies {
@@ -254,7 +254,7 @@ To change a language rule, change the JSON in `rules/` and regenerate all three 
 - **v0.4** - Grammar, adjectives, search word forms
 - **v1.0** - Stable API, full DocC; language rules, data and test cases in shared JSON
 - **TypeScript** - npm `kartulikit` 0.1.0, all modules except the linter and SwiftUI
-- **Kotlin** - `com.lashasoft:kartulikit`, all modules except the linter and SwiftUI; Maven Central release next
+- **Kotlin** - Maven Central `com.lashasoft:kartulikit` 0.1.0, all modules except the linter and SwiftUI
 - **Later** - KartuliUI (font fallback, line height, language switcher)
 
 API design notes are in [docs/](docs); status and next steps in [docs/HANDOFF.md](docs/HANDOFF.md).
@@ -290,7 +290,7 @@ Made by Lasha Gogsadze ([LashaSoft](https://github.com/lasha3901)), author of Tv
 
 | | Swift | TypeScript / JavaScript | Kotlin |
 |---|---|---|---|
-| პაკეტი | SwiftPM `KartuliKit` | npm [`kartulikit`](https://www.npmjs.com/package/kartulikit) | Maven `com.lashasoft:kartulikit` (მალე) |
+| პაკეტი | SwiftPM `KartuliKit` | npm [`kartulikit`](https://www.npmjs.com/package/kartulikit) | Maven Central [`com.lashasoft:kartulikit`](https://central.sonatype.com/artifact/com.lashasoft/kartulikit) |
 | სად მუშაობს | iOS 15+, macOS 12+, Linux | ბრაუზერი, Node.js 18+ | Android (minSdk 21), JVM (Java 8+) |
 | საქაღალდე | [`swift/`](swift) | [`js/`](js) | [`kotlin/`](kotlin) |
 
@@ -301,7 +301,7 @@ linter (`kartuli-lint`) და SwiftUI-ს დამხმარეები მ
 - **Swift:** Swift Package Manager, `https://github.com/lasha3901/KartuliKit.git`, ვერსია `0.3.0`-დან.
   შემდეგ დაამატე საჭირო მოდული, მაგალითად `KartuliCasing`.
 - **TypeScript / JavaScript:** `npm install kartulikit`, შემდეგ `import { kartuliRomanized } from "kartulikit/translit"`.
-- **Kotlin:** მზად არის [`kotlin/`](kotlin)-ში, Maven Central-ზე მალე გამოქვეყნდება:
+- **Kotlin (Android / JVM):** Maven Central-იდან, Gradle-ში:
   `implementation("com.lashasoft:kartulikit:0.1.0")`.
 
 ### სახელები ყველგან ერთნაირია
@@ -346,7 +346,7 @@ kartuliRomanized("წყალტუბო");          // TypeScript: "tsqaltubo
 - **v0.4** - Grammar, ზედსართავები, ძებნა სიტყვის ფორმებით
 - **v1.0** - სტაბილური API, DocC; ენის წესები, მონაცემები და ტესტები საერთო JSON-ში
 - **TypeScript** - npm `kartulikit` 0.1.0, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი
-- **Kotlin** - `com.lashasoft:kartulikit`, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი; შემდეგი ნაბიჯი Maven Central
+- **Kotlin** - Maven Central `com.lashasoft:kartulikit` 0.1.0, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი
 - **მოგვიანებით** - KartuliUI (შრიფტები, სტრიქონის სიმაღლე, ენის გადამრთველი)
 
 ### წვლილის შეტანა
