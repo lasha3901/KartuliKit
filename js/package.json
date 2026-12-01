@@ -44,6 +44,14 @@
     "./numbers": {
       "types": "./dist/numbers/index.d.ts",
       "default": "./dist/numbers/index.js"
+    },
+    "./format": {
+      "types": "./dist/format/index.d.ts",
+      "default": "./dist/format/index.js"
+    },
+    "./dates": {
+      "types": "./dist/dates/index.d.ts",
+      "default": "./dist/dates/index.js"
     }
   },
   "files": [

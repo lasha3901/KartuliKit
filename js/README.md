@@ -23,6 +23,8 @@ import { kartuliConverted, kartuliNormalized, containsGeorgian } from "kartuliki
 import { kartuliUppercased } from "kartulikit/casing";
 import { kartuliRomanized, kartuliKeyboardLayoutFixed } from "kartulikit/translit";
 import { kartuliWords, kartuliOrdinalWords, KartuliMoney } from "kartulikit/numbers";
+import { formatted, KartuliPhoneNumber } from "kartulikit/format";
+import { kartuliFormatted, kartuliRelative, kartuliDuration } from "kartulikit/dates";
 
 kartuliConverted("ᲗᲑᲘᲚᲘᲡᲘ", "mkhedruli");                     // "თბილისი"
 kartuliNormalized("ᲗᲑᲘᲚᲘ​ᲡᲘ");                            // "თბილისი"
@@ -35,6 +37,11 @@ kartuliKeyboardLayoutFixed("saqarTvelo", "latinToGeorgian");   // "საქა�
 kartuliWords(1985);                                            // "ათას ცხრაას ოთხმოცდახუთი"
 kartuliOrdinalWords(21);                                       // "ოცდამეერთე"
 new KartuliMoney(5, 30, "lari").words();                       // "ხუთი ლარი და ოცდაათი თეთრი"
+formatted(new KartuliMoney(1234, 50, "lari"));                 // "1 234.50 ₾" (no-break spaces)
+KartuliPhoneNumber.parse("555-12-34-56")?.formatted();         // "+995 555 12 34 56"
+kartuliFormatted(new Date(), { timeZone: "Asia/Tbilisi" });    // "2026 წლის 1 დეკემბერი"
+kartuliRelative(fiveMinutesAgo);                               // "5 წუთის წინ"
+kartuliDuration(3930);                                         // "1 საათი, 5 წუთი და 30 წამი"
 ```
 
 Names follow the Swift 1.0 API: a Swift member on `String` becomes a function that takes the text first
@@ -49,8 +56,8 @@ options object.
 | `kartulikit/casing` | `KartuliCasing` (without SwiftUI) | ✅ |
 | `kartulikit/translit` | `KartuliTranslit` | ✅ |
 | `kartulikit/numbers` | `KartuliNumbers` | ✅ |
-| `kartulikit/format`, `kartulikit/dates` | `KartuliFormat`, `KartuliDates` | next |
-| `kartulikit/search`, `kartulikit/typography` | `KartuliSearch`, `KartuliTypography` | planned |
+| `kartulikit/format`, `kartulikit/dates` | `KartuliFormat`, `KartuliDates` | ✅ |
+| `kartulikit/search`, `kartulikit/typography` | `KartuliSearch`, `KartuliTypography` | next |
 | `kartulikit/grammar` | `KartuliGrammar` | planned |
 
 `kartuli-lint` stays Swift-only.
