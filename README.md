@@ -18,7 +18,7 @@ One set of language rules, three libraries. The rules, data tables and test case
 |---|---|---|---|
 | Package | SwiftPM `KartuliKit` | npm [`kartulikit`](https://www.npmjs.com/package/kartulikit) | Maven `com.lashasoft:kartulikit` (coming soon) |
 | Runs on | iOS 15+, macOS 12+, Linux | Browsers, Node.js 18+ | Android (minSdk 21), JVM (Java 8+) |
-| Folder | [`Sources/`](Sources) | [`js/`](js) | [`kotlin/`](kotlin) |
+| Folder | [`swift/`](swift) | [`js/`](js) | [`kotlin/`](kotlin) |
 | Docs | DocC in each module | [js/README.md](js/README.md) | [kotlin/README.md](kotlin/README.md) |
 
 All three: **zero dependencies**, one module per area (import only what you need), Apache-2.0.
@@ -228,21 +228,18 @@ See [docs/API-v0.2-Lint.md](docs/API-v0.2-Lint.md).
 
 ## Demo app
 
-[Examples/KartuliKitDemo](Examples/KartuliKitDemo) is a small SwiftUI app for iPhone, iPad and Mac with one
+[swift/Examples/KartuliKitDemo](swift/Examples/KartuliKitDemo) is a small SwiftUI app for iPhone, iPad and Mac with one
 screen per module: type something and see every result live. Open
-`Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj` in Xcode 16 or later and press ⌘R.
+`swift/Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj` in Xcode 16 or later and press ⌘R.
 
 ## Repository layout
 
 ```
+Package.swift Swift package manifest (SwiftPM needs it at the root; its targets point into swift/)
 rules/        shared language rules: data/ tables and tests/ cases (JSON), see rules/README.md
-Sources/      Swift modules (Package.swift is at the root, as SwiftPM needs it there)
-Tests/        Swift tests
-Plugins/      kartuli-lint plugins for SwiftPM and Xcode
+swift/        Swift: Sources/, Tests/, Plugins/ (kartuli-lint), Examples/ (demo app), Tools/RulesGenerator
 js/           TypeScript / JavaScript (npm kartulikit)
 kotlin/       Kotlin (Android / JVM)
-Tools/        RulesGenerator: makes the Swift tables from rules/data
-Examples/     demo app and lint plugin sample
 docs/         API design notes and decisions
 ```
 
@@ -295,7 +292,7 @@ Made by Lasha Gogsadze ([LashaSoft](https://github.com/lasha3901)), author of Tv
 |---|---|---|---|
 | პაკეტი | SwiftPM `KartuliKit` | npm [`kartulikit`](https://www.npmjs.com/package/kartulikit) | Maven `com.lashasoft:kartulikit` (მალე) |
 | სად მუშაობს | iOS 15+, macOS 12+, Linux | ბრაუზერი, Node.js 18+ | Android (minSdk 21), JVM (Java 8+) |
-| საქაღალდე | [`Sources/`](Sources) | [`js/`](js) | [`kotlin/`](kotlin) |
+| საქაღალდე | [`swift/`](swift) | [`js/`](js) | [`kotlin/`](kotlin) |
 
 linter (`kartuli-lint`) და SwiftUI-ს დამხმარეები მხოლოდ Swift-შია.
 
@@ -337,9 +334,9 @@ kartuliRomanized("წყალტუბო");          // TypeScript: "tsqaltubo
 
 ### დემო აპი
 
-[Examples/KartuliKitDemo](Examples/KartuliKitDemo) - პატარა SwiftUI აპი iPhone-ის, iPad-ის და Mac-ისთვის,
+[swift/Examples/KartuliKitDemo](swift/Examples/KartuliKitDemo) - პატარა SwiftUI აპი iPhone-ის, iPad-ის და Mac-ისთვის,
 თითო ეკრანი თითო მოდულზე: აკრიფე ტექსტი და შედეგს მაშინვე ნახავ. გახსენი
-`Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj` Xcode 16-ში (ან უფრო ახალში) და დააჭირე ⌘R.
+`swift/Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj` Xcode 16-ში (ან უფრო ახალში) და დააჭირე ⌘R.
 
 ### გეგმა
 

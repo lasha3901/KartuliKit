@@ -32,7 +32,7 @@ jobs:
       - name: Lint plugin sample
         shell: bash
         run: |
-          swift build --package-path Examples/LintPluginSample 2>&1 | tee plugin.log
+          swift build --package-path swift/Examples/LintPluginSample 2>&1 | tee plugin.log
           grep -q "\[glossary\]" plugin.log
       # Build for iOS to compile the SwiftUI helpers too.
       # iOS-ისთვის build, რომ SwiftUI კოდიც შემოწმდეს.
@@ -52,18 +52,18 @@ jobs:
       - uses: actions/checkout@v5
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_16.4.app
-      # Builds Examples/KartuliKitDemo for both platforms, without signing.
-      # Examples/KartuliKitDemo-ს build ორივე პლატფორმისთვის, ხელმოწერის გარეშე.
+      # Builds swift/Examples/KartuliKitDemo for both platforms, without signing.
+      # swift/Examples/KartuliKitDemo-ს build ორივე პლატფორმისთვის, ხელმოწერის გარეშე.
       - name: Build for macOS
         shell: bash
         run: |
-          xcodebuild build -project Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj \
+          xcodebuild build -project swift/Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj \
             -scheme KartuliKitDemo -destination 'generic/platform=macOS' \
             CODE_SIGNING_ALLOWED=NO | tail -30
       - name: Build for iOS Simulator
         shell: bash
         run: |
-          xcodebuild build -project Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj \
+          xcodebuild build -project swift/Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj \
             -scheme KartuliKitDemo -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO | tail -30
 
@@ -107,9 +107,9 @@ jobs:
       - name: Lint plugin sample
         shell: bash
         run: |
-          swift build --package-path Examples/LintPluginSample 2>&1 | tee plugin.log
+          swift build --package-path swift/Examples/LintPluginSample 2>&1 | tee plugin.log
           grep -q "\[glossary\]" plugin.log
       # The Swift tables must be generated from the current rules/data JSON.
       # Swift-ის ცხრილები rules/data-ს მიმდინარე JSON-იდან უნდა იყოს გენერირებული.
       - name: Generated tables are up to date
-        run: swift run --package-path Tools/RulesGenerator rules-generator --check
+        run: swift run --package-path swift/Tools/RulesGenerator rules-generator --check

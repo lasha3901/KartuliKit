@@ -2,6 +2,10 @@
 
 ## Unreleased (0.4.0)
 
+### Repository layout / რეპოზიტორიის სტრუქტურა
+
+- The Swift code moved into `swift/` (`swift/Sources`, `swift/Tests`, `swift/Plugins`, `swift/Examples`, `swift/Tools/RulesGenerator`), next to `js/` and `kotlin/`. `Package.swift` stays at the root, so installing with SwiftPM from `https://github.com/lasha3901/KartuliKit.git` and all product names are unchanged. / Swift-ის კოდი `swift/`-ში გადავიდა; `Package.swift` ისევ ძირშია, ინსტალაცია არ იცვლება.
+
 ### Kotlin port / Kotlin ვერსია
 
 - `kotlin/`: the Android/JVM library `com.lashasoft:kartulikit` (not published yet; Java 8 bytecode, Android minSdk 21, Kotlin 1.9+, zero runtime dependencies besides the Kotlin standard library) with the packages `com.lashasoft.kartulikit.core`, `.casing`, `.translit`, `.numbers`, `.format`, `.dates` (`java.time`), `.typography`, `.grammar` and `.search` (every module except `KartuliLint` and the SwiftUI parts), built from the same `rules/data` and passing the same `rules/tests` cases. Names match the Swift API (`"თბილისი".kartuliRomanized()`, `21.kartuliWords`). Publishing: `.github/workflows/kotlin-publish.yml` (manual). / Android/JVM ბიბლიოთეკა, იგივე წესები და ტესტები.

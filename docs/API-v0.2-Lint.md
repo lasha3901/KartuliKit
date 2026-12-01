@@ -102,5 +102,5 @@ very general pairs approved by Lasha: დასეივება → შენ�
   with `--stamp` as output, so it reruns only when a localization file or `.kartuli-lint.json` changes.
   Config: `.kartuli-lint.json` in the target folder, else the package root (Xcode: the project folder).
 - `KartuliLintCommand`: `swift package kartuli-lint [options] [paths]`, whole package by default.
-- `Examples/LintPluginSample` is built in CI on macOS and Linux; the build must show the glossary warning.
+- `swift/Examples/LintPluginSample` is built in CI on macOS and Linux; the build must show the glossary warning.
 
