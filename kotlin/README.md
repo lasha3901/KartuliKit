@@ -6,9 +6,9 @@
 **ქართული ენის მხარდაჭერა Android-ისა და JVM-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
 > [!WARNING]
-> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing, Translit, Numbers, Format, Dates.
+> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing, Translit, Numbers, Format, Dates, Typography, Grammar.
 >
-> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing, Translit, Numbers, Format, Dates.
+> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing, Translit, Numbers, Format, Dates, Typography, Grammar.
 
 - Kotlin/JVM library, Java 8 bytecode: works on Android (minSdk 21) and any JVM
 - **Zero runtime dependencies** (only the Kotlin standard library)
@@ -25,6 +25,8 @@ import com.lashasoft.kartulikit.translit.*
 import com.lashasoft.kartulikit.numbers.*
 import com.lashasoft.kartulikit.format.*
 import com.lashasoft.kartulikit.dates.*
+import com.lashasoft.kartulikit.typography.*
+import com.lashasoft.kartulikit.grammar.*
 
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliConverted(to = KartuliScript.MKHEDRULI)       // "თბილისი"
 "ᲗᲑᲘᲚᲘ​ᲡᲘ".kartuliNormalized()                             // "თბილისი"
@@ -47,6 +49,11 @@ Instant.now().kartuliFormatted(timeZone = ZoneId.of("Asia/Tbilisi")) // "2026 �
 fiveMinutesAgo.kartuliRelative()                                // "5 წუთის წინ"
 kartuliDuration(3930)                                           // "1 საათი, 5 წუთი და 30 წამი"
 KartuliMonth.NOVEMBER.name(KartuliMonth.Form.INSIDE)            // "ნოემბერში"
+"ფილმი \"მამა\"".kartuliTypographyFixed()                       // "ფილმი „მამა“"
+"iPhone-ის ეკრანი 6.1 დიუმია".kartuliWordCount                   // 4
+KartuliNoun("ფაილი", adjectives = listOf("დიდი")).form(KartuliNounForm.INSIDE) // "დიდ ფაილში"
+KartuliNoun("ნოემბერი").form(KartuliNounForm.GENITIVE)          // "ნოემბრის"
+5.kartuliCounted(KartuliNoun("ფაილი"), KartuliNounForm.INSIDE, KartuliNumberStyle.WORDS) // "ხუთ ფაილში"
 ```
 
 Names follow the Swift 1.0 API: Swift members on `String` or `Int` are Kotlin extensions with the same name
