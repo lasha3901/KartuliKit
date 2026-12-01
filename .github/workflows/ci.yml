@@ -5,7 +5,9 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: ["js/**", ".github/workflows/typescript.yml"]
   pull_request:
+    paths-ignore: ["js/**", ".github/workflows/typescript.yml"]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -111,29 +113,3 @@ jobs:
       # Swift-ის ცხრილები rules/data-ს მიმდინარე JSON-იდან უნდა იყოს გენერირებული.
       - name: Generated tables are up to date
         run: swift run --package-path Tools/RulesGenerator rules-generator --check
-
-  typescript:
-    name: TypeScript (Node ${{ matrix.node }})
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: ["18", "22"]
-    defaults:
-      run:
-        working-directory: js
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node }}
-      - name: Install
-        run: npm ci
-      # The TypeScript tables must be generated from the current rules/data JSON.
-      # TypeScript-ის ცხრილები rules/data-ს მიმდინარე JSON-იდან უნდა იყოს გენერირებული.
-      - name: Generated tables are up to date
-        run: npm run check-generated
-      - name: Test (shared cases from rules/tests)
-        run: npm test
-      - name: Build
-        run: npm run build
