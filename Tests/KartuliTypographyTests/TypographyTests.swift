@@ -1,108 +1,50 @@
 // Tests for Georgian typography. Rules confirmed by Lasha on 2026-11-29.
 // ტესტები ქართული ტიპოგრაფიისთვის. წესები დაადასტურა Lasha-მ 2026-11-29-ს.
+//
+// Examples live in `rules/tests/typography/*.json`, shared with the other language ports.
+// მაგალითები `rules/tests/typography/*.json`-შია, საერთო სხვა ენების ვერსიებთან.
 
 import Testing
+import KartuliTestSupport
 @testable import KartuliTypography
 
-@Suite("Quotes / ბრჭყალები")
-struct QuoteTests {
-    @Test("Wrap in Georgian quotes / ქართულ ბრჭყალებში ჩასმა")
-    func quoted() {
-        #expect("თბილისი".kartuliQuoted() == "„თბილისი“")
+@Suite("Typography / ტიპოგრაფია")
+struct TypographyTests {
+    @Test("Fixes / გასწორება", arguments: SharedRules.cases("typography/fix"))
+    func fix(_ example: SharedCase) throws {
+        let text = try #require(example.input.string)
+        let options: TypographyOptions = example.options["quotes"]?.bool == false ? [] : .default
+        #expect(text.kartuliTypographyFixed(options) == example.expected.string)
     }
 
-    @Test("Straight, curly and angle quotes around Georgian → „…“ / ქართულის გარშემო ბრჭყალები → „…“",
-          arguments: [
-              ("ფილმი \"ჯარისკაცის მამა\"", "ფილმი „ჯარისკაცის მამა“"),
-              ("ფილმი “ჯარისკაცის მამა”", "ფილმი „ჯარისკაცის მამა“"),
-              ("ფილმი «ჯარისკაცის მამა»", "ფილმი „ჯარისკაცის მამა“"),
-              ("\"საგზაო შემთხვევა\" და \"საგზაო ნიშანი\"", "„საგზაო შემთხვევა“ და „საგზაო ნიშანი“"),
-          ])
-    func fixQuotes(input: String, expected: String) {
-        #expect(input.kartuliTypographyFixed() == expected)
+    @Test("Issues / შეცდომები", arguments: SharedRules.cases("typography/issues"))
+    func issues(_ example: SharedCase) throws {
+        let text = try #require(example.input.string)
+        let expected = try #require(example.expected.array).map { item in
+            TypographyIssue(
+                kind: item["kind"]?.string == "unbalancedQuote" ? .unbalancedQuote : .nonGeorgianQuotes,
+                offset: item["offset"]?.int ?? -1,
+                found: item["found"]?.string?.first ?? " ",
+                suggestion: item["suggestion"]?.string?.first
+            )
+        }
+        #expect(text.kartuliTypographyIssues == expected)
     }
 
-    @Test("Mixed content gets Georgian quotes / შერეულ შიგთავსს ქართული ბრჭყალი")
-    func mixed() {
-        #expect("აპი \"Right of Way - საგზაო წესები\"".kartuliTypographyFixed()
-            == "აპი „Right of Way - საგზაო წესები“")
-        #expect("\"iPhone-ის\" ეკრანი".kartuliTypographyFixed() == "„iPhone-ის“ ეკრანი")
+    @Test("Quoted / ბრჭყალებში", arguments: SharedRules.cases("typography/quoted"))
+    func quoted(_ example: SharedCase) throws {
+        #expect(try #require(example.input.string).kartuliQuoted() == example.expected.string)
     }
 
-    @Test("Non-Georgian content stays unchanged / არაქართული შიგთავსი უცვლელია")
-    func nonGeorgian() {
-        #expect("დააჭირე \"Save\" ღილაკს".kartuliTypographyFixed() == "დააჭირე \"Save\" ღილაკს")
-        #expect("ღილაკი «OK»".kartuliTypographyFixed() == "ღილაკი «OK»")
-        #expect("ვერსია \"17.2\"".kartuliTypographyFixed() == "ვერსია \"17.2\"")
-        #expect("Press \"Save\"".kartuliTypographyFixed() == "Press \"Save\"")
+    @Test("Word count / სიტყვების თვლა", arguments: SharedRules.cases("typography/word-count"))
+    func wordCount(_ example: SharedCase) throws {
+        #expect(try #require(example.input.string).kartuliWordCount == example.expected.int)
     }
 
-    @Test("Single quotes stay unchanged / ერთმაგი ბრჭყალი უცვლელია")
-    func singleQuotes() {
-        #expect("სიტყვა 'თბილისი'".kartuliTypographyFixed() == "სიტყვა 'თბილისი'")
-        #expect("ts'q'alt'ubo - წყალტუბო".kartuliTypographyFixed() == "ts'q'alt'ubo - წყალტუბო")
-    }
-
-    @Test("Nested quotes use the same pair / ჩადგმული ბრჭყალი იგივე წყვილით")
-    func nested() {
-        #expect("მან თქვა: “წიგნი «ვეფხისტყაოსანი» წავიკითხე”".kartuliTypographyFixed()
-            == "მან თქვა: „წიგნი „ვეფხისტყაოსანი“ წავიკითხე“")
-        // Already correct text is unchanged. / უკვე სწორი ტექსტი უცვლელია.
-        let correct = "მან თქვა: „წიგნი „ვეფხისტყაოსანი“ წავიკითხე“"
-        #expect(correct.kartuliTypographyFixed() == correct)
-        #expect(correct.kartuliTypographyIssues.isEmpty)
-    }
-
-    @Test("Unbalanced quotes are reported, not fixed / წყვილის გარეშე ბრჭყალი ჩანს, მაგრამ არ სწორდება")
-    func unbalanced() {
-        let text = "ფილმი \"ჯარისკაცის მამა"
-        #expect(text.kartuliTypographyFixed() == text)
-        #expect(text.kartuliTypographyIssues == [
-            TypographyIssue(kind: .unbalancedQuote, offset: 6, found: "\"", suggestion: nil),
-        ])
-    }
-
-    @Test("Quote fixes can be turned off / ბრჭყალების გასწორება ითიშება")
-    func optionOff() {
-        #expect("\"თბილისი\"".kartuliTypographyFixed([]) == "\"თბილისი\"")
-    }
-}
-
-@Suite("Dashes are left as they are / ტირე უცვლელია")
-struct DashTests {
-    @Test("Em dash, en dash and hyphen stay / em dash, en dash და დეფისი რჩება", arguments: [
-        "თბილისი — საქართველოს დედაქალაქი",
-        "2020–2026 წლები",
-        "iPhone-ის ეკრანი, მე-5 კლასი",
-    ])
-    func unchanged(text: String) {
-        #expect(text.kartuliTypographyFixed() == text)
-        #expect(text.kartuliTypographyIssues.isEmpty)
-    }
-
-    @Test("Issues list / შეცდომების სია")
-    func issues() {
-        let issues = "ფილმი \"მამა\" — 1964".kartuliTypographyIssues
-        #expect(issues.map(\.kind) == [.nonGeorgianQuotes, .nonGeorgianQuotes])
-        #expect(issues.map(\.offset) == [6, 11])
-        #expect(issues.map(\.suggestion) == ["„", "“"])
-    }
-}
-
-@Suite("Word count / სიტყვების თვლა")
-struct WordCountTests {
-    @Test("Counted like English / ითვლება როგორც ინგლისურში", arguments: [
-        ("საგზაო შემთხვევა", 2),
-        ("iPhone-ის ეკრანი 6.1 დიუმია", 4),
-        ("ქართულ-ინგლისური ლექსიკონი", 2),
-        ("მე-5 კლასი", 2),
-        ("2026 წელი", 2),
-        ("ფასი: 25 ₾ - ფასდაკლებით", 3),
-        ("  ", 0),
-        ("", 0),
-        ("თბილისი,ქუთაისი", 1),
-    ])
-    func count(text: String, words: Int) {
-        #expect(text.kartuliWordCount == words)
+    @Test("Swift quotes = shared JSON / Swift-ის ბრჭყალები = საერთო JSON")
+    func quotesMatchSharedData() {
+        let data = SharedRules.json("data/typography/quotes")
+        #expect(data["open"]?.string?.first == GeorgianQuotes.open)
+        #expect(data["close"]?.string?.first == GeorgianQuotes.close)
     }
 }

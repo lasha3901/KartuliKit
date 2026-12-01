@@ -1,0 +1,12 @@
+{
+  "function": "lowercase",
+  "description": {
+    "en": "input lowercased: Mtavruli becomes Mkhedruli, Asomtavruli becomes Nuskhuri.",
+    "ka": "input lowercase-ში: მთავრული ხდება მხედრული, ასომთავრული - ნუსხური."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ GEORGIA", "expected": "საქართველო georgia"},
+    {"input": "ႵႠႰႧႥႤႪႨ", "expected": "ⴕⴀⴐⴇⴅⴄⴊⴈ"}
+  ]
+}

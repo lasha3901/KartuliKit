@@ -1,0 +1,11 @@
+{
+  "function": "quoted",
+  "description": {
+    "en": "input in Georgian quotes „…“.",
+    "ka": "input ქართულ ბრჭყალებში „…“."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "თბილისი", "expected": "„თბილისი“"}
+  ]
+}

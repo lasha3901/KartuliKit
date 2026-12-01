@@ -1,0 +1,15 @@
+{
+  "description": {
+    "en": "Georgian quotes: „ opens and “ closes, nested quotes too. These pairs are replaced when their content has a Georgian letter; single quotes '…' are never touched.",
+    "ka": "ქართული ბრჭყალები: „ იხსნება, “ იხურება, ჩადგმულიც იგივე წყვილით. ეს წყვილები იცვლება, თუ შიგთავსში ქართული ასოა; ერთმაგი '…' არასდროს იცვლება."
+  },
+  "source": "Lasha 2026-11-29",
+  "open": "„",
+  "close": "“",
+  "replaced": [
+    { "name": "straight", "open": "\"", "close": "\"" },
+    { "name": "curly", "open": "“", "close": "”" },
+    { "name": "angle", "open": "«", "close": "»" }
+  ],
+  "untouched": ["'"]
+}

@@ -1,0 +1,16 @@
+{
+  "function": "typographyIssues",
+  "description": {
+    "en": "Typography issues in input, by offset. offset counts user-perceived characters (grapheme clusters). kind: nonGeorgianQuotes or unbalancedQuote; suggestion is null when there is no automatic fix.",
+    "ka": "input-ის ტიპოგრაფიული შეცდომები, პოზიციის მიხედვით. offset ითვლის ხილულ სიმბოლოებს (grapheme cluster). kind: nonGeorgianQuotes ან unbalancedQuote; suggestion null, როცა ავტომატური გასწორება არ არის."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "ფილმი \"ჯარისკაცის მამა", "expected": [{"kind": "unbalancedQuote", "offset": 6, "found": "\"", "suggestion": null}]},
+    {"input": "ფილმი \"მამა\" — 1964", "expected": [{"kind": "nonGeorgianQuotes", "offset": 6, "found": "\"", "suggestion": "„"}, {"kind": "nonGeorgianQuotes", "offset": 11, "found": "\"", "suggestion": "“"}]},
+    {"input": "მან თქვა: „წიგნი „ვეფხისტყაოსანი“ წავიკითხე“", "expected": []},
+    {"input": "თბილისი — საქართველოს დედაქალაქი", "expected": []},
+    {"input": "2020–2026 წლები", "expected": []},
+    {"input": "iPhone-ის ეკრანი, მე-5 კლასი", "expected": []}
+  ]
+}

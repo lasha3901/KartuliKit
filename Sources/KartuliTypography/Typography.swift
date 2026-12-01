@@ -70,12 +70,12 @@ struct QuoteScan {
     private mutating func close(_ open: (style: QuoteStyle, offset: Int), at offset: Int, in characters: [Character]) {
         let content = String(characters[(open.offset + 1)..<offset])
         guard content.containsGeorgian else { return }
-        replacements[open.offset] = "\u{201E}"
-        replacements[offset] = "\u{201C}"
+        replacements[open.offset] = GeorgianQuotes.open
+        replacements[offset] = GeorgianQuotes.close
         issues.append(TypographyIssue(kind: .nonGeorgianQuotes, offset: open.offset,
-                                      found: characters[open.offset], suggestion: "\u{201E}"))
+                                      found: characters[open.offset], suggestion: GeorgianQuotes.open))
         issues.append(TypographyIssue(kind: .nonGeorgianQuotes, offset: offset,
-                                      found: characters[offset], suggestion: "\u{201C}"))
+                                      found: characters[offset], suggestion: GeorgianQuotes.close))
     }
 
     private mutating func unbalanced(at offset: Int, _ character: Character) {
@@ -90,7 +90,7 @@ extension StringProtocol {
     /// "თბილისი".kartuliQuoted()  // "„თბილისი“"
     /// ```
     public func kartuliQuoted() -> String {
-        "\u{201E}" + self + "\u{201C}"
+        String(GeorgianQuotes.open) + String(self) + String(GeorgianQuotes.close)
     }
 
     /// All Georgian quote issues in the string.
@@ -142,4 +142,13 @@ extension StringProtocol {
             .filter { $0.contains(where: { $0.isLetter || $0.isNumber }) }
             .count
     }
+}
+
+/// The Georgian quote pair. / ქართული ბრჭყალების წყვილი.
+///
+/// Shared source: `rules/data/typography/quotes.json`; a test compares them.
+/// საერთო წყარო: `rules/data/typography/quotes.json`; ტესტი ადარებს.
+enum GeorgianQuotes {
+    static let open: Character = "\u{201E}"  // „
+    static let close: Character = "\u{201C}"  // “
 }

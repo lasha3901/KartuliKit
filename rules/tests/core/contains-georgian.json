@@ -1,0 +1,12 @@
+{
+  "function": "containsGeorgian",
+  "description": {
+    "en": "Whether input has a Georgian letter (any Georgian script).",
+    "ka": "აქვს თუ არა input-ს ქართული ასო (ნებისმიერი ქართული დამწერლობა)."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "iPhone 17", "expected": false},
+    {"input": "iPhone-ის ეკრანი", "expected": true}
+  ]
+}

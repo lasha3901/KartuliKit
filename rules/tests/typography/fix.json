@@ -1,0 +1,35 @@
+{
+  "function": "typographyFixed",
+  "description": {
+    "en": "input with Georgian typography fixes. Quotes \"…\", “…”, «…» become „…“ only if the content has a Georgian letter; '…' is untouched; dashes and spacing never change. options.quotes: true by default.",
+    "ka": "input ქართული ტიპოგრაფიით გასწორებული. ბრჭყალები \"…\", “…”, «…» ხდება „…“, მხოლოდ თუ შიგთავსში ქართული ასოა; '…' უცვლელია; ტირე და ჰარები არასდროს იცვლება. options.quotes: ნაგულისხმევად true."
+  },
+  "source": "Lasha 2026-11-29",
+  "cases": [
+    {"input": "ფილმი \"ჯარისკაცის მამა\"", "expected": "ფილმი „ჯარისკაცის მამა“"},
+    {"input": "ფილმი “ჯარისკაცის მამა”", "expected": "ფილმი „ჯარისკაცის მამა“"},
+    {"input": "ფილმი «ჯარისკაცის მამა»", "expected": "ფილმი „ჯარისკაცის მამა“"},
+    {"input": "\"საგზაო შემთხვევა\" და \"საგზაო ნიშანი\"", "expected": "„საგზაო შემთხვევა“ და „საგზაო ნიშანი“"},
+
+    {"input": "აპი \"Right of Way - საგზაო წესები\"", "expected": "აპი „Right of Way - საგზაო წესები“", "note": "mixed content with Georgian"},
+    {"input": "\"iPhone-ის\" ეკრანი", "expected": "„iPhone-ის“ ეკრანი"},
+
+    {"input": "დააჭირე \"Save\" ღილაკს", "expected": "დააჭირე \"Save\" ღილაკს", "note": "content without Georgian is unchanged"},
+    {"input": "ღილაკი «OK»", "expected": "ღილაკი «OK»"},
+    {"input": "ვერსია \"17.2\"", "expected": "ვერსია \"17.2\""},
+    {"input": "Press \"Save\"", "expected": "Press \"Save\""},
+
+    {"input": "სიტყვა 'თბილისი'", "expected": "სიტყვა 'თბილისი'", "note": "single quotes are unchanged"},
+    {"input": "ts'q'alt'ubo - წყალტუბო", "expected": "ts'q'alt'ubo - წყალტუბო"},
+
+    {"input": "მან თქვა: “წიგნი «ვეფხისტყაოსანი» წავიკითხე”", "expected": "მან თქვა: „წიგნი „ვეფხისტყაოსანი“ წავიკითხე“", "note": "nested quotes use the same pair"},
+    {"input": "მან თქვა: „წიგნი „ვეფხისტყაოსანი“ წავიკითხე“", "expected": "მან თქვა: „წიგნი „ვეფხისტყაოსანი“ წავიკითხე“"},
+
+    {"input": "ფილმი \"ჯარისკაცის მამა", "expected": "ფილმი \"ჯარისკაცის მამა", "note": "unbalanced: reported, not fixed"},
+    {"input": "\"თბილისი\"", "options": {"quotes": false}, "expected": "\"თბილისი\""},
+
+    {"input": "თბილისი — საქართველოს დედაქალაქი", "expected": "თბილისი — საქართველოს დედაქალაქი", "note": "dashes are never changed"},
+    {"input": "2020–2026 წლები", "expected": "2020–2026 წლები"},
+    {"input": "iPhone-ის ეკრანი, მე-5 კლასი", "expected": "iPhone-ის ეკრანი, მე-5 კლასი"}
+  ]
+}
