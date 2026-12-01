@@ -52,6 +52,14 @@
     "./dates": {
       "types": "./dist/dates/index.d.ts",
       "default": "./dist/dates/index.js"
+    },
+    "./typography": {
+      "types": "./dist/typography/index.d.ts",
+      "default": "./dist/typography/index.js"
+    },
+    "./grammar": {
+      "types": "./dist/grammar/index.d.ts",
+      "default": "./dist/grammar/index.js"
     }
   },
   "files": [

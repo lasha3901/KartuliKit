@@ -25,6 +25,8 @@ import { kartuliRomanized, kartuliKeyboardLayoutFixed } from "kartulikit/transli
 import { kartuliWords, kartuliOrdinalWords, KartuliMoney } from "kartulikit/numbers";
 import { formatted, KartuliPhoneNumber } from "kartulikit/format";
 import { kartuliFormatted, kartuliRelative, kartuliDuration } from "kartulikit/dates";
+import { kartuliTypographyFixed, kartuliWordCount } from "kartulikit/typography";
+import { KartuliNoun, kartuliCounted } from "kartulikit/grammar";
 
 kartuliConverted("ᲗᲑᲘᲚᲘᲡᲘ", "mkhedruli");                     // "თბილისი"
 kartuliNormalized("ᲗᲑᲘᲚᲘ​ᲡᲘ");                            // "თბილისი"
@@ -42,6 +44,11 @@ KartuliPhoneNumber.parse("555-12-34-56")?.formatted();         // "+995 555 12 3
 kartuliFormatted(new Date(), { timeZone: "Asia/Tbilisi" });    // "2026 წლის 1 დეკემბერი"
 kartuliRelative(fiveMinutesAgo);                               // "5 წუთის წინ"
 kartuliDuration(3930);                                         // "1 საათი, 5 წუთი და 30 წამი"
+kartuliTypographyFixed('ფილმი "მამა"');                        // "ფილმი „მამა“"
+kartuliWordCount("iPhone-ის ეკრანი 6.1 დიუმია");               // 4
+new KartuliNoun("ფაილი", { adjectives: ["დიდი"] }).form("inside"); // "დიდ ფაილში"
+new KartuliNoun("ნოემბერი").form("genitive");                  // "ნოემბრის"
+kartuliCounted(5, new KartuliNoun("ფაილი"), "inside", { numbers: "words" }); // "ხუთ ფაილში"
 ```
 
 Names follow the Swift 1.0 API: a Swift member on `String` becomes a function that takes the text first
@@ -57,8 +64,9 @@ options object.
 | `kartulikit/translit` | `KartuliTranslit` | ✅ |
 | `kartulikit/numbers` | `KartuliNumbers` | ✅ |
 | `kartulikit/format`, `kartulikit/dates` | `KartuliFormat`, `KartuliDates` | ✅ |
-| `kartulikit/search`, `kartulikit/typography` | `KartuliSearch`, `KartuliTypography` | next |
-| `kartulikit/grammar` | `KartuliGrammar` | planned |
+| `kartulikit/typography` | `KartuliTypography` | ✅ |
+| `kartulikit/search` | `KartuliSearch` | next |
+| `kartulikit/grammar` | `KartuliGrammar` | ✅ |
 
 `kartuli-lint` stays Swift-only.
 
