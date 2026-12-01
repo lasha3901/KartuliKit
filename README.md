@@ -77,7 +77,7 @@ dependencies {
 | Typography | „Quotes“, word count | ✓ | ✓ | ✓ |
 | SwiftUI | `KartuliText`, `.kartuliUppercasing(_:)` | ✓ | | |
 | Lint | `kartuli-lint` CLI and Xcode / SwiftPM plugins for `.xcstrings` / `.strings` | ✓ | | |
-| Dictionary (after 1.0, optional) | Chat-style Latin → Georgian with a ~200k word list: `kudi` → ქუდი, `gamarjoba` → გამარჯობა | ✓ | | |
+| Dictionary (after 1.0, optional) | Latin → Georgian with a ~200k word list: `kudi` → ქუდი, `gamarjoba` → გამარჯობა | ✓ | | |
 
 Swift modules are named `KartuliCore`, `KartuliCasing` ...; npm subpaths `kartulikit/core`, `kartulikit/casing` ...;
 Kotlin packages `com.lashasoft.kartulikit.core`, `com.lashasoft.kartulikit.casing` ...

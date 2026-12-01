@@ -66,7 +66,7 @@ let package = Package(
         .target(name: "KartuliGrammar", dependencies: ["KartuliNumbers"], path: "swift/Sources/KartuliGrammar"),
 
         // Optional word list (~200k forms, ~6 MB resource): informal Latin → Georgian (kudi → ქუდი).
-        // არასავალდებულო სიტყვების სია (~200 ათასი ფორმა, ~6 MB): ჩატის ლათინური → ქართული (kudi → ქუდი).
+        // არასავალდებულო სიტყვების სია (~200 ათასი ფორმა, ~6 MB): ლათინურიდან ქართულად (kudi → ქუდი).
         .target(
             name: "KartuliDictionary", path: "swift/Sources/KartuliDictionary",
             resources: [.copy("Resources/words.tsv")]

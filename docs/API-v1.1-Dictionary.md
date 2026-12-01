@@ -1,15 +1,15 @@
-# KartuliDictionary: informal Latin → Georgian (after 1.0) / ჩატის ლათინური → ქართული (1.0-ის შემდეგ)
+# KartuliDictionary: informal Latin → Georgian (after 1.0) / ლათინურიდან ქართულად (1.0-ის შემდეგ)
 
 Status: **confirmed** (D1-D5, Lasha 2026-12-01). Swift done; npm and Kotlin next. Not part of 1.0; 1.0 behavior does not change.
 სტატუსი: **დადასტურებულია** (D1-D5). Swift მზადაა; შემდეგ npm და Kotlin. 1.0-ში არ შედის; 1.0-ის ქცევა არ იცვლება.
 
 ## Problem / პრობლემა
 
-Chat-style Latin („gamarjoba, rogor xar?“) cannot be turned into Georgian letter by letter, because
+Georgian typed in Latin letters („gamarjoba, rogor xar?“) cannot be turned into Georgian letter by letter, because
 `kudi` can be ქუდი or კუდი, `chiti` ჩიტი or ჩითი (see API-v0.1 §3.3, T6). We need a word list with
 frequencies.
 
-ჩატის ლათინურს ასო-ასო ვერ გადავიყვანთ, რადგან `kudi` შეიძლება იყოს ქუდიც და კუდიც. საჭიროა სიტყვების
+ლათინური ასოებით აკრეფილ ქართულს ასო-ასო ვერ გადავიყვანთ, რადგან `kudi` შეიძლება იყოს ქუდიც და კუდიც. საჭიროა სიტყვების
 სია სიხშირეებით.
 
 ## Data / მონაცემები (approved by Lasha 2026-12-01)

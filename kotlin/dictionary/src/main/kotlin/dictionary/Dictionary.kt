@@ -1,5 +1,5 @@
-// kartulikit-dictionary: chat-style Latin → Georgian with a word list (Swift: KartuliDictionary).
-// kartulikit-dictionary: ჩატის ლათინური → ქართული სიტყვების სიით (Swift: KartuliDictionary).
+// kartulikit-dictionary: Latin → Georgian with a word list (Swift: KartuliDictionary).
+// kartulikit-dictionary: ლათინურიდან ქართულად სიტყვების სიით (Swift: KartuliDictionary).
 //
 // Rules D1-D5 (Lasha, 2026-12-01), see docs/API-v1.1-Dictionary.md. Data credits: META-INF/NOTICE.
 // წესები D1-D5 (ლაშა, 2026-12-01), იხ. docs/API-v1.1-Dictionary.md. მონაცემების ავტორები: META-INF/NOTICE.
@@ -81,11 +81,11 @@ public class KartuliWordList(tsv: String) {
 }
 
 /**
- * Turns chat-style Latin into Georgian: each Latin word becomes the most frequent Georgian word whose letters fit;
+ * Turns Georgian typed in Latin letters into Georgian script: each Latin word becomes the most frequent Georgian word whose letters fit;
  * a word not in the list is converted letter by letter (t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ). A Latin word with a
  * digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin.
  *
- * ჩატის ლათინურს გადაიყვანს ქართულად: თითოეული სიტყვა ხდება ყველაზე ხშირი შესაფერისი ქართული სიტყვა; სიაში არმყოფი
+ * ლათინური ასოებით აკრეფილ ქართულს გადაიყვანს ქართულ ასოებზე: თითოეული სიტყვა ხდება ყველაზე ხშირი შესაფერისი ქართული სიტყვა; სიაში არმყოფი
  * ასო-ასო გადადის. სიტყვა ციფრით ან დიდი ასოთი პირველის შემდეგ ლათინურად რჩება.
  *
  * ```kotlin

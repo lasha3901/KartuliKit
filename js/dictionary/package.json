@@ -1,7 +1,7 @@
 {
   "name": "kartulikit-dictionary",
   "version": "0.1.0",
-  "description": "Chat-style Latin → Georgian with a word list of ~200k forms and frequencies (kudi → ქუდი, gamarjoba → გამარჯობა). Optional companion of the kartulikit package.",
+  "description": "Latin → Georgian with a word list of ~200k forms and frequencies (kudi → ქუდი, gamarjoba → გამარჯობა). Optional companion of the kartulikit package.",
   "keywords": [
     "georgian",
     "kartuli",

@@ -1,5 +1,5 @@
-// kartulikit-dictionary for Kotlin: chat-style Latin → Georgian with a word list (separate artifact, D4).
-// kartulikit-dictionary Kotlin-ისთვის: ჩატის ლათინური → ქართული სიტყვების სიით (ცალკე artifact, D4).
+// kartulikit-dictionary for Kotlin: Latin → Georgian with a word list (separate artifact, D4).
+// kartulikit-dictionary Kotlin-ისთვის: ლათინურიდან ქართულად სიტყვების სიით (ცალკე artifact, D4).
 
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
@@ -50,7 +50,7 @@ mavenPublishing {
     pom {
         name.set("KartuliKit Dictionary")
         description.set(
-            "Chat-style Latin → Georgian with a word list of ~200k forms and frequencies (kudi → ქუდი). " +
+            "Latin → Georgian with a word list of ~200k forms and frequencies (kudi → ქუდი). " +
                 "Optional companion of com.lashasoft:kartulikit. Word list: Hunspell ka (MIT; Crúbadán CC BY 4.0) " +
                 "and Irakli's frequency list (MIT), see META-INF/NOTICE.",
         )
