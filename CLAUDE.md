@@ -25,6 +25,9 @@ Open-source Swift package for Georgian language support, by Lasha Gogsadze (Lash
   Swift/Apple type (String, Int, Character, Unicode.Scalar, Date, Sequence, View, EnvironmentValues) starts with
   `kartuli`, except the Bool checks `isGeorgianLetter`, `containsGeorgian`, `containsMtavruli`. Members of our own
   types have no prefix (`KartuliMoney.words()`). Helpers only other modules need are `package`, not `public`.
+- TypeScript port (`js/`): same names as Swift 1.0 (Lasha 2026-12-01): a member on String/Int becomes a function
+  taking the value first (`kartuliRomanized("თბილისი")`), argument labels become an options object; ESM, zero
+  runtime deps, Node 18+ and browsers; one subpath export per module (`kartulikit/core`).
 - Comments and DocC comments are **bilingual**: English line, then Georgian line.
 - License Apache-2.0. Experimental until 1.0.
 
@@ -36,6 +39,8 @@ swift test
 swift test --filter KartuliNumbersTests
 # After changing rules/data/*.json (never edit SharedRules.generated.swift by hand):
 swift run --package-path Tools/RulesGenerator rules-generator
+# TypeScript port (npm package `kartulikit`, folder js/):
+cd js && npm install && npm test        # npm run generate after changing rules/data/*.json
 # Linux check without a local toolchain:
 docker run --rm -v "$PWD":/w -w /w swift:6.0-noble swift test
 ```
@@ -62,6 +67,7 @@ Plugins/KartuliLintCommand `swift package kartuli-lint` (v0.3)
 Examples/LintPluginSample sample package that CI builds to check the plugin
 rules/                    shared JSON: data/<module>/*.json tables, tests/<module>/*.json cases (see rules/README.md)
 Tests/KartuliTestSupport  loads rules/ JSON for Swift tests (Foundation, tests only)
+js/                       TypeScript port (npm `kartulikit`): src/<module>/, test/ reads rules/tests, scripts/generate-rules.mjs
 Tools/RulesGenerator      generates Sources/*/SharedRules.generated.swift from rules/data (CI: --check)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps

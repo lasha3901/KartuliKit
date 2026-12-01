@@ -2,6 +2,10 @@
 
 ## Unreleased (0.4.0)
 
+### TypeScript port (start) / TypeScript ვერსია (დასაწყისი)
+
+- `js/`: the npm package `kartulikit` (not published yet) with `kartulikit/core` and `kartulikit/casing`, built from the same `rules/data` and passing the same `rules/tests` cases. Names match the Swift API. / npm პაკეტი `kartulikit` (ჯერ გამოუქვეყნებელი), იგივე წესები და ტესტები.
+
 ### Breaking: 1.0 API review / 1.0-ის API-ს გადახედვა
 
 Names are now consistent before 1.0: public types start with `Kartuli`, members on Swift/Apple types start with `kartuli`.

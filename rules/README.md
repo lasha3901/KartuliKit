@@ -118,3 +118,13 @@ JSON-ში კომენტარი არ იწერება, ამი�
   `Swift table = shared JSON` ტესტები `rules/data/**`-საც კითხულობს და გენერირებულ ცხრილებს ამოწმებს.
 - Swift-only checks (types, default values, properties over all letters) stay in Swift tests.
   მხოლოდ Swift-ის შემოწმებები (ტიპები, ნაგულისხმევი მნიშვნელობები, ყველა ასოზე შემოწმება) Swift-ში რჩება.
+
+## How TypeScript uses them / როგორ იყენებს TypeScript
+
+- `js/scripts/generate-rules.mjs` writes `js/src/<module>/rules.generated.ts` from `rules/data/<module>/*.json`
+  for every module that already has a folder in `js/src` (`cd js && npm run generate`; CI runs `check-generated`).
+  `js/scripts/generate-rules.mjs` წერს `js/src/<module>/rules.generated.ts`-ს იმ მოდულებისთვის, რომლებსაც
+  `js/src`-ში საქაღალდე აქვს (`cd js && npm run generate`; CI უშვებს `check-generated`-ს).
+- TypeScript tests (`js/test/*.test.ts`) read `rules/tests/<module>/*.json`, and fail if a case file of a ported module
+  is not used. / TypeScript-ის ტესტები `rules/tests`-ს კითხულობს და ჩავარდება, თუ გადმოტანილი მოდულის რომელიმე
+  ფაილი არ არის გამოყენებული.

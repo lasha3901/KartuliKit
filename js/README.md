@@ -1,0 +1,70 @@
+# kartulikit (TypeScript / JavaScript)
+
+**Georgian language support for the web and Node.js.** The TypeScript port of the
+[KartuliKit](https://github.com/lasha3901/KartuliKit) Swift package: same rules, same names, same tests.
+
+**ქართული ენის მხარდაჭერა ვებისა და Node.js-ისთვის.** [ქართული სექცია ↓](#ქართულად)
+
+> [!WARNING]
+> **Work in progress, not on npm yet.** Modules are being ported one by one.
+>
+> **მუშავდება, npm-ზე ჯერ არ არის.** მოდულები სათითაოდ გადმოდის.
+
+- TypeScript types included, ESM, **zero dependencies**
+- Browsers and Node.js 18+
+- Import only the module you need: `kartulikit/core`, `kartulikit/casing` ...
+- Every language rule passes the shared test cases in [`rules/tests`](../rules/tests), like the Swift package
+- Apache-2.0
+
+## Usage
+
+```ts
+import { kartuliConverted, kartuliNormalized, containsGeorgian } from "kartulikit/core";
+import { kartuliUppercased } from "kartulikit/casing";
+
+kartuliConverted("ᲗᲑᲘᲚᲘᲡᲘ", "mkhedruli");                     // "თბილისი"
+kartuliNormalized("ᲗᲑᲘᲚᲘ​ᲡᲘ");                            // "თბილისი"
+containsGeorgian("iPhone-ის ეკრანი");                          // true
+kartuliUppercased("Save შენახვა");                             // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
+kartuliUppercased("iPhone-ის ეკრანი", { georgian: "preserve" }); // "IPHONE-ის ეკრანი"
+```
+
+Names follow the Swift 1.0 API: a Swift member on `String` becomes a function that takes the text first
+(`"თბილისი".kartuliRomanized()` → `kartuliRomanized("თბილისი")`), and Swift argument labels become an
+options object.
+
+## Modules
+
+| Import | Swift module | Status |
+|---|---|---|
+| `kartulikit/core` | `KartuliCore` | ✅ |
+| `kartulikit/casing` | `KartuliCasing` (without SwiftUI) | ✅ |
+| `kartulikit/translit` | `KartuliTranslit` | next |
+| `kartulikit/numbers` | `KartuliNumbers` | planned |
+| `kartulikit/format`, `kartulikit/dates` | `KartuliFormat`, `KartuliDates` | planned |
+| `kartulikit/search`, `kartulikit/typography` | `KartuliSearch`, `KartuliTypography` | planned |
+| `kartulikit/grammar` | `KartuliGrammar` | planned |
+
+`kartuli-lint` stays Swift-only.
+
+## Development
+
+```sh
+cd js
+npm install
+npm test               # type check + shared cases from rules/tests
+npm run generate       # after changing rules/data/*.json (never edit rules.generated.ts by hand)
+npm run build          # dist/
+```
+
+## ქართულად
+
+KartuliKit-ის TypeScript ვერსია ვებისა და Node.js-ისთვის. წესები, სახელები და ტესტები იგივეა, რაც Swift-ში:
+ორივე ვერსია ერთსა და იმავე [`rules/`](../rules) JSON-ს იყენებს.
+
+- TypeScript ტიპები, ESM, **dependency-ების გარეშე**
+- ბრაუზერები და Node.js 18+
+- შემოიტანე მხოლოდ საჭირო მოდული: `kartulikit/core`, `kartulikit/casing` ...
+- სახელები Swift 1.0-ის მსგავსია: `"თბილისი".kartuliRomanized()` → `kartuliRomanized("თბილისი")`
+
+წესები მხოლოდ `rules/data/*.json`-ში იცვლება; მერე `npm run generate` (`rules.generated.ts` ხელით არ იცვლება).
