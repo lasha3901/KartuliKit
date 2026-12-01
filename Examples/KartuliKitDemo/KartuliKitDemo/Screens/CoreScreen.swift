@@ -21,7 +21,7 @@ struct CoreScreen: View {
                 ResultRow("kartuliScripts", scripts)
                 ResultRow("dominantKartuliScript", text.dominantKartuliScript?.rawValue)
                 ResultRow("containsGeorgian", String(text.containsGeorgian))
-                ResultRow("mixedScriptWords", text.mixedScriptWords.map(String.init).joined(separator: ", "))
+                ResultRow("kartuliMixedScriptWords", text.kartuliMixedScriptWords.map(String.init).joined(separator: ", "))
             }
             DemoSection("გადაყვანა") {
                 ResultRow("mkhedruliToMtavruli()", text.mkhedruliToMtavruli())

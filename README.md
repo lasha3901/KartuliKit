@@ -65,7 +65,7 @@ import KartuliCasing
 // SwiftUI: keep Mkhedruli where the system uppercases labels (List section headers, buttons)
 KartuliText("შენახვა Save")
     .textCase(.uppercase)
-    .georgianUppercasing(.preserve)                      // "შენახვა SAVE"
+    .kartuliUppercasing(.preserve)                      // "შენახვა SAVE"
 ```
 
 ### Romanization: National System (2002)
@@ -73,16 +73,16 @@ KartuliText("შენახვა Save")
 ```swift
 import KartuliTranslit
 
-"თბილისი".romanized()                                    // "tbilisi"
-"წყალტუბო".romanized()                                   // "tsqaltubo"
-"წყალტუბო".romanized(.nationalWithApostrophes)           // "ts'q'alt'ubo"
+"თბილისი".kartuliRomanized()                                    // "tbilisi"
+"წყალტუბო".kartuliRomanized()                                   // "tsqaltubo"
+"წყალტუბო".kartuliRomanized(.nationalWithApostrophes)           // "ts'q'alt'ubo"
 ```
 
 ### Wrong keyboard layout
 
 ```swift
-"gamarjoba".convertingKeyboardLayout(.latinToGeorgian)  // "გამარჯობა"
-"ჰელლო".convertingKeyboardLayout(.georgianToLatin)      // "hello"
+"gamarjoba".kartuliKeyboardLayoutFixed(.latinToGeorgian)  // "გამარჯობა"
+"ჰელლო".kartuliKeyboardLayoutFixed(.georgianToLatin)      // "hello"
 ```
 
 ### Numbers
@@ -95,7 +95,7 @@ import KartuliNumbers
 21.kartuliOrdinalWords                                   // "ოცდამეერთე"
 21.kartuliOrdinalShort                                   // "21-ე"
 KartuliMoney(5, 30, .lari).words()                       // "ხუთი ლარი და ოცდაათი თეთრი"
-2026.georgianAlphabeticNumeral()                         // "ცკვ"
+2026.kartuliAlphabeticNumeral()                         // "ცკვ"
 ```
 
 ### Dates
@@ -158,7 +158,7 @@ See [docs/API-v0.2-Lint.md](docs/API-v0.2-Lint.md).
 import KartuliCore
 
 "Hello გამარჯობა".kartuliScripts                         // [.latin, .mkhedruli]
-"თბილისი და ქუთaისი".mixedScriptWords                    // ["ქუთaისი"]  (Latin "a")
+"თბილისი და ქუთaისი".kartuliMixedScriptWords                    // ["ქუთaისი"]  (Latin "a")
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliNormalized()                            // "თბილისი"
 ```
 
@@ -208,7 +208,7 @@ Swift-ის დეველოპერებისთვის. ის ერ�
 - `"შენახვა".uppercased()` აბრუნებს `"ᲨᲔᲜᲐᲮᲕᲐ"`-ს (მთავრული). მთავრული მთლიან სიტყვას ან ფრაზას გამოკვეთს.
   `kartuliUppercased(georgian: .preserve)` მხედრულს უცვლელად ტოვებს იქ, სადაც შრიფტს მთავრული არ აქვს
   ან სისტემა წარწერას თავად ადიდებს.
-- რომანიზაცია ეროვნული სისტემით (2002): `"თბილისი".romanized()` → `"tbilisi"`.
+- რომანიზაცია ეროვნული სისტემით (2002): `"თბილისი".kartuliRomanized()` → `"tbilisi"`.
 - ინგლისურ განლაგებაზე აკრეფილი ქართული: `"gamarjoba"` → `"გამარჯობა"`.
 
 ### პრინციპები

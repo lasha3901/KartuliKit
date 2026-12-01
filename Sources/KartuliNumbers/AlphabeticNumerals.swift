@@ -35,11 +35,11 @@ extension BinaryInteger {
     /// რიცხვი ქართული ანბანური რიცხვებით, 1...10 000-ისთვის, სხვა შემთხვევაში `nil`.
     ///
     /// ```swift
-    /// 2026.georgianAlphabeticNumeral()               // "ცკვ"
-    /// 2026.georgianAlphabeticNumeral(.asomtavruli)   // "ႺႩႥ"
-    /// 10000.georgianAlphabeticNumeral()              // "ჵ"
+    /// 2026.kartuliAlphabeticNumeral()               // "ცკვ"
+    /// 2026.kartuliAlphabeticNumeral(.asomtavruli)   // "ႺႩႥ"
+    /// 10000.kartuliAlphabeticNumeral()              // "ჵ"
     /// ```
-    public func georgianAlphabeticNumeral(_ script: KartuliAlphabeticNumeralScript = .mkhedruli) -> String? {
+    public func kartuliAlphabeticNumeral(_ script: KartuliAlphabeticNumeralScript = .mkhedruli) -> String? {
         guard let n = Int(exactly: self), (1...10_000).contains(n) else { return nil }
         let text = AlphabeticNumerals.mkhedruli(n)
         switch script {

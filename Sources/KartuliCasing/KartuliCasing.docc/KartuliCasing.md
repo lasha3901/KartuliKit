@@ -30,7 +30,7 @@ import KartuliCasing
 ```swift
 KartuliText("შენახვა Save")
     .textCase(.uppercase)
-    .georgianUppercasing(.preserve)   // "შენახვა SAVE"
+    .kartuliUppercasing(.preserve)   // "შენახვა SAVE"
 ```
 
 ## Topics

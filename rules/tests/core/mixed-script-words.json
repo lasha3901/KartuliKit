@@ -1,5 +1,5 @@
 {
-  "function": "mixedScriptWords",
+  "function": "kartuliMixedScriptWords",
   "description": {
     "en": "Words of input that mix Georgian with another script (for example a Latin look-alike letter). A brand with a Georgian ending is reported too: the caller decides.",
     "ka": "input-ის სიტყვები, რომლებშიც ქართული სხვა დამწერლობასთანაა შერეული (მაგ. ლათინური მსგავსი ასო). ბრენდი ქართული დაბოლოებით ასევე ჩანს: გადაწყვეტს გამომძახებელი."

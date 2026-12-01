@@ -16,7 +16,7 @@ enum SearchKeys {
     /// The key of one text word. / ტექსტის ერთი სიტყვის გასაღები.
     static func textKey(_ word: some StringProtocol) -> String {
         word.kartuliNormalized([.mtavruliToMkhedruli, .khutsuriToMkhedruli, .removeInvisibles])
-            .romanized(.national)
+            .kartuliRomanized(.national)
             .lowercased()
     }
 

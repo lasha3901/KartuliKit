@@ -21,7 +21,10 @@ Open-source Swift package for Georgian language support, by Lasha Gogsadze (Lash
   SwiftUI only behind `#if canImport(SwiftUI)`.
 - One target + one library product per module. Tests: one test target per module, `import Testing`.
 - Public API: extensions on `StringProtocol` / `BinaryInteger`, all types `Sendable`.
-  `kartuli` prefix only where a name could clash with Foundation/SwiftUI.
+  Naming (1.0 API review, Lasha 2026-11-30): every public type starts with `Kartuli`; every member we add to a
+  Swift/Apple type (String, Int, Character, Unicode.Scalar, Date, Sequence, View, EnvironmentValues) starts with
+  `kartuli`, except the Bool checks `isGeorgianLetter`, `containsGeorgian`, `containsMtavruli`. Members of our own
+  types have no prefix (`KartuliMoney.words()`). Helpers only other modules need are `package`, not `public`.
 - Comments and DocC comments are **bilingual**: English line, then Georgian line.
 - License Apache-2.0. Experimental until 1.0.
 
@@ -44,11 +47,11 @@ broken links; Linux Swift 6.0 and 6.1). GitHub: `lasha3901/KartuliKit`. PRs via 
 
 ```
 Sources/KartuliCore       scripts, mixed-script words, Mtavruli/Khutsuri conversion, normalization
-Sources/KartuliCasing     kartuliUppercased(georgian:), SwiftUI KartuliText + .georgianUppercasing(_:)
+Sources/KartuliCasing     kartuliUppercased(georgian:), SwiftUI KartuliText + .kartuliUppercasing(_:)
 Sources/KartuliTranslit   National romanization 2002, Georgian QWERTY layout fix
-Sources/KartuliNumbers    words (vigesimal), ordinals, Money, alphabetic numerals
+Sources/KartuliNumbers    words (vigesimal), ordinals, KartuliMoney, alphabetic numerals
 Sources/KartuliSearch     search keys, keyboard-layout queries, prefix + typos, ranking (v0.2)
-Sources/KartuliTypography quotes „…“, word count, TypographyIssue (v0.2)
+Sources/KartuliTypography quotes „…“, word count, KartuliTypographyIssue (v0.2)
 Sources/KartuliDates      month/weekday forms, long date, 24h time, relative time, durations (v0.3)
 Sources/KartuliFormat     prices „1 234.50 ₾“, KartuliPhoneNumber (v0.3)
 Sources/KartuliGrammar    KartuliNoun cases/postpositions, plural, kartuliCounted, kartuliAttached (v0.4)

@@ -61,9 +61,9 @@ extension StringProtocol {
     /// სიმბოლოები, რომლებსაც განლაგებაში კლავიში არ აქვს (ციფრები, პუნქტუაცია, ჰარი), უცვლელია.
     ///
     /// ```swift
-    /// "gamarjoba".convertingKeyboardLayout(.latinToGeorgian)  // "გამარჯობა"
-    /// "Tbilisi".convertingKeyboardLayout(.latinToGeorgian)    // "თბილისი"
-    /// "ჰელლო".convertingKeyboardLayout(.georgianToLatin)      // "hello"
+    /// "gamarjoba".kartuliKeyboardLayoutFixed(.latinToGeorgian)  // "გამარჯობა"
+    /// "Tbilisi".kartuliKeyboardLayoutFixed(.latinToGeorgian)    // "თბილისი"
+    /// "ჰელლო".kartuliKeyboardLayoutFixed(.georgianToLatin)      // "hello"
     /// ```
     ///
     /// This is a key-by-key mapping, not transliteration: `chemi` becomes `ცჰემი`.
@@ -71,7 +71,7 @@ extension StringProtocol {
     ///
     /// ეს კლავიშ-კლავიშ გადაყვანაა და არა ტრანსლიტერაცია: `chemi` ხდება `ცჰემი`.
     /// არაფორმალური ლათინურისთვის იხილე დაგეგმილი `InformalTransliteration`.
-    public func convertingKeyboardLayout(
+    public func kartuliKeyboardLayoutFixed(
         _ conversion: KartuliLayoutConversion
     ) -> String {
         let layout = KeyboardLayout.georgianQWERTY

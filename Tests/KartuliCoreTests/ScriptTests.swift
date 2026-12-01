@@ -34,8 +34,8 @@ struct ScriptTests {
     }
 
     @Test("Mixed-script words / შერეული სიტყვები", arguments: SharedRules.cases("core/mixed-script-words"))
-    func mixedScriptWords(_ example: SharedCase) throws {
-        let words = try #require(example.input.string).mixedScriptWords.map(String.init)
+    func kartuliMixedScriptWords(_ example: SharedCase) throws {
+        let words = try #require(example.input.string).kartuliMixedScriptWords.map(String.init)
         #expect(words == example.expected.array?.compactMap(\.string))
     }
 

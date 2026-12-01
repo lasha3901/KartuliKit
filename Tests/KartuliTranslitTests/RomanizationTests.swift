@@ -19,7 +19,7 @@ struct RomanizationTests {
         default: .none
         }
         let input = try #require(example.input.string)
-        #expect(input.romanized(KartuliRomanization(ejectiveMark: mark)) == example.expected.string)
+        #expect(input.kartuliRomanized(KartuliRomanization(ejectiveMark: mark)) == example.expected.string)
     }
 
     @Test("Swift table = shared JSON table / Swift-ის ცხრილი = საერთო JSON ცხრილი")
@@ -42,7 +42,7 @@ struct RomanizationTests {
 
     @Test("Default is without apostrophes / ნაგულისხმევი აპოსტროფების გარეშეა")
     func defaultHasNoApostrophes() {
-        #expect("წყალტუბო".romanized() == "tsqaltubo")
+        #expect("წყალტუბო".kartuliRomanized() == "tsqaltubo")
         #expect(KartuliRomanization() == .national)
     }
 
@@ -52,9 +52,9 @@ struct RomanizationTests {
         let scalars: [Unicode.Scalar] = values.compactMap { Unicode.Scalar($0) }
         let all: String = scalars.map { String($0) }.joined()
         for romanization in [KartuliRomanization.national, .nationalWithApostrophes] {
-            #expect(all.romanized(romanization).containsGeorgian == false)
-            #expect(all.mkhedruliToMtavruli().romanized(romanization).containsGeorgian == false)
-            #expect(all.mkhedruliToAsomtavruli().romanized(romanization).containsGeorgian == false)
+            #expect(all.kartuliRomanized(romanization).containsGeorgian == false)
+            #expect(all.mkhedruliToMtavruli().kartuliRomanized(romanization).containsGeorgian == false)
+            #expect(all.mkhedruliToAsomtavruli().kartuliRomanized(romanization).containsGeorgian == false)
         }
     }
 }

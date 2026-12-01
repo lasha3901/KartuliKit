@@ -101,7 +101,7 @@ struct AlphabeticNumeralTests {
     func shared(_ example: SharedCase) throws {
         let n = try #require(example.input.int)
         let script: KartuliAlphabeticNumeralScript = example.options["script"]?.string == "asomtavruli" ? .asomtavruli : .mkhedruli
-        #expect(n.georgianAlphabeticNumeral(script) == example.expected.string)
+        #expect(n.kartuliAlphabeticNumeral(script) == example.expected.string)
     }
 
     @Test("Swift table = shared JSON table / Swift-ის ცხრილი = საერთო JSON ცხრილი")

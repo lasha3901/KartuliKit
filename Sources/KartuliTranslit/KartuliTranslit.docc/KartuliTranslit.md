@@ -17,12 +17,12 @@ KartuliKit ნაგულისხმევად მკვეთრები�
 ```swift
 import KartuliTranslit
 
-"თბილისი".romanized()                          // "tbilisi"
-"წყალტუბო".romanized()                         // "tsqaltubo"
-"წყალტუბო".romanized(.nationalWithApostrophes) // "ts'q'alt'ubo"
-"ᲗᲑᲘᲚᲘᲡᲘ".romanized()                          // "TBILISI"
+"თბილისი".kartuliRomanized()                          // "tbilisi"
+"წყალტუბო".kartuliRomanized()                         // "tsqaltubo"
+"წყალტუბო".kartuliRomanized(.nationalWithApostrophes) // "ts'q'alt'ubo"
+"ᲗᲑᲘᲚᲘᲡᲘ".kartuliRomanized()                          // "TBILISI"
 
-"gamarjoba".convertingKeyboardLayout(.latinToGeorgian)  // "გამარჯობა"
+"gamarjoba".kartuliKeyboardLayoutFixed(.latinToGeorgian)  // "გამარჯობა"
 ```
 
 ## Topics

@@ -23,7 +23,7 @@ struct CasingScreen: View {
                 ResultRow("containsMtavruli", String(text.containsMtavruli))
             }
             DemoSection("SwiftUI") {
-                Toggle(".georgianUppercasing(.preserve)", isOn: $preserve)
+                Toggle(".kartuliUppercasing(.preserve)", isOn: $preserve)
                     .font(.callout.monospaced())
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Text + .textCase(.uppercase)")
@@ -37,7 +37,7 @@ struct CasingScreen: View {
                         .foregroundStyle(.secondary)
                     KartuliText(verbatim: text).textCase(.uppercase)
                 }
-                .georgianUppercasing(mode)
+                .kartuliUppercasing(mode)
             }
         }
         .demoForm()

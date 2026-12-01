@@ -19,7 +19,7 @@ import KartuliNumbers
 21.kartuliOrdinalWords              // "ოცდამეერთე"
 21.kartuliOrdinalShort              // "21-ე"
 KartuliMoney(5, 30, .lari).words()  // "ხუთი ლარი და ოცდაათი თეთრი"
-2026.georgianAlphabeticNumeral()    // "ცკვ"
+2026.kartuliAlphabeticNumeral()    // "ცკვ"
 ```
 
 ## Topics

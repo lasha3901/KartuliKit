@@ -11,9 +11,9 @@
 
 import KartuliCore
 
-/// Settings for ``Swift/StringProtocol/romanized(_:)``.
+/// Settings for ``Swift/StringProtocol/kartuliRomanized(_:)``.
 ///
-/// ``Swift/StringProtocol/romanized(_:)``-ის პარამეტრები.
+/// ``Swift/StringProtocol/kartuliRomanized(_:)``-ის პარამეტრები.
 public struct KartuliRomanization: Sendable, Hashable {
     /// How ejective consonants (კ პ ტ ყ წ ჭ) are marked.
     /// როგორ აღინიშნება მკვეთრი თანხმოვნები (კ პ ტ ყ წ ჭ).
@@ -72,17 +72,17 @@ extension StringProtocol {
     /// ქართულ ტექსტს ეროვნული სისტემით (2002) არომანიზებს. არაქართული ტექსტი უცვლელია.
     ///
     /// ```swift
-    /// "თბილისი".romanized()                          // "tbilisi"
-    /// "წყალტუბო".romanized()                         // "tsqaltubo"
-    /// "წყალტუბო".romanized(.nationalWithApostrophes)  // "ts'q'alt'ubo"
-    /// "ᲗᲑᲘᲚᲘᲡᲘ".romanized()                          // "TBILISI"
+    /// "თბილისი".kartuliRomanized()                          // "tbilisi"
+    /// "წყალტუბო".kartuliRomanized()                         // "tsqaltubo"
+    /// "წყალტუბო".kartuliRomanized(.nationalWithApostrophes)  // "ts'q'alt'ubo"
+    /// "ᲗᲑᲘᲚᲘᲡᲘ".kartuliRomanized()                          // "TBILISI"
     /// ```
     ///
     /// Mkhedruli has no case, so the result is lowercase. Mtavruli becomes uppercase Latin
     /// (Mtavruli is used for whole words, never for a first letter only).
     /// მხედრულს რეგისტრი არ აქვს, ამიტომ შედეგი lowercase-ია. მთავრული ხდება uppercase ლათინური
     /// (მთავრულით მთლიანი სიტყვა იწერება და არასდროს მხოლოდ პირველი ასო).
-    public func romanized(_ romanization: KartuliRomanization = .national) -> String {
+    public func kartuliRomanized(_ romanization: KartuliRomanization = .national) -> String {
         var result = ""
         result.reserveCapacity(unicodeScalars.underestimatedCount * 2)
         for scalar in unicodeScalars {

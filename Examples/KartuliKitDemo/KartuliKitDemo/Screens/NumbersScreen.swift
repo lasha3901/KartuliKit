@@ -25,8 +25,8 @@ struct NumbersScreen: View {
                     ResultRow("kartuliWords", number.kartuliWords)
                     ResultRow("kartuliOrdinalWords", number.kartuliOrdinalWords)
                     ResultRow("kartuliOrdinalShort", number.kartuliOrdinalShort)
-                    ResultRow("georgianAlphabeticNumeral()", number.georgianAlphabeticNumeral())
-                    ResultRow("georgianAlphabeticNumeral(.asomtavruli)", number.georgianAlphabeticNumeral(.asomtavruli))
+                    ResultRow("kartuliAlphabeticNumeral()", number.kartuliAlphabeticNumeral())
+                    ResultRow("kartuliAlphabeticNumeral(.asomtavruli)", number.kartuliAlphabeticNumeral(.asomtavruli))
                 } else {
                     Text("შეიყვანე მთელი რიცხვი").foregroundStyle(.secondary)
                 }

@@ -12,17 +12,17 @@ struct TranslitScreen: View {
         Form {
             DemoSection("რომანიზაცია") {
                 InputField(title: "ქართული ტექსტი", text: $georgian)
-                ResultRow("romanized()", georgian.romanized())
-                ResultRow("romanized(.nationalWithApostrophes)", georgian.romanized(.nationalWithApostrophes))
+                ResultRow("kartuliRomanized()", georgian.kartuliRomanized())
+                ResultRow("kartuliRomanized(.nationalWithApostrophes)", georgian.kartuliRomanized(.nationalWithApostrophes))
                 ResultRow(
-                    "romanized(KartuliRomanization(ejectiveMark: .typographicApostrophe))",
-                    georgian.romanized(KartuliRomanization(ejectiveMark: .typographicApostrophe))
+                    "kartuliRomanized(KartuliRomanization(ejectiveMark: .typographicApostrophe))",
+                    georgian.kartuliRomanized(KartuliRomanization(ejectiveMark: .typographicApostrophe))
                 )
             }
             DemoSection("კლავიატურის განლაგება") {
                 InputField(title: "აკრეფილი ტექსტი", text: $typed)
-                ResultRow("convertingKeyboardLayout(.latinToGeorgian)", typed.convertingKeyboardLayout(.latinToGeorgian))
-                ResultRow("convertingKeyboardLayout(.georgianToLatin)", typed.convertingKeyboardLayout(.georgianToLatin))
+                ResultRow("kartuliKeyboardLayoutFixed(.latinToGeorgian)", typed.kartuliKeyboardLayoutFixed(.latinToGeorgian))
+                ResultRow("kartuliKeyboardLayoutFixed(.georgianToLatin)", typed.kartuliKeyboardLayoutFixed(.georgianToLatin))
             }
         }
         .demoForm()

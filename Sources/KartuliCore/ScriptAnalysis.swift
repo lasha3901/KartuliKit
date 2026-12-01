@@ -43,12 +43,12 @@ extension StringProtocol {
     /// ჩვეულებრივ ეს შეცდომაა, მაგალითად ლათინური `o` ქართულ სიტყვაში.
     ///
     /// ```swift
-    /// "თბილისი და ქუთaისი".mixedScriptWords  // ["ქუთaისი"]
+    /// "თბილისი და ქუთaისი".kartuliMixedScriptWords  // ["ქუთaისი"]
     /// ```
     ///
     /// Words are split on anything that is not a letter, digit, hyphen or apostrophe.
     /// სიტყვები იყოფა ყველაფერზე, რაც ასო, ციფრი, დეფისი ან აპოსტროფი არ არის.
-    public var mixedScriptWords: [SubSequence] {
+    public var kartuliMixedScriptWords: [SubSequence] {
         split { !($0.isLetter || $0.isNumber || $0 == "-" || $0 == "'") }
             .filter { word in
                 let scripts = word.kartuliScripts
