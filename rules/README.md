@@ -48,7 +48,7 @@ rules/
 | `data/grammar/adjectives.json` | `NounTables.adjectiveForms` |
 | `data/grammar/noun-stems.json` | `NounTables.formEndings`, `pluralMarker`, `droppedFinalVowels`, `minimumStemLength` |
 | `tests/grammar/noun-form.json`, `plural.json` | `KartuliNoun.form(_:)`, `plural` |
-| `tests/grammar/counted.json` | `kartuliCounted(_:_:inWords:)` |
+| `tests/grammar/counted.json` | `kartuliCounted(_:_:numbers:)` |
 | `tests/grammar/attached.json`, `adjective.json` | `kartuliAttached(_:)`, `kartuliAdjective(_:)` |
 | `tests/grammar/noun-stems.json` | `kartuliNounStems` |
 | `data/search/query-letters.json` | `SearchKeys.digraphs`, `singles`, `maxVariants` |

@@ -4,14 +4,6 @@
 import Foundation
 import KartuliNumbers
 
-/// How numbers are written in relative times. / როგორ იწერება რიცხვები.
-public enum KartuliNumberStyle: Sendable, Hashable, CaseIterable {
-    /// „5 წუთის წინ“ (default / ნაგულისხმევი)
-    case digits
-    /// „ხუთი წუთის წინ“
-    case words
-}
-
 extension Date {
     /// How long ago or how soon this date is, compared with `reference`.
     /// რამდენი ხნის წინ ან რამდენ ხანში არის ეს თარიღი `reference`-თან შედარებით.

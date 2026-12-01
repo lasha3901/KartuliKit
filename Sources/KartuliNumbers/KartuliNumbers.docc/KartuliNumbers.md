@@ -32,6 +32,10 @@ Money(5, 30, .lari).kartuliWords()  // "ხუთი ლარი და ოც�
 
 - ``AlphabeticNumeralScript``
 
+### Number style / რიცხვის სტილი
+
+- ``KartuliNumberStyle``
+
 ### Limits / ზღვრები
 
 - ``kartuliWordsRange``
