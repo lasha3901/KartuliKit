@@ -4,7 +4,7 @@
 
 ### TypeScript port (start) / TypeScript ვერსია (დასაწყისი)
 
-- `js/`: the npm package `kartulikit` (not published yet) with `kartulikit/core`, `kartulikit/casing`, `kartulikit/translit`, `kartulikit/numbers`, `kartulikit/format` and `kartulikit/dates`, built from the same `rules/data` and passing the same `rules/tests` cases. Names match the Swift API. / npm პაკეტი `kartulikit` (ჯერ გამოუქვეყნებელი), იგივე წესები და ტესტები.
+- `js/`: the npm package `kartulikit` (not published yet) with `kartulikit/core`, `kartulikit/casing`, `kartulikit/translit`, `kartulikit/numbers`, `kartulikit/format`, `kartulikit/dates`, `kartulikit/typography`, `kartulikit/grammar` and `kartulikit/search` (every module except `KartuliLint` and the SwiftUI parts), built from the same `rules/data` and passing the same `rules/tests` cases. Names match the Swift API. / npm პაკეტი `kartulikit` (ჯერ გამოუქვეყნებელი), იგივე წესები და ტესტები.
 
 ### Breaking: 1.0 API review / 1.0-ის API-ს გადახედვა
 

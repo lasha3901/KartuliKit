@@ -12,3 +12,4 @@ export * from "./format/index.js";
 export * from "./dates/index.js";
 export * from "./typography/index.js";
 export * from "./grammar/index.js";
+export * from "./search/index.js";
