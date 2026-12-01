@@ -24,7 +24,9 @@ KartuliWordList.shared.frequency("ქუდი");           // 4561
   `tch` = ჭ, and the Shift letters `R W T S J Z C`.
 - The most frequent fitting word wins. A word not in the list is converted letter by letter:
   t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ.
-- A word with a digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin.
+- A word with a digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin. Capitals that are
+  Shift letters on the Georgian keyboard (C J R S T W Z) count as those letters when the word is in the list:
+  `mSvenieri` → მშვენიერი.
 
 The list is loaded and parsed on first use (about 0.2 s and ~50 MB of memory in Node 22).
 

@@ -83,7 +83,8 @@ public class KartuliWordList(tsv: String) {
 /**
  * Turns Georgian typed in Latin letters into Georgian script: each Latin word becomes the most frequent Georgian word whose letters fit;
  * a word not in the list is converted letter by letter (t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ). A Latin word with a
- * digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin.
+ * digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin; Shift letters C J R S T W Z inside a word
+ * are read as on the Georgian keyboard when the word is in the list (`mSvenieri` → მშვენიერი).
  *
  * ლათინური ასოებით აკრეფილ ქართულს გადაიყვანს ქართულ ასოებზე: თითოეული სიტყვა ხდება ყველაზე ხშირი შესაფერისი ქართული სიტყვა; სიაში არმყოფი
  * ასო-ასო გადადის. სიტყვა ციფრით ან დიდი ასოთი პირველის შემდეგ ლათინურად რჩება.
@@ -149,10 +150,17 @@ internal object InformalLatin {
         return found.sortedWith(compareByDescending<Int> { wordList.countAt(it) }.thenBy { it })
     }
 
+    /** Capitals that are Shift letters on the Georgian keyboard (S = შ). / დიდი ასოები, რომლებიც ქართულ განლაგებაზე Shift-ის ასოებია. */
+    private const val SHIFT_LETTERS = "CJRSTWZ"
+
     /** One Latin word → Georgian (D2, D3). / ერთი ლათინური სიტყვა → ქართული. */
     fun convert(word: String, wordList: KartuliWordList): String {
-        if (word.any { it in '0'..'9' } || word.drop(1).any { it in 'A'..'Z' }) return word
+        val inner = word.drop(1)
+        if (word.any { it in '0'..'9' } || inner.any { it in 'A'..'Z' && it !in SHIFT_LETTERS }) return word
         candidates(word, wordList).firstOrNull()?.let { return wordList.formAt(it) }
+        // Only Shift letters inside (mSvenieri) but no list word: stays Latin (iTunes).
+        // შიგნით მხოლოდ Shift-ის ასოები (mSvenieri), მაგრამ სიაში არ არის: ლათინურად რჩება (iTunes).
+        if (inner.any { it in 'A'..'Z' }) return word
         // Not in the list: letter by letter, longest unit first, first letter of each (D2).
         // სიაში არ არის: ასო-ასო, ჯერ გრძელი ერთეული, თითოეულის პირველი ასო (D2).
         val result = StringBuilder()

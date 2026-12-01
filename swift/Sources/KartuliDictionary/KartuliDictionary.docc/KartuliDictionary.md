@@ -28,7 +28,9 @@ KartuliWordList.shared.frequency(of: "ქუდი")      // 4561
 The same letters as KartuliSearch: `x` = ხ, `w` = წ or ჭ, `y` = ყ, `q` = ყ, `c` = ც, `f` = ფ, the digraphs
 `ch sh kh gh ts dz zh dj`, `tch` = ჭ, and the Shift letters of the Georgian layout (`R W T S J Z C`).
 A word that is not in the list is converted letter by letter: t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ.
-A word with a digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin.
+A word with a digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin. Capitals that are
+Shift letters on the Georgian keyboard (C J R S T W Z) count as those letters when the word is in the list:
+`mSvenieri` → მშვენიერი.
 
 იგივე ასოები, რაც KartuliSearch-ში. სიაში არმყოფი სიტყვა ასო-ასო გადადის: t→თ, k→ქ, p→პ, ch→ჩ, ts→ც,
 tch→ჭ, f→ფ. სიტყვა ციფრით ან დიდი ასოთი პირველის შემდეგ (`iPhone`, `MP3`, `OK`) ლათინურად რჩება.

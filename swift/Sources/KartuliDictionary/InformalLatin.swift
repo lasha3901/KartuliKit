@@ -20,10 +20,13 @@ extension StringProtocol {
     /// ```
     ///
     /// Georgian text, digits, spaces and punctuation stay as they are. A Latin word with a digit or with a
-    /// capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin (D3).
+    /// capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin (D3). Capitals that are Shift letters
+    /// on the Georgian keyboard (C J R S T W Z) are read as those letters when the word is in the list
+    /// (`mSvenieri` → მშვენიერი).
     ///
     /// ქართული ტექსტი, ციფრები, გამოტოვებები და პუნქტუაცია არ იცვლება. ლათინური სიტყვა ციფრით ან დიდი ასოთი
-    /// პირველის შემდეგ (`iPhone`, `MP3`, `OK`) ლათინურად რჩება (D3).
+    /// პირველის შემდეგ (`iPhone`, `MP3`, `OK`) ლათინურად რჩება (D3). დიდი ასოები, რომლებიც ქართულ განლაგებაზე
+    /// Shift-ის ასოებია (C J R S T W Z), ისე იკითხება, თუ სიტყვა სიაშია (`mSvenieri` → მშვენიერი).
     ///
     /// - Parameter dictionary: The word list. Default ``KartuliWordList/shared``.
     ///   სიტყვების სია. ნაგულისხმევად ``KartuliWordList/shared``.
@@ -83,6 +86,9 @@ enum InformalLatin {
     static func isUppercase(_ scalar: Unicode.Scalar) -> Bool { (0x41...0x5A).contains(scalar.value) }
     static func isDigit(_ scalar: Unicode.Scalar) -> Bool { (0x30...0x39).contains(scalar.value) }
 
+    /// Capitals that are Shift letters on the Georgian keyboard (S = შ). / დიდი ასოები, რომლებიც ქართულ განლაგებაზე Shift-ის ასოებია.
+    static func isShiftLetter(_ scalar: Unicode.Scalar) -> Bool { "CJRSTWZ".unicodeScalars.contains(scalar) }
+
     /// Georgian letters (UTF-8) for the units starting at `index`: (Latin length, letters), longest first.
     /// ქართული ასოები (UTF-8) `index`-ზე დაწყებული ერთეულებისთვის: (ლათინური სიგრძე, ასოები), გრძელი პირველი.
     static func options(_ word: [Unicode.Scalar], at index: Int) -> [(length: Int, letters: [[UInt8]])] {
@@ -133,12 +139,19 @@ enum InformalLatin {
 
     /// One Latin word → Georgian (D2, D3). / ერთი ლათინური სიტყვა → ქართული.
     static func convert(_ word: [Unicode.Scalar], dictionary: KartuliWordList) -> String {
-        if word.contains(where: isDigit) || word.dropFirst().contains(where: isUppercase) {
+        var latin: String {
             var latin = ""
             latin.unicodeScalars.append(contentsOf: word)
             return latin
         }
+        let inner = word.dropFirst()
+        if word.contains(where: isDigit) || inner.contains(where: { isUppercase($0) && !isShiftLetter($0) }) {
+            return latin
+        }
         if let best = candidates(word, dictionary: dictionary).first { return dictionary.form(at: best) }
+        // Only Shift letters inside (mSvenieri) but no list word: stays Latin (iTunes).
+        // შიგნით მხოლოდ Shift-ის ასოები (mSvenieri), მაგრამ სიაში არ არის: ლათინურად რჩება (iTunes).
+        if inner.contains(where: isUppercase) { return latin }
         // Not in the list: letter by letter, longest unit first, first letter of each (D2).
         // სიაში არ არის: ასო-ასო, ჯერ გრძელი ერთეული, თითოეულის პირველი ასო (D2).
         var bytes: [UInt8] = []

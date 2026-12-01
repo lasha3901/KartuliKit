@@ -110,7 +110,8 @@ export interface KartuliInformalCandidatesOptions {
 /**
  * Turns Georgian typed in Latin letters into Georgian script: each Latin word becomes the most frequent Georgian word whose letters fit;
  * a word not in the list is converted letter by letter (t→თ, k→ქ, p→პ, ch→ჩ, ts→ც, tch→ჭ, f→ფ). A Latin word with a
- * digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin.
+ * digit or a capital letter after the first one (`iPhone`, `MP3`, `OK`) stays Latin; Shift letters C J R S T W Z inside a word
+ * are read as on the Georgian keyboard when the word is in the list (`mSvenieri` → მშვენიერი).
  *
  * ლათინური ასოებით აკრეფილ ქართულს გადაიყვანს ქართულ ასოებზე: თითოეული სიტყვა ხდება ყველაზე ხშირი შესაფერისი ქართული სიტყვა; სიაში არმყოფი
  * ასო-ასო გადადის. სიტყვა ციფრით ან დიდი ასოთი პირველის შემდეგ ლათინურად რჩება.
@@ -176,11 +177,17 @@ function candidates(word: string, wordList: KartuliWordList): number[] {
     return [...found].sort((a, b) => wordList.countAt(b) - wordList.countAt(a) || a - b);
 }
 
+/** Capitals that are Shift letters on the Georgian keyboard (S = შ). / დიდი ასოები, რომლებიც ქართულ განლაგებაზე Shift-ის ასოებია. */
+const SHIFT_LETTERS = /[CJRSTWZ]/g;
+
 /** One Latin word → Georgian (D2, D3). / ერთი ლათინური სიტყვა → ქართული. */
 function convert(word: string, wordList: KartuliWordList): string {
-    if (/[0-9]/.test(word) || /[A-Z]/.test(word.slice(1))) return word;
+    if (/[0-9]/.test(word) || /[A-Z]/.test(word.slice(1).replace(SHIFT_LETTERS, ""))) return word;
     const best = candidates(word, wordList)[0];
     if (best !== undefined) return wordList.formAt(best);
+    // Only Shift letters inside (mSvenieri) but no list word: stays Latin (iTunes).
+    // შიგნით მხოლოდ Shift-ის ასოები (mSvenieri), მაგრამ სიაში არ არის: ლათინურად რჩება (iTunes).
+    if (/[A-Z]/.test(word.slice(1))) return word;
     // Not in the list: letter by letter, longest unit first, first letter of each (D2).
     // სიაში არ არის: ასო-ასო, ჯერ გრძელი ერთეული, თითოეულის პირველი ასო (D2).
     let result = "";
