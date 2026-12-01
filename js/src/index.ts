@@ -20,3 +20,13 @@ export {
     kartuliNormalized,
 } from "./core/index.js";
 export { type KartuliUppercasing, kartuliUppercased, containsMtavruli } from "./casing/index.js";
+export {
+    type KartuliEjectiveMark,
+    type KartuliRomanization,
+    type KartuliLayoutConversion,
+    kartuliRomanizationNational,
+    kartuliRomanizationNationalWithApostrophes,
+    latin,
+    kartuliRomanized,
+    kartuliKeyboardLayoutFixed,
+} from "./translit/index.js";

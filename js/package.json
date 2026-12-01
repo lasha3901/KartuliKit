@@ -2,21 +2,51 @@
   "name": "kartulikit",
   "version": "0.1.0",
   "description": "Georgian language support for JavaScript and TypeScript: scripts, Mtavruli, romanization, numbers in words, dates, grammar, search. Same rules and tests as the KartuliKit Swift package.",
-  "keywords": ["georgian", "kartuli", "mtavruli", "romanization", "i18n", "ქართული"],
+  "keywords": [
+    "georgian",
+    "kartuli",
+    "mtavruli",
+    "romanization",
+    "i18n",
+    "ქართული"
+  ],
   "license": "Apache-2.0",
   "author": "Lasha Gogsadze (LashaSoft)",
   "homepage": "https://kartulikit.lashasoft.com",
-  "repository": { "type": "git", "url": "git+https://github.com/lasha3901/KartuliKit.git", "directory": "js" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lasha3901/KartuliKit.git",
+    "directory": "js"
+  },
   "bugs": "https://github.com/lasha3901/KartuliKit/issues",
   "type": "module",
   "sideEffects": false,
-  "engines": { "node": ">=18" },
-  "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./core": { "types": "./dist/core/index.d.ts", "default": "./dist/core/index.js" },
-    "./casing": { "types": "./dist/casing/index.d.ts", "default": "./dist/casing/index.js" }
+  "engines": {
+    "node": ">=18"
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./casing": {
+      "types": "./dist/casing/index.d.ts",
+      "default": "./dist/casing/index.js"
+    },
+    "./translit": {
+      "types": "./dist/translit/index.d.ts",
+      "default": "./dist/translit/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "generate": "node scripts/generate-rules.mjs",
     "check-generated": "node scripts/generate-rules.mjs --check",
