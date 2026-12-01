@@ -6,9 +6,9 @@
 **ქართული ენის მხარდაჭერა Android-ისა და JVM-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
 > [!WARNING]
-> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing, Translit, Numbers.
+> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing, Translit, Numbers, Format, Dates.
 >
-> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing, Translit, Numbers.
+> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing, Translit, Numbers, Format, Dates.
 
 - Kotlin/JVM library, Java 8 bytecode: works on Android (minSdk 21) and any JVM
 - **Zero runtime dependencies** (only the Kotlin standard library)
@@ -23,6 +23,8 @@ import com.lashasoft.kartulikit.core.*
 import com.lashasoft.kartulikit.casing.*
 import com.lashasoft.kartulikit.translit.*
 import com.lashasoft.kartulikit.numbers.*
+import com.lashasoft.kartulikit.format.*
+import com.lashasoft.kartulikit.dates.*
 
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliConverted(to = KartuliScript.MKHEDRULI)       // "თბილისი"
 "ᲗᲑᲘᲚᲘ​ᲡᲘ".kartuliNormalized()                             // "თბილისი"
@@ -39,11 +41,20 @@ import com.lashasoft.kartulikit.numbers.*
 21.kartuliOrdinalShort                                          // "21-ე"
 2026.kartuliAlphabeticNumeral()                                 // "ცკვ"
 KartuliMoney(5, 30, KartuliMoney.Currency.LARI).words()         // "ხუთი ლარი და ოცდაათი თეთრი"
+KartuliMoney(1234, 50, KartuliMoney.Currency.LARI).formatted()  // "1 234.50 ₾" (no-break spaces)
+KartuliPhoneNumber.parse("555-12-34-56")?.formatted()           // "+995 555 12 34 56"
+Instant.now().kartuliFormatted(timeZone = ZoneId.of("Asia/Tbilisi")) // "2026 წლის 1 დეკემბერი"
+fiveMinutesAgo.kartuliRelative()                                // "5 წუთის წინ"
+kartuliDuration(3930)                                           // "1 საათი, 5 წუთი და 30 წამი"
+KartuliMonth.NOVEMBER.name(KartuliMonth.Form.INSIDE)            // "ნოემბერში"
 ```
 
 Names follow the Swift 1.0 API: Swift members on `String` or `Int` are Kotlin extensions with the same name
 (`"თბილისი".kartuliRomanized()`), Swift argument labels are named parameters, and Swift enum cases are
 Kotlin enum constants in upper case (`.mkhedruli` → `KartuliScript.MKHEDRULI`).
+
+Dates are `java.time.Instant` with a `ZoneId` (Swift: `Date` with `TimeZone`). On Android `java.time` needs API 26,
+or [core library desugaring](https://developer.android.com/studio/write/java8-support#library-desugaring) on older versions.
 
 Mkhedruli → Mtavruli in `kartuliUppercased()` is done by KartuliKit itself, so it works on every Android version.
 The built-in `lowercase()` turns Mtavruli into Mkhedruli on Android 9+ (Unicode 11); on older versions use
@@ -70,4 +81,5 @@ KartuliKit-ის Kotlin ვერსია Android-ისა და JVM-ის�
 - სახელები Swift 1.0-ისაა: `"თბილისი".kartuliRomanized()`, `21.kartuliWords()`.
 - წესების ცხრილები `rules/data/*.json`-იდან გენერირდება (`./gradlew generateRules`); გენერირებულ ფაილს ხელით ნუ შეცვლი.
 - ტესტები `rules/tests/*.json`-ს კითხულობს: `./gradlew check`.
+- თარიღები `java.time.Instant`-ია; Android-ზე API 26+ ან ძველ ვერსიებზე desugaring.
 - Maven Central-ზე (`com.lashasoft:kartulikit`) გამოქვეყნდება, როცა ყველა მოდული გადმოვა.
