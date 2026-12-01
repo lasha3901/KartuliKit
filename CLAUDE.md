@@ -41,7 +41,7 @@ swift build
 swift test
 swift test --filter KartuliNumbersTests
 # After changing rules/data/*.json (never edit SharedRules.generated.swift by hand):
-swift run --package-path Tools/RulesGenerator rules-generator
+swift run --package-path swift/Tools/RulesGenerator rules-generator
 # TypeScript port (npm package `kartulikit`, folder js/):
 cd js && npm install && npm test        # npm run generate after changing rules/data/*.json
 # Kotlin port (folder kotlin/, JDK 17+):
@@ -57,25 +57,26 @@ broken links; Linux Swift 6.0 and 6.1; skipped when only js/ changes) and `.gith
 ## Layout
 
 ```
-Sources/KartuliCore       scripts, mixed-script words, Mtavruli/Khutsuri conversion, normalization
-Sources/KartuliCasing     kartuliUppercased(georgian:), SwiftUI KartuliText + .kartuliUppercasing(_:)
-Sources/KartuliTranslit   National romanization 2002, Georgian QWERTY layout fix
-Sources/KartuliNumbers    words (vigesimal), ordinals, KartuliMoney, alphabetic numerals
-Sources/KartuliSearch     search keys, keyboard-layout queries, prefix + typos, ranking (v0.2)
-Sources/KartuliTypography quotes „…“, word count, KartuliTypographyIssue (v0.2)
-Sources/KartuliDates      month/weekday forms, long date, 24h time, relative time, durations (v0.3)
-Sources/KartuliFormat     prices „1 234.50 ₾“, KartuliPhoneNumber (v0.3)
-Sources/KartuliGrammar    KartuliNoun cases/postpositions, plural, kartuliCounted, kartuliAttached (v0.4)
-Sources/KartuliLint       readers (.xcstrings, .strings), rules, glossary JSON/YAML, config (v0.2)
-Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
-Plugins/KartuliLintPlugin build tool plugin (SwiftPM + Xcode), stamp file output (v0.3)
-Plugins/KartuliLintCommand `swift package kartuli-lint` (v0.3)
-Examples/LintPluginSample sample package that CI builds to check the plugin
+Package.swift             at the root (SwiftPM needs it there); targets point into swift/ with path:
+swift/Sources/KartuliCore       scripts, mixed-script words, Mtavruli/Khutsuri conversion, normalization
+swift/Sources/KartuliCasing     kartuliUppercased(georgian:), SwiftUI KartuliText + .kartuliUppercasing(_:)
+swift/Sources/KartuliTranslit   National romanization 2002, Georgian QWERTY layout fix
+swift/Sources/KartuliNumbers    words (vigesimal), ordinals, KartuliMoney, alphabetic numerals
+swift/Sources/KartuliSearch     search keys, keyboard-layout queries, prefix + typos, ranking (v0.2)
+swift/Sources/KartuliTypography quotes „…“, word count, KartuliTypographyIssue (v0.2)
+swift/Sources/KartuliDates      month/weekday forms, long date, 24h time, relative time, durations (v0.3)
+swift/Sources/KartuliFormat     prices „1 234.50 ₾“, KartuliPhoneNumber (v0.3)
+swift/Sources/KartuliGrammar    KartuliNoun cases/postpositions, plural, kartuliCounted, kartuliAttached (v0.4)
+swift/Sources/KartuliLint       readers (.xcstrings, .strings), rules, glossary JSON/YAML, config (v0.2)
+swift/Sources/kartuli-lint      CLI, hand-written argument parsing (v0.2)
+swift/Plugins/KartuliLintPlugin build tool plugin (SwiftPM + Xcode), stamp file output (v0.3)
+swift/Plugins/KartuliLintCommand `swift package kartuli-lint` (v0.3)
+swift/Examples/LintPluginSample sample package that CI builds to check the plugin
 rules/                    shared JSON: data/<module>/*.json tables, tests/<module>/*.json cases (see rules/README.md)
-Tests/KartuliTestSupport  loads rules/ JSON for Swift tests (Foundation, tests only)
+swift/Tests/KartuliTestSupport  loads rules/ JSON for Swift tests (Foundation, tests only)
 js/                       TypeScript port (npm `kartulikit`): src/<module>/, test/ reads rules/tests, scripts/generate-rules.mjs
 kotlin/                   Kotlin port (Gradle): src/main/kotlin/<module>/, src/test/kotlin reads rules/tests
-Tools/RulesGenerator      generates Sources/*/SharedRules.generated.swift from rules/data (CI: --check)
+swift/Tools/RulesGenerator generates swift/Sources/*/SharedRules.generated.swift from rules/data (CI: --check)
 docs/API-v0.1.md          API design, confirmed decisions, open questions
 docs/HANDOFF.md           status and next steps
 ```

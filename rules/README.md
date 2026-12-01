@@ -101,11 +101,11 @@ JSON-ში კომენტარი არ იწერება, ამი�
 
 ## How Swift uses them / როგორ იყენებს Swift
 
-- **Change rules only in JSON.** Then run the generator; it writes `Sources/<Module>/SharedRules.generated.swift`:
-  **წესები მხოლოდ JSON-ში იცვლება.** მერე გაუშვი generator; ის წერს `Sources/<Module>/SharedRules.generated.swift`-ს:
+- **Change rules only in JSON.** Then run the generator; it writes `swift/Sources/<Module>/SharedRules.generated.swift`:
+  **წესები მხოლოდ JSON-ში იცვლება.** მერე გაუშვი generator; ის წერს `swift/Sources/<Module>/SharedRules.generated.swift`-ს:
 
   ```sh
-  swift run --package-path Tools/RulesGenerator rules-generator
+  swift run --package-path swift/Tools/RulesGenerator rules-generator
   ```
 
   CI runs it with `--check` and fails if a generated file is out of date. Never edit the generated files.
