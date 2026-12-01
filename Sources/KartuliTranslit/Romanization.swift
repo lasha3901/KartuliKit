@@ -14,7 +14,7 @@ import KartuliCore
 /// Settings for ``Swift/StringProtocol/romanized(_:)``.
 ///
 /// ``Swift/StringProtocol/romanized(_:)``-ის პარამეტრები.
-public struct Romanization: Sendable, Hashable {
+public struct KartuliRomanization: Sendable, Hashable {
     /// How ejective consonants (კ პ ტ ყ წ ჭ) are marked.
     /// როგორ აღინიშნება მკვეთრი თანხმოვნები (კ პ ტ ყ წ ჭ).
     public enum EjectiveMark: Sendable, Hashable {
@@ -39,11 +39,11 @@ public struct Romanization: Sendable, Hashable {
 
     /// The National System (2002) without ejective marks. This is the default.
     /// ეროვნული სისტემა (2002) მკვეთრების აღნიშვნის გარეშე. ნაგულისხმევი.
-    public static let national = Romanization(ejectiveMark: .none)
+    public static let national = KartuliRomanization(ejectiveMark: .none)
 
     /// The National System (2002) as published, with apostrophes for ejectives.
     /// ეროვნული სისტემა (2002), როგორც გამოქვეყნდა, მკვეთრებზე აპოსტროფით.
-    public static let nationalWithApostrophes = Romanization(ejectiveMark: .apostrophe)
+    public static let nationalWithApostrophes = KartuliRomanization(ejectiveMark: .apostrophe)
 
     /// The romanization of one Mkhedruli letter, or `nil` if the letter is not in the table.
     /// ერთი მხედრული ასოს რომანიზაცია, ან `nil`, თუ ასო ცხრილში არ არის.
@@ -82,7 +82,7 @@ extension StringProtocol {
     /// (Mtavruli is used for whole words, never for a first letter only).
     /// მხედრულს რეგისტრი არ აქვს, ამიტომ შედეგი lowercase-ია. მთავრული ხდება uppercase ლათინური
     /// (მთავრულით მთლიანი სიტყვა იწერება და არასდროს მხოლოდ პირველი ასო).
-    public func romanized(_ romanization: Romanization = .national) -> String {
+    public func romanized(_ romanization: KartuliRomanization = .national) -> String {
         var result = ""
         result.reserveCapacity(unicodeScalars.underestimatedCount * 2)
         for scalar in unicodeScalars {

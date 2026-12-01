@@ -44,7 +44,7 @@ enum KeyboardLayout: Sendable, Hashable, CaseIterable {
 }
 
 /// The direction of a keyboard layout fix. / კლავიატურის გასწორების მიმართულება.
-public enum LayoutConversion: Sendable, Hashable {
+public enum KartuliLayoutConversion: Sendable, Hashable {
     /// Text typed on the Latin layout that was meant to be Georgian: `gamarjoba` → `გამარჯობა`.
     /// ლათინურ განლაგებაზე აკრეფილი ქართული: `gamarjoba` → `გამარჯობა`.
     case latinToGeorgian
@@ -72,7 +72,7 @@ extension StringProtocol {
     /// ეს კლავიშ-კლავიშ გადაყვანაა და არა ტრანსლიტერაცია: `chemi` ხდება `ცჰემი`.
     /// არაფორმალური ლათინურისთვის იხილე დაგეგმილი `InformalTransliteration`.
     public func convertingKeyboardLayout(
-        _ conversion: LayoutConversion
+        _ conversion: KartuliLayoutConversion
     ) -> String {
         let layout = KeyboardLayout.georgianQWERTY
         var result = ""

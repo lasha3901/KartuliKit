@@ -10,7 +10,7 @@ import Testing
 import KartuliTestSupport
 @testable import KartuliCore
 
-let scriptIDs: [String: Script] = [
+let scriptIDs: [String: KartuliScript] = [
     "mkhedruli": .mkhedruli, "mtavruli": .mtavruli, "asomtavruli": .asomtavruli, "nuskhuri": .nuskhuri,
     "latin": .latin, "cyrillic": .cyrillic,
 ]
@@ -100,12 +100,12 @@ struct NormalizationTests {
     @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("core/normalize"))
     func normalize(_ example: SharedCase) throws {
         let text = try #require(example.input.string)
-        let ids: [String: NormalizationOptions] = [
+        let ids: [String: KartuliNormalizationOptions] = [
             "mtavruliToMkhedruli": .mtavruliToMkhedruli, "khutsuriToMkhedruli": .khutsuriToMkhedruli,
             "removeInvisibles": .removeInvisibles, "collapseWhitespace": .collapseWhitespace,
         ]
-        let options: NormalizationOptions = if let list = example.options["options"]?.array {
-            NormalizationOptions(list.compactMap { $0.string.flatMap { ids[$0] } })
+        let options: KartuliNormalizationOptions = if let list = example.options["options"]?.array {
+            KartuliNormalizationOptions(list.compactMap { $0.string.flatMap { ids[$0] } })
         } else {
             .default
         }

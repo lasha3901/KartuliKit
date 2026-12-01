@@ -13,7 +13,7 @@ struct CasingTests {
     @Test("Uppercase / uppercase", arguments: SharedRules.cases("casing/uppercase"))
     func uppercase(_ example: SharedCase) throws {
         let text = try #require(example.input.string)
-        let georgian: GeorgianUppercasing = example.options["georgian"]?.string == "preserve" ? .preserve : .mtavruli
+        let georgian: KartuliUppercasing = example.options["georgian"]?.string == "preserve" ? .preserve : .mtavruli
         #expect(text.kartuliUppercased(georgian: georgian) == example.expected.string)
         if georgian == .mtavruli {
             // The default is the same as the standard library. / ნაგულისხმევი სტანდარტული ბიბლიოთეკის იგივეა.

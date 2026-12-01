@@ -149,7 +149,7 @@ func translit() throws -> String {
         try list(keyboard[key].members.map { "\(literal($0.key)): \(try literal($0.value.string))" })
     }
     return header(["translit/romanization", "translit/keyboard-georgian-qwerty"]) + """
-    extension Romanization {
+    extension KartuliRomanization {
         /// The 33 letters of the modern alphabet. / თანამედროვე ანბანის 33 ასო.
         static let table: [Unicode.Scalar: Entry] = \(try entries("letters"))
 
@@ -195,9 +195,9 @@ func numbers() throws -> String {
         static let maximum = \(maximum)
     }
 
-    extension Money.Currency {
+    extension KartuliMoney.Currency {
         /// Unit names. / ერთეულების სახელები.
-        static let unitNames: [Money.Currency: (major: String, minor: String)] = \(list(currencies, perLine: 1))
+        static let unitNames: [KartuliMoney.Currency: (major: String, minor: String)] = \(list(currencies, perLine: 1))
     }
 
     extension AlphabeticNumerals {
@@ -268,9 +268,9 @@ func format() throws -> String {
     return header(["format/price", "format/phone-number"]) + """
     import KartuliNumbers
 
-    extension Money.Currency {
+    extension KartuliMoney.Currency {
         /// Currency signs. / ვალუტის ნიშნები.
-        static let symbols: [Money.Currency: String] = \(list(symbols))
+        static let symbols: [KartuliMoney.Currency: String] = \(list(symbols))
     }
 
     extension KartuliPhoneNumber {
@@ -402,7 +402,7 @@ func core() throws -> String {
     extension Unicode.Scalar {
         /// The script whose Unicode range holds this scalar. Latin and Cyrillic still need a letter check.
         /// დამწერლობა, რომლის Unicode დიაპაზონშიც არის ეს სიმბოლო. ლათინურსა და კირილიცას ასოს შემოწმებაც სჭირდება.
-        var scriptRange: Script? {
+        var scriptRange: KartuliScript? {
             switch value {
     \(cases.joined(separator: "\n"))
             default: nil

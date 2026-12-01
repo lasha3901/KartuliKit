@@ -13,13 +13,13 @@
 import SwiftUI
 
 private struct GeorgianUppercasingKey: EnvironmentKey {
-    static let defaultValue: GeorgianUppercasing = .mtavruli
+    static let defaultValue: KartuliUppercasing = .mtavruli
 }
 
 extension EnvironmentValues {
     /// How ``KartuliText`` uppercases Georgian when the environment text case is `.uppercase`.
     /// როგორ აქცევს ``KartuliText`` ქართულს uppercase-ში, როცა environment-ის textCase `.uppercase`-ია.
-    public var georgianUppercasing: GeorgianUppercasing {
+    public var georgianUppercasing: KartuliUppercasing {
         get { self[GeorgianUppercasingKey.self] }
         set { self[GeorgianUppercasingKey.self] = newValue }
     }
@@ -38,7 +38,7 @@ extension View {
     /// }
     /// .georgianUppercasing(.preserve)
     /// ```
-    public func georgianUppercasing(_ mode: GeorgianUppercasing) -> some View {
+    public func georgianUppercasing(_ mode: KartuliUppercasing) -> some View {
         environment(\.georgianUppercasing, mode)
     }
 }

@@ -58,12 +58,12 @@ struct MoneyTests {
     @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("numbers/money-words"))
     func shared(_ example: SharedCase) throws {
         let minorUnits = try #require(example.input["minorUnits"]?.int)
-        let currency: Money.Currency = switch try #require(example.input["currency"]?.string) {
+        let currency: KartuliMoney.Currency = switch try #require(example.input["currency"]?.string) {
         case "dollar": .dollar
         case "euro": .euro
         default: .lari
         }
-        let words = Money(minorUnits: minorUnits, currency: currency).kartuliWords(
+        let words = KartuliMoney(minorUnits: minorUnits, currency: currency).words(
             includeZeroMajor: example.options["includeZeroMajor"]?.bool ?? false,
             includeZeroMinor: example.options["includeZeroMinor"]?.bool ?? false
         )
@@ -73,8 +73,8 @@ struct MoneyTests {
     @Test("Swift unit names = shared JSON / Swift-ის ერთეულები = საერთო JSON")
     func unitNamesMatchSharedData() throws {
         let currencies = try #require(SharedRules.json("data/numbers/money")["currencies"])
-        let swift: [String: Money.Currency] = ["lari": .lari, "dollar": .dollar, "euro": .euro]
-        #expect(currencies.object?.count == Money.Currency.allCases.count)
+        let swift: [String: KartuliMoney.Currency] = ["lari": .lari, "dollar": .dollar, "euro": .euro]
+        #expect(currencies.object?.count == KartuliMoney.Currency.allCases.count)
         for (name, currency) in swift {
             #expect(currencies[name]?["major"]?.string == currency.majorUnitName)
             #expect(currencies[name]?["minor"]?.string == currency.minorUnitName)
@@ -83,15 +83,15 @@ struct MoneyTests {
 
     @Test("Two ways to make the same amount / ერთი თანხა ორი გზით")
     func initializers() {
-        #expect(Money(minorUnits: 530, currency: .lari) == Money(5, 30, .lari))
+        #expect(KartuliMoney(minorUnits: 530, currency: .lari) == KartuliMoney(5, 30, .lari))
     }
 
     @Test("A negative amount keeps its tetri / უარყოფით თანხას თეთრი არ ეკარგება")
     func negativeAmount() {
-        let money = Money(-5, 30, .lari)
+        let money = KartuliMoney(-5, 30, .lari)
         #expect(money.minorUnits == -530)
         #expect(money.major == 5 && money.minor == 30)
-        #expect(money.kartuliWords() == "მინუს ხუთი ლარი და ოცდაათი თეთრი")
+        #expect(money.words() == "მინუს ხუთი ლარი და ოცდაათი თეთრი")
     }
 }
 
@@ -100,7 +100,7 @@ struct AlphabeticNumeralTests {
     @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("numbers/alphabetic-numeral"))
     func shared(_ example: SharedCase) throws {
         let n = try #require(example.input.int)
-        let script: AlphabeticNumeralScript = example.options["script"]?.string == "asomtavruli" ? .asomtavruli : .mkhedruli
+        let script: KartuliAlphabeticNumeralScript = example.options["script"]?.string == "asomtavruli" ? .asomtavruli : .mkhedruli
         #expect(n.georgianAlphabeticNumeral(script) == example.expected.string)
     }
 

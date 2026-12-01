@@ -18,7 +18,7 @@ import KartuliNumbers
 1985.kartuliWords                   // "ათას ცხრაას ოთხმოცდახუთი"
 21.kartuliOrdinalWords              // "ოცდამეერთე"
 21.kartuliOrdinalShort              // "21-ე"
-Money(5, 30, .lari).kartuliWords()  // "ხუთი ლარი და ოცდაათი თეთრი"
+KartuliMoney(5, 30, .lari).words()  // "ხუთი ლარი და ოცდაათი თეთრი"
 2026.georgianAlphabeticNumeral()    // "ცკვ"
 ```
 
@@ -26,11 +26,11 @@ Money(5, 30, .lari).kartuliWords()  // "ხუთი ლარი და ოც�
 
 ### Money / ფული
 
-- ``Money``
+- ``KartuliMoney``
 
 ### Alphabetic numerals / ანბანური რიცხვები
 
-- ``AlphabeticNumeralScript``
+- ``KartuliAlphabeticNumeralScript``
 
 ### Number style / რიცხვის სტილი
 

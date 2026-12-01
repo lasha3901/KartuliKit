@@ -15,8 +15,8 @@ struct TranslitScreen: View {
                 ResultRow("romanized()", georgian.romanized())
                 ResultRow("romanized(.nationalWithApostrophes)", georgian.romanized(.nationalWithApostrophes))
                 ResultRow(
-                    "romanized(Romanization(ejectiveMark: .typographicApostrophe))",
-                    georgian.romanized(Romanization(ejectiveMark: .typographicApostrophe))
+                    "romanized(KartuliRomanization(ejectiveMark: .typographicApostrophe))",
+                    georgian.romanized(KartuliRomanization(ejectiveMark: .typographicApostrophe))
                 )
             }
             DemoSection("კლავიატურის განლაგება") {

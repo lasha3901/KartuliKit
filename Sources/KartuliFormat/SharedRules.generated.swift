@@ -4,9 +4,9 @@
 
 import KartuliNumbers
 
-extension Money.Currency {
+extension KartuliMoney.Currency {
     /// Currency signs. / ვალუტის ნიშნები.
-    static let symbols: [Money.Currency: String] = [
+    static let symbols: [KartuliMoney.Currency: String] = [
         .dollar: "$", .euro: "€", .lari: "₾",
     ]
 }

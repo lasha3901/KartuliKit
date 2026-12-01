@@ -94,7 +94,7 @@ import KartuliNumbers
 1985.kartuliWords                                        // "ათას ცხრაას ოთხმოცდახუთი"
 21.kartuliOrdinalWords                                   // "ოცდამეერთე"
 21.kartuliOrdinalShort                                   // "21-ე"
-Money(5, 30, .lari).kartuliWords()                       // "ხუთი ლარი და ოცდაათი თეთრი"
+KartuliMoney(5, 30, .lari).words()                       // "ხუთი ლარი და ოცდაათი თეთრი"
 2026.georgianAlphabeticNumeral()                         // "ცკვ"
 ```
 
@@ -114,7 +114,7 @@ kartuliDuration(seconds: 3930)                           // "1 საათი, 
 ```swift
 import KartuliFormat
 
-Money(1234, 50, .lari).kartuliFormatted()                // "1 234.50 ₾"
+KartuliMoney(1234, 50, .lari).formatted()                // "1 234.50 ₾"
 KartuliPhoneNumber("555-12-34-56")?.formatted()          // "+995 555 12 34 56"
 ```
 

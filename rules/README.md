@@ -19,17 +19,17 @@ rules/
 
 | File / ფაილი | Swift |
 | --- | --- |
-| `data/translit/romanization.json` | `Romanization.table`, `Romanization.archaic` |
+| `data/translit/romanization.json` | `KartuliRomanization.table`, `KartuliRomanization.archaic` |
 | `data/translit/keyboard-georgian-qwerty.json` | `KeyboardLayout.unshifted`, `.shifted` |
 | `tests/translit/romanize.json` | `romanized(_:)` |
 | `tests/translit/convert-keyboard-layout.json` | `convertingKeyboardLayout(_:layout:)` |
 | `data/numbers/cardinal.json` | `GeorgianNumerals` tables, `kartuliWordsRange` |
-| `data/numbers/money.json` | `Money.Currency` unit names |
+| `data/numbers/money.json` | `KartuliMoney.Currency` unit names |
 | `data/numbers/alphabetic-numerals.json` | `AlphabeticNumerals` tables |
 | `tests/numbers/cardinal-words.json` | `kartuliWords` |
 | `tests/numbers/ordinal-words.json` | `kartuliOrdinalWords` |
 | `tests/numbers/ordinal-short.json` | `kartuliOrdinalShort` |
-| `tests/numbers/money-words.json` | `Money.kartuliWords(includeZeroMajor:includeZeroMinor:)` |
+| `tests/numbers/money-words.json` | `KartuliMoney.words(includeZeroMajor:includeZeroMinor:)` |
 | `tests/numbers/alphabetic-numeral.json` | `georgianAlphabeticNumeral(_:)` |
 | `data/dates/months.json` | `KartuliMonth.table` |
 | `data/dates/weekdays.json` | `KartuliWeekday.table` |
@@ -39,9 +39,9 @@ rules/
 | `tests/dates/format-date.json`, `format-time.json` | `kartuliFormatted(_:includesTime:timeZone:)`, `kartuliTime(timeZone:)` |
 | `tests/dates/relative-time.json` | `kartuliRelative(to:numbers:timeZone:)` |
 | `tests/dates/duration.json` | `kartuliDuration(seconds:style:)` |
-| `data/format/price.json` | `Money.Currency.symbol` |
+| `data/format/price.json` | `KartuliMoney.Currency.symbol` |
 | `data/format/phone-number.json` | `KartuliPhoneNumber.groups` |
-| `tests/format/price.json` | `Money.kartuliFormatted(alwaysShowsMinor:)` |
+| `tests/format/price.json` | `KartuliMoney.formatted(alwaysShowsMinor:)` |
 | `tests/format/grouped.json` | `kartuliGrouped(_:)` |
 | `tests/format/phone-number.json` | `KartuliPhoneNumber(_:)`, `formatted(_:)`, `e164` |
 | `data/grammar/nouns.json` | `NounTables.classes`, `attachedEndings`, `knownStems` |

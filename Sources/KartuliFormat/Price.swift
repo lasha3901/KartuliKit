@@ -3,7 +3,7 @@
 
 import KartuliNumbers
 
-extension Money.Currency {
+extension KartuliMoney.Currency {
     /// The currency sign: ₾, $, €. / ვალუტის ნიშანი: ₾, $, €.
     ///
     /// The signs: SharedRules.generated.swift, from `rules/data/format/price.json`.
@@ -11,7 +11,7 @@ extension Money.Currency {
     public var symbol: String { Self.symbols[self] ?? "" }
 }
 
-extension Money {
+extension KartuliMoney {
     /// The price as written in Georgian: a point before the tetri, a no-break space between thousands, the sign
     /// after the number for every currency. Whole amounts have no `.00` unless `alwaysShowsMinor` is `true`.
     ///
@@ -19,15 +19,15 @@ extension Money {
     /// მთელ თანხას `.00` არ აქვს, თუ `alwaysShowsMinor` არ არის `true`.
     ///
     /// ```swift
-    /// Money(1234, 50, .lari).kartuliFormatted()                      // "1 234.50 ₾"
-    /// Money(5, 0, .lari).kartuliFormatted()                          // "5 ₾"
-    /// Money(5, 0, .lari).kartuliFormatted(alwaysShowsMinor: true)    // "5.00 ₾"
-    /// Money(5, 0, .dollar).kartuliFormatted()                        // "5 $"
+    /// KartuliMoney(1234, 50, .lari).formatted()                      // "1 234.50 ₾"
+    /// KartuliMoney(5, 0, .lari).formatted()                          // "5 ₾"
+    /// KartuliMoney(5, 0, .lari).formatted(alwaysShowsMinor: true)    // "5.00 ₾"
+    /// KartuliMoney(5, 0, .dollar).formatted()                        // "5 $"
     /// ```
     ///
     /// The spaces are U+00A0, so a price never breaks across lines.
     /// ჰარები U+00A0-ია, რომ ფასი ორ ხაზზე არ გაიყოს.
-    public func kartuliFormatted(alwaysShowsMinor: Bool = false) -> String {
+    public func formatted(alwaysShowsMinor: Bool = false) -> String {
         var text = minorUnits < 0 ? "-" : ""
         text += kartuliGrouped(major)
         if minor != 0 || alwaysShowsMinor {

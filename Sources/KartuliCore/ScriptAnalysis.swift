@@ -8,8 +8,8 @@ extension StringProtocol {
     /// ```swift
     /// "Hello გამარჯობა".kartuliScripts  // [.latin, .mkhedruli]
     /// ```
-    public var kartuliScripts: Set<Script> {
-        var result = Set<Script>()
+    public var kartuliScripts: Set<KartuliScript> {
+        var result = Set<KartuliScript>()
         for scalar in unicodeScalars {
             if let script = scalar.kartuliScript { result.insert(script) }
         }
@@ -17,15 +17,15 @@ extension StringProtocol {
     }
 
     /// The script with the most letters, or `nil` if the string has no letters.
-    /// Ties are broken by the order of `Script.allCases`.
+    /// Ties are broken by the order of `KartuliScript.allCases`.
     ///
     /// ყველაზე მეტი ასოს მქონე დამწერლობა, ან `nil`, თუ ასოები არ არის.
-    public var dominantKartuliScript: Script? {
-        var counts: [Script: Int] = [:]
+    public var dominantKartuliScript: KartuliScript? {
+        var counts: [KartuliScript: Int] = [:]
         for scalar in unicodeScalars {
             if let script = scalar.kartuliScript { counts[script, default: 0] += 1 }
         }
-        return Script.allCases
+        return KartuliScript.allCases
             .filter { counts[$0] != nil }
             .max { counts[$0]! < counts[$1]! }
     }

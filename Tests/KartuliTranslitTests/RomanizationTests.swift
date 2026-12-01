@@ -13,20 +13,20 @@ import KartuliTestSupport
 struct RomanizationTests {
     @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("translit/romanize"))
     func shared(_ example: SharedCase) throws {
-        let mark: Romanization.EjectiveMark = switch example.options["ejectiveMark"]?.string ?? "none" {
+        let mark: KartuliRomanization.EjectiveMark = switch example.options["ejectiveMark"]?.string ?? "none" {
         case "apostrophe": .apostrophe
         case "typographicApostrophe": .typographicApostrophe
         default: .none
         }
         let input = try #require(example.input.string)
-        #expect(input.romanized(Romanization(ejectiveMark: mark)) == example.expected.string)
+        #expect(input.romanized(KartuliRomanization(ejectiveMark: mark)) == example.expected.string)
     }
 
     @Test("Swift table = shared JSON table / Swift-ის ცხრილი = საერთო JSON ცხრილი")
     func tableMatchesSharedData() throws {
         let data = SharedRules.json("data/translit/romanization")
-        func entries(_ key: String) throws -> [Unicode.Scalar: Romanization.Entry] {
-            var result: [Unicode.Scalar: Romanization.Entry] = [:]
+        func entries(_ key: String) throws -> [Unicode.Scalar: KartuliRomanization.Entry] {
+            var result: [Unicode.Scalar: KartuliRomanization.Entry] = [:]
             for item in try #require(data[key]?.array) {
                 let georgian = try #require(item["georgian"]?.string?.unicodeScalars.first)
                 let latin = try #require(item["latin"]?.string)
@@ -34,8 +34,8 @@ struct RomanizationTests {
             }
             return result
         }
-        #expect(try entries("letters") == Romanization.table)
-        #expect(try entries("archaic") == Romanization.archaic)
+        #expect(try entries("letters") == KartuliRomanization.table)
+        #expect(try entries("archaic") == KartuliRomanization.archaic)
         #expect(data["ejectiveMarks"]?["apostrophe"]?.string == "'")
         #expect(data["ejectiveMarks"]?["typographicApostrophe"]?.string == "\u{2019}")
     }
@@ -43,7 +43,7 @@ struct RomanizationTests {
     @Test("Default is without apostrophes / ნაგულისხმევი აპოსტროფების გარეშეა")
     func defaultHasNoApostrophes() {
         #expect("წყალტუბო".romanized() == "tsqaltubo")
-        #expect(Romanization() == .national)
+        #expect(KartuliRomanization() == .national)
     }
 
     @Test("No Georgian letter is left in the output / შედეგში ქართული ასო არ რჩება")
@@ -51,7 +51,7 @@ struct RomanizationTests {
         let values: [UInt32] = Array(0x10D0...0x10FA) + [0x10FC, 0x10FD, 0x10FE, 0x10FF]
         let scalars: [Unicode.Scalar] = values.compactMap { Unicode.Scalar($0) }
         let all: String = scalars.map { String($0) }.joined()
-        for romanization in [Romanization.national, .nationalWithApostrophes] {
+        for romanization in [KartuliRomanization.national, .nationalWithApostrophes] {
             #expect(all.romanized(romanization).containsGeorgian == false)
             #expect(all.mkhedruliToMtavruli().romanized(romanization).containsGeorgian == false)
             #expect(all.mkhedruliToAsomtavruli().romanized(romanization).containsGeorgian == false)

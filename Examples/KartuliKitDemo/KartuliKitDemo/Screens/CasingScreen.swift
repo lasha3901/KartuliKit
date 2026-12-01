@@ -8,7 +8,7 @@ struct CasingScreen: View {
     @State private var text = "ბაღდათი Baghdati"
     @State private var preserve = false
 
-    private var mode: GeorgianUppercasing { preserve ? .preserve : .mtavruli }
+    private var mode: KartuliUppercasing { preserve ? .preserve : .mtavruli }
 
     var body: some View {
         Form {

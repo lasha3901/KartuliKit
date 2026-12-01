@@ -26,8 +26,8 @@ import KartuliCore
 
 ### Scripts / დამწერლობები
 
-- ``Script``
+- ``KartuliScript``
 
 ### Normalization / ნორმალიზაცია
 
-- ``NormalizationOptions``
+- ``KartuliNormalizationOptions``

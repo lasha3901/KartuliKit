@@ -17,8 +17,8 @@ always written with spaces, never with dashes.
 import KartuliFormat
 import KartuliNumbers
 
-Money(1234, 50, .lari).kartuliFormatted()               // "1 234.50 ₾"
-Money(5, 0, .dollar).kartuliFormatted()                 // "5 $"
+KartuliMoney(1234, 50, .lari).formatted()               // "1 234.50 ₾"
+KartuliMoney(5, 0, .dollar).formatted()                 // "5 $"
 KartuliPhoneNumber("555-12-34-56")?.formatted()          // "+995 555 12 34 56"
 KartuliPhoneNumber("0322123456")?.formatted(.local)      // "032 2 12 34 56"
 ```

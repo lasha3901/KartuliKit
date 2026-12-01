@@ -29,8 +29,8 @@ import KartuliTranslit
 
 ### Romanization / რომანიზაცია
 
-- ``Romanization``
+- ``KartuliRomanization``
 
 ### Keyboard layout / კლავიატურის განლაგება
 
-- ``LayoutConversion``
+- ``KartuliLayoutConversion``

@@ -7,12 +7,12 @@ import SwiftUI
 struct NumbersScreen: View {
     @State private var numberText = "1984"
     @State private var amountText = "5.30"
-    @State private var currency = Money.Currency.lari
+    @State private var currency = KartuliMoney.Currency.lari
     @State private var includeZeroMajor = false
     @State private var includeZeroMinor = false
 
     private var number: Int? { Int(numberText.filter { !$0.isWhitespace }) }
-    private var money: Money? { Money(parsing: amountText, currency: currency) }
+    private var money: KartuliMoney? { KartuliMoney(parsing: amountText, currency: currency) }
 
     var body: some View {
         Form {
@@ -37,7 +37,7 @@ struct NumbersScreen: View {
                     .keyboardType(.numbersAndPunctuation)
                     #endif
                 Picker("ვალუტა", selection: $currency) {
-                    ForEach(Money.Currency.allCases, id: \.self) { currency in
+                    ForEach(KartuliMoney.Currency.allCases, id: \.self) { currency in
                         Text(currency.majorUnitName).tag(currency)
                     }
                 }
@@ -46,8 +46,8 @@ struct NumbersScreen: View {
                 Toggle("includeZeroMinor", isOn: $includeZeroMinor).font(.callout.monospaced())
                 if let money {
                     ResultRow(
-                        "kartuliWords(includeZeroMajor:includeZeroMinor:)",
-                        money.kartuliWords(includeZeroMajor: includeZeroMajor, includeZeroMinor: includeZeroMinor)
+                        "words(includeZeroMajor:includeZeroMinor:)",
+                        money.words(includeZeroMajor: includeZeroMajor, includeZeroMinor: includeZeroMinor)
                     )
                 } else {
                     Text("მაგალითად 5.30").foregroundStyle(.secondary)
@@ -58,7 +58,7 @@ struct NumbersScreen: View {
     }
 }
 
-extension Money {
+extension KartuliMoney {
     /// Reads "5.30", "5,30", "-12", "1 234.5" into minor units, or `nil`.
     /// კითხულობს „5.30“, „5,30“, „-12“, „1 234.5“ წვრილ ერთეულებად, ან `nil`.
     init?(parsing text: String, currency: Currency) {

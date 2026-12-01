@@ -37,7 +37,7 @@ KartuliText("შენახვა Save")
 
 ### Casing / რეგისტრი
 
-- ``GeorgianUppercasing``
+- ``KartuliUppercasing``
 
 ### SwiftUI
 
