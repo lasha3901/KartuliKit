@@ -5,7 +5,11 @@
 ///
 /// ნაბიჯები, რომლებსაც ``Swift/StringProtocol/kartuliNormalized(_:)`` ასრულებს.
 public struct KartuliNormalizationOptions: OptionSet, Sendable, Hashable {
+    /// The bits of the set options. / ჩართული ნაბიჯების ბიტები.
     public let rawValue: Int
+    /// Creates options from bits; prefer the named options. / ქმნის ბიტებიდან; უმჯობესია სახელიანი ნაბიჯები.
+    ///
+    /// - Parameter rawValue: The bits. / ბიტები.
     public init(rawValue: Int) { self.rawValue = rawValue }
 
     /// Mtavruli → Mkhedruli. / მთავრული → მხედრული.
@@ -35,6 +39,10 @@ extension StringProtocol {
     ///
     /// Swift already compares strings by canonical equivalence, so Unicode NFC is not needed here.
     /// Swift სტრიქონებს უკვე კანონიკური ეკვივალენტობით ადარებს, ამიტომ NFC აქ საჭირო არ არის.
+    ///
+    /// - Parameter options: The steps to apply. Default ``KartuliNormalizationOptions/default``.
+    ///   შესასრულებელი ნაბიჯები. ნაგულისხმევად ``KartuliNormalizationOptions/default``.
+    /// - Returns: The normalized string. / ნორმალიზებული სტრიქონი.
     public func kartuliNormalized(_ options: KartuliNormalizationOptions = .default) -> String {
         var scalars = String.UnicodeScalarView()
         var pendingSpace = false

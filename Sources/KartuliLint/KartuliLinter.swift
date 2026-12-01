@@ -16,8 +16,13 @@ import KartuliTypography
 /// }
 /// ```
 public struct KartuliLinter: Sendable {
+    /// The rules, severities, allowed words and glossary. / წესები, დონეები, დაშვებული სიტყვები და გლოსარი.
     public var configuration: LintConfiguration
 
+    /// Creates a linter. / ქმნის lint-ს.
+    ///
+    /// - Parameter configuration: The configuration. Default: every rule at its default severity, no glossary.
+    ///   კონფიგურაცია. ნაგულისხმევად: ყველა წესი ნაგულისხმევი დონით, გლოსარის გარეშე.
     public init(configuration: LintConfiguration = LintConfiguration()) {
         self.configuration = configuration
     }
@@ -25,8 +30,11 @@ public struct KartuliLinter: Sendable {
     /// One finding for a single string, before it has a file and line.
     /// ერთი სტრიქონის შედეგი, ფაილისა და ხაზის გარეშე.
     public struct Finding: Sendable, Hashable {
+        /// The rule that found it. / წესი, რომელმაც იპოვა.
         public var rule: LintRule
+        /// The severity from the configuration. / დონე კონფიგურაციიდან.
         public var severity: LintSeverity
+        /// What is wrong and what to write instead. / რა არის არასწორი და რა უნდა ეწეროს.
         public var message: String
     }
 
@@ -36,6 +44,12 @@ public struct KartuliLinter: Sendable {
     /// ```swift
     /// KartuliLinter().check("Cancel", source: "Cancel").map(\.rule)  // [.untranslated]
     /// ```
+    ///
+    /// - Parameters:
+    ///   - value: The Georgian string, or `nil` if it is missing. / ქართული სტრიქონი, ან `nil`, თუ აკლია.
+    ///   - source: The source (usually English) string, for placeholders and „untranslated“. / წყარო სტრიქონი.
+    ///   - sourceIsKey: `true` when `source` is the key itself. / `true`, როცა `source` თვითონ გასაღებია.
+    /// - Returns: The findings, without rules that are off. / შედეგები, გამორთული წესების გარეშე.
     public func check(_ value: String?, source: String? = nil, sourceIsKey: Bool = false) -> [Finding] {
         var findings: [Finding] = []
         func add(_ rule: LintRule, _ message: String) {
@@ -100,6 +114,11 @@ public struct KartuliLinter: Sendable {
     }
 
     /// Checks entries read from `file`. / ამოწმებს `file`-იდან წაკითხულ ჩანაწერებს.
+    ///
+    /// - Parameters:
+    ///   - entries: The entries. / ჩანაწერები.
+    ///   - file: The path shown in the diagnostics. / გზა, რომელიც შედეგებში ჩანს.
+    /// - Returns: One diagnostic per finding. / თითო შედეგზე ერთი diagnostic.
     public func lint(_ entries: [LocalizedEntry], file: String) -> [LintDiagnostic] {
         entries.flatMap { entry in
             check(entry.value, source: entry.source, sourceIsKey: entry.sourceIsKey).map {
@@ -114,6 +133,12 @@ public struct KartuliLinter: Sendable {
     ///
     /// კითხულობს და ამოწმებს `.xcstrings` ან `.strings` ფაილს. `ka.lproj/X.strings`-ის წყაროა გვერდით
     /// არსებული `en.lproj/X.strings` ან `Base.lproj/X.strings`.
+    ///
+    /// - Parameters:
+    ///   - url: The file. / ფაილი.
+    ///   - displayPath: The path shown in the diagnostics. Default `url.path`. / გზა, რომელიც შედეგებში ჩანს.
+    /// - Returns: The diagnostics. / შედეგები.
+    /// - Throws: ``LintInputError`` for a file that cannot be read or parsed. / ``LintInputError``, თუ ფაილი ვერ იკითხება.
     public func lintFile(at url: URL, displayPath: String? = nil) throws -> [LintDiagnostic] {
         let path = displayPath ?? url.path
         switch url.pathExtension.lowercased() {
@@ -154,6 +179,9 @@ public struct KartuliLinter: Sendable {
 
     /// The files to check under `url`: every `.xcstrings`, and `.strings` inside `<language>.lproj`.
     /// შესამოწმებელი ფაილები `url`-ში: ყველა `.xcstrings` და `.strings` `<language>.lproj`-ში.
+    ///
+    /// - Parameter url: A folder, or one file. / საქაღალდე ან ერთი ფაილი.
+    /// - Returns: The files. / ფაილები.
     public func localizationFiles(in url: URL) -> [URL] {
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue else {

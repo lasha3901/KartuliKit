@@ -24,12 +24,32 @@ public struct GlossaryEntry: Sendable, Hashable {
     /// An optional note shown with the warning. / არასავალდებულო შენიშვნა.
     public var note: String?
 
+    /// Creates an entry with several patterns. / ქმნის ჩანაწერს რამდენიმე ნიმუშით.
+    ///
+    /// ```swift
+    /// GlossaryEntry(avoid: ["დასეივებ*", "სეივ*"], use: "შენახვა")
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - avoid: Patterns to avoid; `*` at the end matches the start of a word. / ასარიდებელი ნიმუშები; ბოლოში `*` სიტყვის დასაწყისს ემთხვევა.
+    ///   - use: The term to use instead. / რა უნდა ეწეროს.
+    ///   - note: An optional note shown with the warning. / არასავალდებულო შენიშვნა.
     public init(avoid: [String], use: String, note: String? = nil) {
         self.avoid = avoid
         self.use = use
         self.note = note
     }
 
+    /// Creates an entry with one pattern. / ქმნის ჩანაწერს ერთი ნიმუშით.
+    ///
+    /// ```swift
+    /// GlossaryEntry(avoid: "ავარი*", use: "საგზაო შემთხვევა")
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - avoid: The pattern to avoid; `*` at the end matches the start of a word. / ასარიდებელი ნიმუში; ბოლოში `*` სიტყვის დასაწყისს ემთხვევა.
+    ///   - use: The term to use instead. / რა უნდა ეწეროს.
+    ///   - note: An optional note shown with the warning. / არასავალდებულო შენიშვნა.
     public init(avoid: String, use: String, note: String? = nil) {
         self.init(avoid: [avoid], use: use, note: note)
     }
@@ -39,8 +59,12 @@ public struct GlossaryEntry: Sendable, Hashable {
 ///
 /// გლოსარის ჩანაწერების სია.
 public struct Glossary: Sendable, Hashable {
+    /// The entries, in order. / ჩანაწერები, რიგით.
     public var entries: [GlossaryEntry]
 
+    /// Creates a glossary. / ქმნის გლოსარს.
+    ///
+    /// - Parameter entries: The entries. Default none. / ჩანაწერები. ნაგულისხმევად არც ერთი.
     public init(_ entries: [GlossaryEntry] = []) {
         self.entries = entries
     }
@@ -66,6 +90,7 @@ public struct Glossary: Sendable, Hashable {
     public struct Match: Sendable, Hashable {
         /// The words found, as written in the text. / ნაპოვნი სიტყვები, როგორც ტექსტშია.
         public var found: String
+        /// The entry that matched. / ჩანაწერი, რომელიც დაემთხვა.
         public var entry: GlossaryEntry
     }
 
@@ -75,6 +100,9 @@ public struct Glossary: Sendable, Hashable {
     /// ```swift
     /// Glossary.builtin.matches(in: "ფაილის დასეივება ვერ მოხერხდა").first?.entry.use  // "შენახვა"
     /// ```
+    ///
+    /// - Parameter text: The text to check. / შესამოწმებელი ტექსტი.
+    /// - Returns: The matches; empty when the text is fine. / დამთხვევები; ცარიელი, თუ ტექსტი სწორია.
     public func matches(in text: String) -> [Match] {
         let words = Self.words(text)
         let keys = words.map { Self.key($0) }

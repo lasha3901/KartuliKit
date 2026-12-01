@@ -5,14 +5,22 @@ import Foundation
 
 /// An error in a configuration or glossary file. / შეცდომა კონფიგურაციის ან გლოსარის ფაილში.
 public struct LintInputError: Error, Sendable, Hashable, CustomStringConvertible {
+    /// What is wrong, with the file name. / რა არის არასწორი, ფაილის სახელით.
     public var message: String
+    /// Creates an error. / ქმნის შეცდომას.
+    ///
+    /// - Parameter message: What is wrong. / რა არის არასწორი.
     public init(_ message: String) { self.message = message }
+    /// The message. / შეტყობინება.
     public var description: String { message }
 }
 
 extension Glossary {
     /// Reads a glossary file: `.json`, or `.yaml` / `.yml`.
     /// კითხულობს გლოსარის ფაილს: `.json`, ან `.yaml` / `.yml`.
+    ///
+    /// - Parameter url: The glossary file. / გლოსარის ფაილი.
+    /// - Throws: ``LintInputError`` for a file that cannot be read or parsed. / ``LintInputError``, თუ ფაილი ვერ იკითხება.
     public init(contentsOf url: URL) throws {
         let data = try Data(contentsOf: url)
         switch url.pathExtension.lowercased() {
@@ -28,6 +36,9 @@ extension Glossary {
 
     /// JSON: a list of `{"avoid": "…" or ["…"], "use": "…", "note": "…"}`, or `{"glossary": [ … ]}`.
     /// JSON: `{"avoid": "…" ან ["…"], "use": "…", "note": "…"}`-ების სია, ან `{"glossary": [ … ]}`.
+    ///
+    /// - Parameter data: The JSON. / JSON.
+    /// - Throws: ``LintInputError`` for invalid JSON or an entry without `avoid` or `use`. / ``LintInputError`` არასწორი JSON-ისთვის ან ჩანაწერისთვის `avoid`-ის ან `use`-ის გარეშე.
     public init(json data: Data) throws {
         let object: Any
         do {
@@ -61,6 +72,9 @@ extension Glossary {
     /// - avoid: [დასეივებ*, სეივ*]
     ///   use: შენახვა
     /// ```
+    ///
+    /// - Parameter text: The YAML text. / YAML ტექსტი.
+    /// - Throws: ``LintInputError`` for a line it cannot read or an entry without `avoid` or `use`. / ``LintInputError`` წაუკითხავი ხაზისთვის ან ჩანაწერისთვის `avoid`-ის ან `use`-ის გარეშე.
     public init(yaml text: String) throws {
         var items: [[String: Any]] = []
         var lastKey: String?

@@ -11,7 +11,30 @@
 /// KartuliMonth.november.name(.inside)    // "ნოემბერში"
 /// ```
 public enum KartuliMonth: Int, Sendable, Hashable, CaseIterable {
-    case january = 1, february, march, april, may, june, july, august, september, october, november, december
+    /// იანვარი
+    case january = 1
+    /// თებერვალი
+    case february
+    /// მარტი
+    case march
+    /// აპრილი
+    case april
+    /// მაისი
+    case may
+    /// ივნისი
+    case june
+    /// ივლისი
+    case july
+    /// აგვისტო
+    case august
+    /// სექტემბერი
+    case september
+    /// ოქტომბერი
+    case october
+    /// ნოემბერი
+    case november
+    /// დეკემბერი
+    case december
 
     /// A form of a month name. / თვის სახელის ფორმა.
     public enum Form: Sendable, Hashable, CaseIterable {
@@ -31,6 +54,9 @@ public enum KartuliMonth: Int, Sendable, Hashable, CaseIterable {
 
     /// The name in `form`. Forms confirmed by a native speaker.
     /// სახელი `form` ფორმაში. ფორმები დადასტურებულია.
+    ///
+    /// - Parameter form: The form. Default ``Form/nominative``. / ფორმა. ნაგულისხმევად ``Form/nominative``.
+    /// - Returns: The month name. / თვის სახელი.
     public func name(_ form: Form = .nominative) -> String {
         let forms = Self.table[rawValue - 1]
         switch form {
@@ -57,7 +83,20 @@ public enum KartuliMonth: Int, Sendable, Hashable, CaseIterable {
 /// KartuliWeekday.monday.name(.recurring)   // "ორშაბათობით"  (ორშაბათობით დახურულია)
 /// ```
 public enum KartuliWeekday: Int, Sendable, Hashable, CaseIterable {
-    case sunday = 1, monday, tuesday, wednesday, thursday, friday, saturday
+    /// კვირა
+    case sunday = 1
+    /// ორშაბათი
+    case monday
+    /// სამშაბათი
+    case tuesday
+    /// ოთხშაბათი
+    case wednesday
+    /// ხუთშაბათი
+    case thursday
+    /// პარასკევი
+    case friday
+    /// შაბათი
+    case saturday
 
     /// A form of a weekday name. There is no -ში form for weekdays.
     /// კვირის დღის ფორმა. -ში ფორმა კვირის დღეებს არ აქვს.
@@ -77,6 +116,9 @@ public enum KartuliWeekday: Int, Sendable, Hashable, CaseIterable {
     }
 
     /// The name in `form`. / სახელი `form` ფორმაში.
+    ///
+    /// - Parameter form: The form. Default ``Form/nominative``. / ფორმა. ნაგულისხმევად ``Form/nominative``.
+    /// - Returns: The weekday name. / კვირის დღის სახელი.
     public func name(_ form: Form = .nominative) -> String {
         let forms = Self.table[rawValue - 1]
         switch form {

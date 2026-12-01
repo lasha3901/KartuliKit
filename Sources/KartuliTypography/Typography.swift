@@ -89,6 +89,8 @@ extension StringProtocol {
     /// ```swift
     /// "თბილისი".kartuliQuoted()  // "„თბილისი“"
     /// ```
+    ///
+    /// - Returns: The text between „ and “. / ტექსტი „ და “ ბრჭყალებს შორის.
     public func kartuliQuoted() -> String {
         String(GeorgianQuotes.open) + String(self) + String(GeorgianQuotes.close)
     }
@@ -116,6 +118,10 @@ extension StringProtocol {
     /// "ღილაკი \"Save\"".kartuliTypographyFixed()             // unchanged / უცვლელი
     /// "თბილისი — დედაქალაქი".kartuliTypographyFixed()        // unchanged / უცვლელი
     /// ```
+    ///
+    /// - Parameter options: The fixes to apply. Default ``KartuliTypographyOptions/default``.
+    ///   შესასრულებელი გასწორებები. ნაგულისხმევად ``KartuliTypographyOptions/default``.
+    /// - Returns: The fixed string. / გასწორებული სტრიქონი.
     public func kartuliTypographyFixed(_ options: KartuliTypographyOptions = .default) -> String {
         let characters = Array(self)
         let quotes = options.contains(.quotes) ? QuoteScan(characters).replacements : [:]

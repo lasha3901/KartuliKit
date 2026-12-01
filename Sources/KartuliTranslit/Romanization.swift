@@ -33,6 +33,9 @@ public struct KartuliRomanization: Sendable, Hashable {
     public var ejectiveMark: EjectiveMark
 
     /// Creates settings. / ქმნის პარამეტრებს.
+    ///
+    /// - Parameter ejectiveMark: How ejectives are marked. Default ``EjectiveMark/none``.
+    ///   მკვეთრების აღნიშვნა. ნაგულისხმევად ``EjectiveMark/none``.
     public init(ejectiveMark: EjectiveMark = .none) {
         self.ejectiveMark = ejectiveMark
     }
@@ -47,6 +50,15 @@ public struct KartuliRomanization: Sendable, Hashable {
 
     /// The romanization of one Mkhedruli letter, or `nil` if the letter is not in the table.
     /// ერთი მხედრული ასოს რომანიზაცია, ან `nil`, თუ ასო ცხრილში არ არის.
+    ///
+    /// ```swift
+    /// KartuliRomanization.national.latin(for: "ღ")                  // "gh"
+    /// KartuliRomanization.nationalWithApostrophes.latin(for: "წ")  // "ts'"
+    /// KartuliRomanization.national.latin(for: "a")                  // nil
+    /// ```
+    ///
+    /// - Parameter letter: A Mkhedruli letter. / მხედრული ასო.
+    /// - Returns: The Latin letters, or `nil`. / ლათინური ასოები, ან `nil`.
     public func latin(for letter: Unicode.Scalar) -> String? {
         guard let entry = Self.table[letter] ?? Self.archaic[letter] else { return nil }
         guard entry.isEjective else { return entry.latin }
@@ -82,6 +94,10 @@ extension StringProtocol {
     /// (Mtavruli is used for whole words, never for a first letter only).
     /// მხედრულს რეგისტრი არ აქვს, ამიტომ შედეგი lowercase-ია. მთავრული ხდება uppercase ლათინური
     /// (მთავრულით მთლიანი სიტყვა იწერება და არასდროს მხოლოდ პირველი ასო).
+    ///
+    /// - Parameter romanization: The settings. Default ``KartuliRomanization/national``.
+    ///   პარამეტრები. ნაგულისხმევად ``KartuliRomanization/national``.
+    /// - Returns: The romanized string, with no Georgian letters left. / რომანიზებული სტრიქონი, ქართული ასოების გარეშე.
     public func kartuliRomanized(_ romanization: KartuliRomanization = .national) -> String {
         var result = ""
         result.reserveCapacity(unicodeScalars.underestimatedCount * 2)

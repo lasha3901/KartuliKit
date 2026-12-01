@@ -20,6 +20,12 @@ public enum KartuliDurationStyle: Sendable, Hashable, CaseIterable {
 /// kartuliDuration(seconds: 7200)                 // "2 საათი"
 /// kartuliDuration(seconds: 3930, style: .short)  // "1 სთ 5 წთ 30 წმ"
 /// ```
+///
+/// - Parameters:
+///   - seconds: The duration in seconds. / ხანგრძლივობა წამებში.
+///   - style: Full words or short units. Default ``KartuliDurationStyle/full``.
+///     სრული სიტყვები ან მოკლე ერთეულები. ნაგულისხმევად ``KartuliDurationStyle/full``.
+/// - Returns: The duration as text. / ხანგრძლივობა ტექსტად.
 public func kartuliDuration(seconds: Double, style: KartuliDurationStyle = .full) -> String {
     let total = seconds.isFinite ? Int(abs(seconds).rounded(.down)) : 0
     var rest = total

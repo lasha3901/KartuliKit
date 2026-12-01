@@ -39,6 +39,10 @@ extension StringProtocol {
     ///
     /// Asomtavruli and Nuskhuri (Khutsuri) keep their standard Unicode casing in both modes.
     /// ასომთავრული და ნუსხური (ხუცური) ორივე რეჟიმში Unicode-ის სტანდარტულ რეგისტრს იცავს.
+    ///
+    /// - Parameter georgian: What happens to Mkhedruli letters. Default ``KartuliUppercasing/mtavruli``.
+    ///   რა ემართება მხედრულ ასოებს. ნაგულისხმევად ``KartuliUppercasing/mtavruli``.
+    /// - Returns: The uppercased string. / uppercase სტრიქონი.
     public func kartuliUppercased(georgian: KartuliUppercasing = .mtavruli) -> String {
         switch georgian {
         case .mtavruli:
@@ -54,6 +58,11 @@ extension StringProtocol {
 
     /// `true` if the string contains at least one Mtavruli letter.
     /// `true`, თუ სტრიქონში ერთი მთავრული ასო მაინც არის.
+    ///
+    /// ```swift
+    /// "ᲑᲐᲦᲓᲐᲗᲘ".containsMtavruli  // true
+    /// "ბაღდათი".containsMtavruli  // false
+    /// ```
     public var containsMtavruli: Bool {
         unicodeScalars.contains { $0.kartuliScript == .mtavruli }
     }

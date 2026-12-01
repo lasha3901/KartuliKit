@@ -22,6 +22,19 @@ extension Date {
     ///
     /// Under 24 hours counts minutes and hours; from 24 hours on, calendar days in `timeZone`.
     /// 24 საათამდე ითვლება წუთები და საათები; 24 საათიდან - კალენდარული დღეები `timeZone`-ში.
+    ///
+    /// ```swift
+    /// fiveMinutesAgo.kartuliRelative()                  // "5 წუთის წინ"
+    /// fiveMinutesAgo.kartuliRelative(numbers: .words)   // "ხუთი წუთის წინ"
+    /// inTwoYears.kartuliRelative(numbers: .words)       // "ორ წელიწადში"
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - reference: The date to compare with. Default now. / შესადარებელი თარიღი. ნაგულისხმევად ახლა.
+    ///   - numbers: Digits („5 წუთის წინ“) or words („ხუთი წუთის წინ“). Default `.digits`.
+    ///     ციფრები ან სიტყვები. ნაგულისხმევად ციფრები.
+    ///   - timeZone: The time zone for calendar days. Default `.current`. / სასაათო სარტყელი კალენდარული დღეებისთვის.
+    /// - Returns: The phrase. / ფრაზა.
     public func kartuliRelative(
         to reference: Date = Date(),
         numbers: KartuliNumberStyle = .digits,

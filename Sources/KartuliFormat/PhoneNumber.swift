@@ -22,25 +22,40 @@
 public struct KartuliPhoneNumber: Sendable, Hashable, CustomStringConvertible {
     /// Mobile or landline. / მობილური ან სტაციონარული.
     public enum Kind: Sendable, Hashable, CaseIterable {
+        /// Mobile, starts with 5: „555 12 34 56“. / მობილური, 5-ით იწყება.
         case mobile
+        /// Landline, area code starts with 3 or 4: „032 2 12 34 56“. / სტაციონარული, კოდი 3-ით ან 4-ით იწყება.
         case landline
     }
 
     /// How the number is written. / როგორ იწერება ნომერი.
     public enum Style: Sendable, Hashable, CaseIterable {
-        /// „+995 555 12 34 56“, „+995 32 2 12 34 56“
+        /// With the country code: „+995 555 12 34 56“, „+995 32 2 12 34 56“.
+        /// ქვეყნის კოდით: „+995 555 12 34 56“, „+995 32 2 12 34 56“.
         case international
-        /// „555 12 34 56“, „032 2 12 34 56“
+        /// Inside Georgia, landlines with 0: „555 12 34 56“, „032 2 12 34 56“.
+        /// საქართველოს შიგნით, სტაციონარული 0-ით: „555 12 34 56“, „032 2 12 34 56“.
         case local
     }
 
     /// The 9 digits without the country code. / 9 ციფრი ქვეყნის კოდის გარეშე.
     public let nationalNumber: String
+    /// Mobile or landline. / მობილური ან სტაციონარული.
     public let kind: Kind
     /// The landline area code (`32` Tbilisi, `422` Batumi), `nil` for mobiles.
     /// სტაციონარულის კოდი (`32` თბილისი, `422` ბათუმი), მობილურისთვის `nil`.
     public let areaCode: String?
 
+    /// Reads a phone number from what a person typed, or returns `nil` if it is not a Georgian number.
+    /// კითხულობს ადამიანის აკრეფილ ნომერს, ან აბრუნებს `nil`-ს, თუ ქართული ნომერი არ არის.
+    ///
+    /// ```swift
+    /// KartuliPhoneNumber("+995 (555) 12-34-56")?.kind  // .mobile
+    /// KartuliPhoneNumber("0422 27 12 34")?.areaCode    // "422"
+    /// KartuliPhoneNumber("12345")                      // nil
+    /// ```
+    ///
+    /// - Parameter text: The number as typed. / ნომერი, როგორც აკრიფეს.
     public init?(_ text: String) {
         var digits = ""
         var sawPlus = false
@@ -82,6 +97,15 @@ public struct KartuliPhoneNumber: Sendable, Hashable, CustomStringConvertible {
 
     /// The number with spaces, never with dashes.
     /// ნომერი ჰარებით, ტირეების გარეშე.
+    ///
+    /// ```swift
+    /// KartuliPhoneNumber("0422271234")?.formatted()        // "+995 422 27 12 34"
+    /// KartuliPhoneNumber("0422271234")?.formatted(.local)  // "0422 27 12 34"
+    /// ```
+    ///
+    /// - Parameter style: International or local. Default ``Style/international``.
+    ///   საერთაშორისო ან ადგილობრივი. ნაგულისხმევად ``Style/international``.
+    /// - Returns: The number as text. / ნომერი ტექსტად.
     public func formatted(_ style: Style = .international) -> String {
         let sizes: [Int] = switch (kind, areaCode?.count) {
         case (.landline, 2?): Self.groups.landlineTwoDigitArea
@@ -102,6 +126,7 @@ public struct KartuliPhoneNumber: Sendable, Hashable, CustomStringConvertible {
     /// The number for links and dialing: `+995555123456`. / ნომერი ბმულებისა და დარეკვისთვის.
     public var e164: String { "+995" + nationalNumber }
 
+    /// The international form, „+995 555 12 34 56“. / საერთაშორისო ფორმა.
     public var description: String { formatted() }
 
     // Digit groups (`groups`): SharedRules.generated.swift, from `rules/data/format/phone-number.json`.
