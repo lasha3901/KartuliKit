@@ -175,15 +175,6 @@ extension Sequence {
 
 /// Scores and typo limits. / ქულები და შეცდომების ზღვრები.
 ///
-/// Shared source: `rules/data/search/scoring.json`; a test compares them.
-/// საერთო წყარო: `rules/data/search/scoring.json`; ტესტი ადარებს.
-enum SearchScores {
-    static let exact = 1.0
-    static let prefix = 0.9
-    static let wordForm = 0.85
-    static let typo = (base: 0.8, step: 0.1)
-    static let typoInPrefix = (base: 0.7, step: 0.1)
-    /// Typos forgiven by `.automatic`, by query word length; the first row that fits.
-    /// `.automatic`-ის ნაპატიები შეცდომები სიტყვის სიგრძით; პირველი შესაფერისი რიგი.
-    static let automaticTypos: [(minLength: Int, typos: Int)] = [(8, 2), (4, 1), (0, 0)]
-}
+/// The values: SharedRules.generated.swift, from `rules/data/search/scoring.json`.
+/// მნიშვნელობები: SharedRules.generated.swift, `rules/data/search/scoring.json`-იდან.
+enum SearchScores {}

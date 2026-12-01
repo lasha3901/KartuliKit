@@ -41,14 +41,6 @@ public func kartuliDuration(seconds: Double, style: KartuliDurationStyle = .full
 
 /// Duration units, largest first. / ხანგრძლივობის ერთეულები, უდიდესიდან.
 ///
-/// Shared source: `rules/data/dates/duration.json`; a test compares them.
-/// საერთო წყარო: `rules/data/dates/duration.json`; ტესტი ადარებს.
-enum DurationUnits {
-    static let all: [(seconds: Int, full: String, short: String)] = [
-        (86400, "დღე", "დღ"),
-        (3600, "საათი", "სთ"),
-        (60, "წუთი", "წთ"),
-        (1, "წამი", "წმ"),
-    ]
-    static let joiner = "და"
-}
+/// The units: SharedRules.generated.swift, from `rules/data/dates/duration.json`.
+/// ერთეულები: SharedRules.generated.swift, `rules/data/dates/duration.json`-იდან.
+enum DurationUnits {}

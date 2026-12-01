@@ -107,3 +107,7 @@ jobs:
         run: |
           swift build --package-path Examples/LintPluginSample 2>&1 | tee plugin.log
           grep -q "\[glossary\]" plugin.log
+      # The Swift tables must be generated from the current rules/data JSON.
+      # Swift-ის ცხრილები rules/data-ს მიმდინარე JSON-იდან უნდა იყოს გენერირებული.
+      - name: Generated tables are up to date
+        run: swift run --package-path Tools/RulesGenerator rules-generator --check

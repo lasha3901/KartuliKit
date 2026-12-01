@@ -26,35 +26,8 @@ enum SearchKeys {
         return string.split { !($0.isLetter || $0.isNumber) }
     }
 
-    // Shared source for `digraphs`, `singles` and `maxVariants`: `rules/data/search/query-letters.json`;
-    // a test compares them. / საერთო წყარო: `rules/data/search/query-letters.json`; ტესტი ადარებს.
-
-    /// Latin digraphs of the National System, read as one sound. / ეროვნული სისტემის ორასოიანი ბგერები.
-    static let digraphs: [String: [String]] = [
-        "ch": ["ch"], "sh": ["sh"], "kh": ["kh"], "gh": ["gh"], "ts": ["ts"], "dz": ["dz"], "zh": ["zh"],
-        // Informal / არაფორმალური
-        "dj": ["j"],
-    ]
-
-    /// Alternatives for a single Latin character typed by the user, as key fragments.
-    /// Keys follow the Georgian keyboard layout (with Shift) and the informal habits Lasha confirmed:
-    /// x = ხ, g = ღ, dj = ჯ, y = ყ, w = წ or ჭ.
-    ///
-    /// მომხმარებლის მიერ აკრეფილი ლათინური ასოს ვარიანტები. მიჰყვება ქართულ განლაგებას (Shift-ითაც)
-    /// და Lasha-ს დადასტურებულ ჩვევებს: x = ხ, g = ღ, dj = ჯ, y = ყ, w = წ ან ჭ.
-    static let singles: [Character: [String]] = [
-        "a": ["a"], "b": ["b"], "c": ["ts"], "d": ["d"], "e": ["e"], "f": ["p"], "g": ["g", "gh"],
-        "h": ["h"], "i": ["i"], "j": ["j"], "k": ["k"], "l": ["l"], "m": ["m"], "n": ["n"], "o": ["o"],
-        "p": ["p"], "q": ["q", "k"], "r": ["r"], "s": ["s"], "t": ["t"], "u": ["u"], "v": ["v"],
-        "w": ["ts", "ch"], "x": ["kh"], "y": ["q"], "z": ["z"],
-        // Shift on the Georgian layout, or just a capital letter.
-        // Shift ქართულ განლაგებაზე, ან უბრალოდ დიდი ასო.
-        "R": ["gh", "r"], "W": ["ch", "ts"], "T": ["t"], "S": ["sh", "s"], "J": ["zh", "j"],
-        "Z": ["dz", "z"], "C": ["ch", "ts"],
-    ]
-
-    /// The most variants built for one query word. / ერთი სიტყვის ვარიანტების მაქსიმუმი.
-    static let maxVariants = 64
+    // `digraphs`, `singles`, `maxVariants`: SharedRules.generated.swift, from `rules/data/search/query-letters.json`.
+    // ცხრილები: SharedRules.generated.swift, `rules/data/search/query-letters.json`-იდან.
 
     /// All keys a query word can stand for. / ყველა გასაღები, რაც მოთხოვნის სიტყვამ შეიძლება ნიშნოს.
     static func queryKeys(_ word: some StringProtocol) -> [String] {

@@ -48,28 +48,14 @@ extension Unicode.Scalar {
     /// ("1" as Unicode.Scalar).kartuliScript  // nil
     /// ```
     public var kartuliScript: Script? {
-        // Shared source for the ranges: `rules/data/core/scripts.json`; a test checks every range.
-        // დიაპაზონების საერთო წყარო: `rules/data/core/scripts.json`; ტესტი ყველა დიაპაზონს ამოწმებს.
-        switch value {
-        // Mkhedruli letters. U+10FB (paragraph separator) is punctuation, U+10FC is a modifier letter.
-        // მხედრული ასოები. U+10FB (აბზაცის ნიშანი) პუნქტუაციაა, U+10FC - მოდიფიკატორი.
-        case 0x10D0...0x10FA, 0x10FD...0x10FF: return .mkhedruli
-        case 0x1C90...0x1CBA, 0x1CBD...0x1CBF: return .mtavruli
-        case 0x10A0...0x10C5, 0x10C7, 0x10CD: return .asomtavruli
-        case 0x2D00...0x2D25, 0x2D27, 0x2D2D: return .nuskhuri
-        default: break
-        }
-        guard properties.isAlphabetic else { return nil }
-        switch value {
-        case 0x0041...0x005A, 0x0061...0x007A,  // Basic Latin
-             0x00C0...0x00D6, 0x00D8...0x00F6, 0x00F8...0x024F,  // Latin-1, Extended-A/B
-             0x1E00...0x1EFF,  // Latin Extended Additional
-             0xFF21...0xFF3A, 0xFF41...0xFF5A:  // Fullwidth Latin
-            return .latin
-        case 0x0400...0x052F, 0x1C80...0x1C88, 0x2DE0...0x2DFF, 0xA640...0xA69F:
-            return .cyrillic
-        default:
-            return nil
+        // The ranges: SharedRules.generated.swift, from `rules/data/core/scripts.json`.
+        // დიაპაზონები: SharedRules.generated.swift, `rules/data/core/scripts.json`-იდან.
+        // U+10FB (paragraph separator) is punctuation, U+10FC is a modifier letter: no script.
+        // U+10FB (აბზაცის ნიშანი) პუნქტუაციაა, U+10FC - მოდიფიკატორი: დამწერლობა არ აქვს.
+        guard let script = scriptRange else { return nil }
+        switch script {
+        case .latin, .cyrillic: return properties.isAlphabetic ? script : nil
+        default: return script
         }
     }
 }

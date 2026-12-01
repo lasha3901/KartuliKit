@@ -6,4 +6,4 @@
 
 /// Numbers with Georgian words in this version: up to 999 999 999 999 999 (below a thousand trillion).
 /// რიცხვები, რომლებსაც ეს ვერსია სიტყვებით წერს: 999 999 999 999 999-მდე (ათას ტრილიონამდე).
-public let kartuliWordsRange: ClosedRange<Int> = -999_999_999_999_999...999_999_999_999_999
+public let kartuliWordsRange: ClosedRange<Int> = -GeorgianNumerals.maximum...GeorgianNumerals.maximum

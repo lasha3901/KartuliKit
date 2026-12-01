@@ -4,7 +4,11 @@ Thank you for helping! / მადლობა დახმარებისთ
 
 ## Language rules / ენობრივი წესები
 
-- Every rule needs tests with **real Georgian examples**. / ყველა წესს სჭირდება ტესტი **რეალური მაგალითებით**.
+- Rules, tables and examples live in shared JSON in [`rules/`](rules/README.md), used by every language port.
+  Change the JSON, then run `swift run --package-path Tools/RulesGenerator rules-generator`.
+  წესები, ცხრილები და მაგალითები საერთო JSON-შია ([`rules/`](rules/README.md)), ყველა ენის ვერსიისთვის.
+  შეცვალე JSON, მერე გაუშვი `swift run --package-path Tools/RulesGenerator rules-generator`.
+- Every rule needs test cases in `rules/tests` with **real Georgian examples**. / ყველა წესს სჭირდება ტესტი `rules/tests`-ში **რეალური მაგალითებით**.
 - Add a source when you can (dictionary, standard, decree). / თუ შეიძლება, მიუთითე წყარო (ლექსიკონი, სტანდარტი, ბრძანებულება).
 - Rules are reviewed by a native speaker before merge. / წესებს merge-მდე ქართულენოვანი ამოწმებს.
 - In Georgian text use a short hyphen with spaces ( - ), not an em dash (—), and „ასეთ“ quotes.
