@@ -21,12 +21,16 @@
 ```ts
 import { kartuliConverted, kartuliNormalized, containsGeorgian } from "kartulikit/core";
 import { kartuliUppercased } from "kartulikit/casing";
+import { kartuliRomanized, kartuliKeyboardLayoutFixed } from "kartulikit/translit";
 
 kartuliConverted("ᲗᲑᲘᲚᲘᲡᲘ", "mkhedruli");                     // "თბილისი"
 kartuliNormalized("ᲗᲑᲘᲚᲘ​ᲡᲘ");                            // "თბილისი"
 containsGeorgian("iPhone-ის ეკრანი");                          // true
 kartuliUppercased("Save შენახვა");                             // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
 kartuliUppercased("iPhone-ის ეკრანი", { georgian: "preserve" }); // "IPHONE-ის ეკრანი"
+kartuliRomanized("წყალტუბო");                                  // "tsqaltubo"
+kartuliRomanized("წყალტუბო", { ejectiveMark: "apostrophe" });  // "ts'q'alt'ubo"
+kartuliKeyboardLayoutFixed("saqarTvelo", "latinToGeorgian");   // "საქართველო"
 ```
 
 Names follow the Swift 1.0 API: a Swift member on `String` becomes a function that takes the text first
@@ -39,8 +43,8 @@ options object.
 |---|---|---|
 | `kartulikit/core` | `KartuliCore` | ✅ |
 | `kartulikit/casing` | `KartuliCasing` (without SwiftUI) | ✅ |
-| `kartulikit/translit` | `KartuliTranslit` | next |
-| `kartulikit/numbers` | `KartuliNumbers` | planned |
+| `kartulikit/translit` | `KartuliTranslit` | ✅ |
+| `kartulikit/numbers` | `KartuliNumbers` | next |
 | `kartulikit/format`, `kartulikit/dates` | `KartuliFormat`, `KartuliDates` | planned |
 | `kartulikit/search`, `kartulikit/typography` | `KartuliSearch`, `KartuliTypography` | planned |
 | `kartulikit/grammar` | `KartuliGrammar` | planned |
