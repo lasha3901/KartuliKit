@@ -27,7 +27,7 @@ KartuliPhoneNumber("0322123456")?.formatted(.local)      // "032 2 12 34 56"
 
 ### Prices / ფასები
 
-- ``kartuliGrouped(_:)``
+- ``Swift/BinaryInteger/kartuliGrouped``
 
 ### Phone numbers / ტელეფონის ნომრები
 

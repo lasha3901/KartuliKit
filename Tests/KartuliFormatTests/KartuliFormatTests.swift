@@ -29,7 +29,7 @@ struct PriceTests {
     @Test("Grouping / დაჯგუფება", arguments: SharedRules.cases("format/grouped"))
     func grouping(_ example: SharedCase) throws {
         let value = try #require(example.input.int)
-        #expect(kartuliGrouped(value) == example.expected.string)
+        #expect(value.kartuliGrouped == example.expected.string)
     }
 
     @Test("Swift signs = shared JSON / Swift-ის ნიშნები = საერთო JSON")

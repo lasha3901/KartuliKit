@@ -19,7 +19,7 @@ struct CasingScreen: View {
                 ResultRow("uppercased()", text.uppercased())
                 ResultRow("kartuliUppercased()", text.kartuliUppercased())
                 ResultRow("kartuliUppercased(georgian: .preserve)", text.kartuliUppercased(georgian: .preserve))
-                ResultRow("kartuliLowercased()", text.kartuliLowercased())
+                ResultRow("lowercased()", text.lowercased())
                 ResultRow("containsMtavruli", String(text.containsMtavruli))
             }
             DemoSection("SwiftUI") {

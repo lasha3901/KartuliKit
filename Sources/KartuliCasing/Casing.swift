@@ -52,15 +52,6 @@ extension StringProtocol {
         }
     }
 
-    /// Lowercases the string. Mtavruli becomes Mkhedruli, other scripts are lowercased normally.
-    /// This is the same as `lowercased()`; it exists for symmetry and discoverability.
-    ///
-    /// lowercase. მთავრული ხდება მხედრული, სხვა დამწერლობები ჩვეულებრივ გადადის.
-    /// იგივეა, რაც `lowercased()`; არსებობს სიმეტრიისთვის.
-    public func kartuliLowercased() -> String {
-        lowercased()
-    }
-
     /// `true` if the string contains at least one Mtavruli letter.
     /// `true`, თუ სტრიქონში ერთი მთავრული ასო მაინც არის.
     public var containsMtavruli: Bool {

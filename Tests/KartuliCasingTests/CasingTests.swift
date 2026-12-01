@@ -23,7 +23,7 @@ struct CasingTests {
 
     @Test("Lowercase / lowercase", arguments: SharedRules.cases("casing/lowercase"))
     func lowercase(_ example: SharedCase) throws {
-        #expect(try #require(example.input.string).kartuliLowercased() == example.expected.string)
+        #expect(try #require(example.input.string).lowercased() == example.expected.string)
     }
 
     @Test("containsMtavruli", arguments: SharedRules.cases("casing/contains-mtavruli"))

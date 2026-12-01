@@ -85,7 +85,7 @@ public struct KartuliText: View {
     private var cased: String {
         switch textCase {
         case .uppercase?: content.kartuliUppercased(georgian: kartuliUppercasing)
-        case .lowercase?: content.kartuliLowercased()
+        case .lowercase?: content.lowercased()
         default: content
         }
     }

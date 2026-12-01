@@ -29,7 +29,7 @@ extension KartuliMoney {
     /// ჰარები U+00A0-ია, რომ ფასი ორ ხაზზე არ გაიყოს.
     public func formatted(alwaysShowsMinor: Bool = false) -> String {
         var text = minorUnits < 0 ? "-" : ""
-        text += kartuliGrouped(major)
+        text += major.kartuliGrouped
         if minor != 0 || alwaysShowsMinor {
             text += "." + (minor < 10 ? "0\(minor)" : "\(minor)")
         }
@@ -37,14 +37,16 @@ extension KartuliMoney {
     }
 }
 
-/// Groups digits by thousands with a no-break space: `1234567` → „1 234 567“.
-/// ციფრების დაჯგუფება ათასებად უწყვეტი ჰარით: `1234567` → „1 234 567“.
-public func kartuliGrouped(_ value: Int) -> String {
-    let digits = String(value.magnitude)
-    var result = ""
-    for (index, digit) in digits.enumerated() {
-        if index > 0 && (digits.count - index) % 3 == 0 { result += "\u{00A0}" }
-        result.append(digit)
+extension BinaryInteger {
+    /// The digits grouped by thousands with a no-break space: `1234567.kartuliGrouped` → „1 234 567“.
+    /// ციფრები ათასებად დაჯგუფებული უწყვეტი ჰარით: `1234567.kartuliGrouped` → „1 234 567“.
+    public var kartuliGrouped: String {
+        let digits = String(magnitude)
+        var result = ""
+        for (index, digit) in digits.enumerated() {
+            if index > 0 && (digits.count - index) % 3 == 0 { result += "\u{00A0}" }
+            result.append(digit)
+        }
+        return (self < 0 ? "-" : "") + result
     }
-    return (value < 0 ? "-" : "") + result
 }

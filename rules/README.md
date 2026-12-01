@@ -42,7 +42,7 @@ rules/
 | `data/format/price.json` | `KartuliMoney.Currency.symbol` |
 | `data/format/phone-number.json` | `KartuliPhoneNumber.groups` |
 | `tests/format/price.json` | `KartuliMoney.formatted(alwaysShowsMinor:)` |
-| `tests/format/grouped.json` | `kartuliGrouped(_:)` |
+| `tests/format/grouped.json` | `kartuliGrouped` |
 | `tests/format/phone-number.json` | `KartuliPhoneNumber(_:)`, `formatted(_:)`, `e164` |
 | `data/grammar/nouns.json` | `NounTables.classes`, `attachedEndings`, `knownStems` |
 | `data/grammar/adjectives.json` | `NounTables.adjectiveForms` |
@@ -59,7 +59,7 @@ rules/
 | `data/typography/quotes.json` | `GeorgianQuotes` |
 | `tests/typography/fix.json`, `issues.json` | `kartuliTypographyFixed(_:)`, `kartuliTypographyIssues` |
 | `tests/typography/quoted.json`, `word-count.json` | `kartuliQuoted()`, `kartuliWordCount` |
-| `tests/casing/uppercase.json`, `lowercase.json`, `contains-mtavruli.json` | `kartuliUppercased(georgian:)`, `kartuliLowercased()`, `containsMtavruli` |
+| `tests/casing/uppercase.json`, `lowercase.json`, `contains-mtavruli.json` | `kartuliUppercased(georgian:)`, `lowercased()` (Swift; Mtavruli → Mkhedruli), `containsMtavruli` |
 | `data/core/scripts.json` | `Unicode.Scalar.kartuliScript` ranges, normalization invisibles |
 | `tests/core/scripts.json`, `contains-georgian.json`, `mixed-script-words.json` | `kartuliScripts`, `dominantKartuliScript`, `containsGeorgian`, `kartuliMixedScriptWords` |
 | `tests/core/convert-script.json`, `normalize.json` | script conversions, `kartuliNormalized(_:)` |
