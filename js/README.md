@@ -6,9 +6,13 @@
 **ქართული ენის მხარდაჭერა ვებისა და Node.js-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
 > [!WARNING]
-> **Not on npm yet.** All language modules are ported; the package will be published after a review.
+> **Experimental.** Below 1.0 the API can change in any minor release.
 >
-> **npm-ზე ჯერ არ არის.** ენის ყველა მოდული გადმოტანილია; პაკეტი გამოქვეყნდება შემოწმების შემდეგ.
+> **ექსპერიმენტული.** 1.0-მდე API შეიძლება შეიცვალოს ნებისმიერ minor ვერსიაში.
+
+```sh
+npm install kartulikit
+```
 
 - TypeScript types included, ESM, **zero dependencies**
 - Browsers and Node.js 18+

@@ -1,23 +1,31 @@
 # KartuliKit
 
-**Georgian language support for Swift.** Script detection, casing without unwanted Mtavruli,
-official romanization, keyboard layout fixes, and (soon) numbers in words, dates, grammar
-and a linter for your `.xcstrings`.
+**Georgian language support for Swift, TypeScript/JavaScript and Kotlin.** Script detection, casing without
+unwanted Mtavruli, official romanization, keyboard layout fixes, numbers in words, dates, prices and phone numbers,
+noun cases, search, typography and a linter for your `.xcstrings`.
 
-**ქართული ენის მხარდაჭერა Swift-ისთვის.** [ქართული სექცია ↓](#ქართულად)
+**ქართული ენის მხარდაჭერა Swift-ის, TypeScript/JavaScript-ის და Kotlin-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
 > [!WARNING]
 > **Experimental.** KartuliKit is below 1.0. The API can change in any minor release.
 >
 > **ექსპერიმენტული.** 1.0-მდე API შეიძლება შეიცვალოს ნებისმიერ minor ვერსიაში.
 
-- Swift 6, Swift Package Manager, **zero dependencies**
-- iOS 15+, macOS 12+, Linux
-- One target per module: import only what you need
-- Every language rule has tests with real Georgian examples
-- Apache-2.0
+One set of language rules, three libraries. The rules, data tables and test cases live once, as JSON, in
+[`rules/`](rules); every library is generated from the same tables and must pass the same test cases.
+
+| | Swift | TypeScript / JavaScript | Kotlin |
+|---|---|---|---|
+| Package | SwiftPM `KartuliKit` | npm [`kartulikit`](https://www.npmjs.com/package/kartulikit) | Maven `com.lashasoft:kartulikit` (coming soon) |
+| Runs on | iOS 15+, macOS 12+, Linux | Browsers, Node.js 18+ | Android (minSdk 21), JVM (Java 8+) |
+| Folder | [`Sources/`](Sources) | [`js/`](js) | [`kotlin/`](kotlin) |
+| Docs | DocC in each module | [js/README.md](js/README.md) | [kotlin/README.md](kotlin/README.md) |
+
+All three: **zero dependencies**, one module per area (import only what you need), Apache-2.0.
 
 ## Installation
+
+### Swift (Swift Package Manager)
 
 ```swift
 // Package.swift
@@ -32,23 +40,79 @@ targets: [
 ]
 ```
 
+In Xcode: *File → Add Package Dependencies…* and paste `https://github.com/lasha3901/KartuliKit.git`.
+
+### TypeScript / JavaScript (npm)
+
+```sh
+npm install kartulikit
+```
+
+```ts
+import { kartuliRomanized } from "kartulikit/translit";
+```
+
+### Kotlin (Gradle) - coming soon
+
+The library is ready in [`kotlin/`](kotlin) but not on Maven Central yet. After the first release:
+
+```kotlin
+dependencies {
+    implementation("com.lashasoft:kartulikit:0.1.0")
+}
+```
+
 ## Modules
 
-| Module | What it does | Status |
-|---|---|---|
-| `KartuliCore` | Script detection (Mkhedruli, Mtavruli, Asomtavruli, Nuskhuri, Latin, Cyrillic), mixed-script words, normalization | v0.1 |
-| `KartuliCasing` | Uppercasing with control over Mtavruli, SwiftUI `KartuliText` | v0.1 |
-| `KartuliTranslit` | National romanization (2002), keyboard layout fix, informal Latin → Georgian | v0.1 |
-| `KartuliNumbers` | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | v0.1 |
-| `KartuliSearch` | Search normalization (`tbilisi` = `თბილისი`), keyboard layout, prefix and typo-tolerant matching | v0.2 |
-| `KartuliTypography` | „Quotes“, word count, issues for the linter | v0.2 |
-| `KartuliLint`, `kartuli-lint` | Checks `.xcstrings` / `.strings`: glossary, quotes, mixed scripts, untranslated strings, placeholders, em dash (opt-in) | v0.2 (CLI), v0.3 (build and command plugins) |
-| `KartuliDates` | Month and weekday forms, „2026 წლის 30 ნოემბერი“, relative time, durations | v0.3 |
-| `KartuliFormat` | Prices „1 234.50 ₾“, phone numbers „+995 555 12 34 56“ | v0.3 |
-| `KartuliGrammar` | Noun cases and postpositions (ფაილში, მანქანის), number + noun, iPhone-ზე | v0.4, in progress |
-| `KartuliUI` | Font fallback, line height, language switcher (optional) | v1.0 |
+| Module | What it does | Swift | TS | Kotlin |
+|---|---|:-:|:-:|:-:|
+| Core | Script detection (Mkhedruli, Mtavruli, Asomtavruli, Nuskhuri, Latin, Cyrillic), mixed-script words, script conversion, normalization | ✓ | ✓ | ✓ |
+| Casing | Uppercasing with control over Mtavruli | ✓ | ✓ | ✓ |
+| Translit | National romanization (2002), wrong keyboard layout fix | ✓ | ✓ | ✓ |
+| Numbers | Numbers in words (vigesimal), ordinals, money, alphabetic numerals | ✓ | ✓ | ✓ |
+| Dates | Month and weekday forms, „2026 წლის 30 ნოემბერი“, relative time, durations | ✓ | ✓ | ✓ |
+| Format | Prices „1 234.50 ₾“, phone numbers „+995 555 12 34 56“ | ✓ | ✓ | ✓ |
+| Grammar | Noun cases and postpositions (ფაილში, მანქანის), adjectives, number + noun, iPhone-ზე | ✓ | ✓ | ✓ |
+| Search | `tbilisi` = `თბილისი`, keyboard layout, prefix, typos, word forms | ✓ | ✓ | ✓ |
+| Typography | „Quotes“, word count | ✓ | ✓ | ✓ |
+| SwiftUI | `KartuliText`, `.kartuliUppercasing(_:)` | ✓ | | |
+| Lint | `kartuli-lint` CLI and Xcode / SwiftPM plugins for `.xcstrings` / `.strings` | ✓ | | |
 
-## Quick tour
+Swift modules are named `KartuliCore`, `KartuliCasing` ...; npm subpaths `kartulikit/core`, `kartulikit/casing` ...;
+Kotlin packages `com.lashasoft.kartulikit.core`, `com.lashasoft.kartulikit.casing` ...
+
+## Same names everywhere
+
+A Swift member on `String` or `Int` becomes a function that takes the value first in TypeScript, and an extension
+in Kotlin. Swift argument labels become an options object (TypeScript) or named parameters (Kotlin).
+
+```swift
+// Swift
+"წყალტუბო".kartuliRomanized()                     // "tsqaltubo"
+1985.kartuliWords                                // "ათას ცხრაას ოთხმოცდახუთი"
+KartuliNoun("ფაილი").form(.inside)               // "ფაილში"
+```
+
+```ts
+// TypeScript
+kartuliRomanized("წყალტუბო");                     // "tsqaltubo"
+kartuliWords(1985);                              // "ათას ცხრაას ოთხმოცდახუთი"
+new KartuliNoun("ფაილი").form("inside");         // "ფაილში"
+```
+
+```kotlin
+// Kotlin
+"წყალტუბო".kartuliRomanized()                     // "tsqaltubo"
+1985.kartuliWords                                // "ათას ცხრაას ოთხმოცდახუთი"
+KartuliNoun("ფაილი").form(KartuliNounForm.INSIDE) // "ფაილში"
+```
+
+Try it in the browser: [kartulikit.lashasoft.com/demo](https://kartulikit.lashasoft.com/demo).
+
+## Quick tour (Swift)
+
+The TypeScript and Kotlin versions of every example are in [js/README.md](js/README.md) and
+[kotlin/README.md](kotlin/README.md).
 
 ### Casing: Mtavruli when you want it
 
@@ -128,7 +192,17 @@ KartuliNoun("ფაილი").form(.inside)                       // "ფაი
 "iPhone".kartuliAttached(.on)                            // "iPhone-ზე"
 ```
 
-### Checking translations: kartuli-lint
+### Scripts
+
+```swift
+import KartuliCore
+
+"Hello გამარჯობა".kartuliScripts                         // [.latin, .mkhedruli]
+"თბილისი და ქუთaისი".kartuliMixedScriptWords                    // ["ქუთaისი"]  (Latin "a")
+"ᲗᲑᲘᲚᲘᲡᲘ".kartuliNormalized()                            // "თბილისი"
+```
+
+### Checking translations: kartuli-lint (Swift only)
 
 ```sh
 swift run kartuli-lint Resources/ --builtin-glossary
@@ -152,33 +226,41 @@ Warnings show in Xcode next to the file; placeholder errors fail the build.
 By hand: `swift package kartuli-lint` (checks the whole package).
 See [docs/API-v0.2-Lint.md](docs/API-v0.2-Lint.md).
 
-### Scripts
-
-```swift
-import KartuliCore
-
-"Hello გამარჯობა".kartuliScripts                         // [.latin, .mkhedruli]
-"თბილისი და ქუთaისი".kartuliMixedScriptWords                    // ["ქუთaისი"]  (Latin "a")
-"ᲗᲑᲘᲚᲘᲡᲘ".kartuliNormalized()                            // "თბილისი"
-```
-
 ## Demo app
 
 [Examples/KartuliKitDemo](Examples/KartuliKitDemo) is a small SwiftUI app for iPhone, iPad and Mac with one
 screen per module: type something and see every result live. Open
 `Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj` in Xcode 16 or later and press ⌘R.
 
+## Repository layout
+
+```
+rules/        shared language rules: data/ tables and tests/ cases (JSON), see rules/README.md
+Sources/      Swift modules (Package.swift is at the root, as SwiftPM needs it there)
+Tests/        Swift tests
+Plugins/      kartuli-lint plugins for SwiftPM and Xcode
+js/           TypeScript / JavaScript (npm kartulikit)
+kotlin/       Kotlin (Android / JVM)
+Tools/        RulesGenerator: makes the Swift tables from rules/data
+Examples/     demo app and lint plugin sample
+docs/         API design notes and decisions
+```
+
+To change a language rule, change the JSON in `rules/` and regenerate all three libraries; see
+[rules/README.md](rules/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Roadmap
 
 - **v0.1** - Core, Casing, Translit, Numbers
 - **v0.2** - Search, Typography, `kartuli-lint` CLI
 - **v0.3** - Dates, Format, lint build plugin
-- **v0.4** - Grammar
-- **v1.0** - Stable API, full DocC, KartuliUI; language rules, data and test cases in shared JSON
-- **TypeScript** - npm package `kartulikit` in [`js/`](js) (all modules except the linter and SwiftUI; not published yet), built from the same JSON
-- **Kotlin** - Android/JVM library `com.lashasoft:kartulikit` in [`kotlin/`](kotlin) (all modules except the linter and SwiftUI; not published yet), built from the same JSON
+- **v0.4** - Grammar, adjectives, search word forms
+- **v1.0** - Stable API, full DocC; language rules, data and test cases in shared JSON
+- **TypeScript** - npm `kartulikit` 0.1.0, all modules except the linter and SwiftUI
+- **Kotlin** - `com.lashasoft:kartulikit`, all modules except the linter and SwiftUI; Maven Central release next
+- **Later** - KartuliUI (font fallback, line height, language switcher)
 
-The v0.1 API design is in [docs/API-v0.1.md](docs/API-v0.1.md); status and next steps in [docs/HANDOFF.md](docs/HANDOFF.md).
+API design notes are in [docs/](docs); status and next steps in [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ## Contributing
 
@@ -196,13 +278,46 @@ Made by Lasha Gogsadze ([LashaSoft](https://github.com/lasha3901)), author of Tv
 
 ## ქართულად
 
-**KartuliKit** - ღია კოდის Swift პაკეტი ქართული ენის მხარდაჭერისთვის Apple-ის და სერვერული
-Swift-ის დეველოპერებისთვის. ის ერთ ადგილას აგროვებს იმ კოდს, რომელსაც ყოველ ქართულ აპში
-თავიდან ვწერთ: დამწერლობის ამოცნობა, uppercase მთავრულის გარეშე, ოფიციალური რომანიზაცია,
-კლავიატურის განლაგების გასწორება, რიცხვები სიტყვებით, თარიღები, გრამატიკა და linter
-ლოკალიზაციის ფაილებისთვის.
+**KartuliKit** - ღია კოდის ბიბლიოთეკა ქართული ენის მხარდაჭერისთვის სამ ენაზე: **Swift** (iOS, macOS, Linux),
+**TypeScript/JavaScript** (ბრაუზერი, Node.js) და **Kotlin** (Android, JVM). ის ერთ ადგილას აგროვებს იმ კოდს,
+რომელსაც ყოველ ქართულ აპსა თუ საიტზე თავიდან ვწერთ: დამწერლობის ამოცნობა, uppercase მთავრულის კონტროლით,
+ოფიციალური რომანიზაცია, კლავიატურის განლაგების გასწორება, რიცხვები სიტყვებით, თარიღები, ფასები და ტელეფონის
+ნომრები, ბრუნვები, ძებნა, ტიპოგრაფია და linter ლოკალიზაციის ფაილებისთვის.
 
 > **ექსპერიმენტული:** 1.0-მდე API შეიძლება შეიცვალოს.
+
+### ერთი წესები, სამი ბიბლიოთეკა
+
+ენის წესები, ცხრილები და ტესტები ერთხელ წერია, JSON-ად, [`rules/`](rules) საქაღალდეში. სამივე ბიბლიოთეკა
+იმავე ცხრილებიდან გენერირდება და იმავე ტესტებს გადის, ამიტომ `"წყალტუბო"` ყველგან `"tsqaltubo"` გახდება.
+
+| | Swift | TypeScript / JavaScript | Kotlin |
+|---|---|---|---|
+| პაკეტი | SwiftPM `KartuliKit` | npm [`kartulikit`](https://www.npmjs.com/package/kartulikit) | Maven `com.lashasoft:kartulikit` (მალე) |
+| სად მუშაობს | iOS 15+, macOS 12+, Linux | ბრაუზერი, Node.js 18+ | Android (minSdk 21), JVM (Java 8+) |
+| საქაღალდე | [`Sources/`](Sources) | [`js/`](js) | [`kotlin/`](kotlin) |
+
+linter (`kartuli-lint`) და SwiftUI-ს დამხმარეები მხოლოდ Swift-შია.
+
+### ინსტალაცია
+
+- **Swift:** Swift Package Manager, `https://github.com/lasha3901/KartuliKit.git`, ვერსია `0.3.0`-დან.
+  შემდეგ დაამატე საჭირო მოდული, მაგალითად `KartuliCasing`.
+- **TypeScript / JavaScript:** `npm install kartulikit`, შემდეგ `import { kartuliRomanized } from "kartulikit/translit"`.
+- **Kotlin:** მზად არის [`kotlin/`](kotlin)-ში, Maven Central-ზე მალე გამოქვეყნდება:
+  `implementation("com.lashasoft:kartulikit:0.1.0")`.
+
+### სახელები ყველგან ერთნაირია
+
+```swift
+"წყალტუბო".kartuliRomanized()          // Swift, Kotlin: "tsqaltubo"
+```
+
+```ts
+kartuliRomanized("წყალტუბო");          // TypeScript: "tsqaltubo"
+```
+
+ბრაუზერში სცადე: [kartulikit.lashasoft.com/demo](https://kartulikit.lashasoft.com/demo).
 
 ### რატომ
 
@@ -211,19 +326,14 @@ Swift-ის დეველოპერებისთვის. ის ერ�
   ან სისტემა წარწერას თავად ადიდებს.
 - რომანიზაცია ეროვნული სისტემით (2002): `"თბილისი".kartuliRomanized()` → `"tbilisi"`.
 - ინგლისურ განლაგებაზე აკრეფილი ქართული: `"gamarjoba"` → `"გამარჯობა"`.
+- რიცხვები და ბრუნვები: `1985` → „ათას ცხრაას ოთხმოცდახუთი“, „ფაილი“ → „ფაილში“.
 
 ### პრინციპები
 
-- Swift 6, არცერთი გარე dependency, iOS / macOS / Linux
-- თითოეული მოდული ცალკე target-ია
-- ყველა ენობრივ წესს აქვს ტესტი რეალური ქართული მაგალითებით
+- არცერთი გარე dependency, თითოეული მოდული ცალკეა
+- ყველა ენობრივ წესს აქვს ტესტი რეალური ქართული მაგალითებით, საერთო სამივე ენისთვის
 - ენობრივ წესებს ქართულენოვანი ავტორი ამოწმებს; წესები არ „იგონება“
 - კოდის კომენტარები ორ ენაზეა: ინგლისურად და ქართულად
-
-### ინსტალაცია
-
-Swift Package Manager: `https://github.com/lasha3901/KartuliKit.git`, ვერსია `0.3.0`-დან.
-შემდეგ დაამატე საჭირო მოდული, მაგალითად `KartuliCasing`.
 
 ### დემო აპი
 
@@ -236,15 +346,16 @@ Swift Package Manager: `https://github.com/lasha3901/KartuliKit.git`, ვერ�
 - **v0.1** - Core, Casing, Translit, Numbers
 - **v0.2** - Search, Typography, `kartuli-lint` CLI
 - **v0.3** - Dates, Format, lint build plugin
-- **v0.4** - Grammar
-- **v1.0** - სტაბილური API, DocC, KartuliUI; ენის წესები, მონაცემები და ტესტები საერთო JSON-ში
-- **TypeScript** - npm პაკეტი `kartulikit` [`js/`](js)-ში (ყველა მოდული, გარდა linter-ისა და SwiftUI-სი; ჯერ გამოუქვეყნებელი), იმავე JSON-იდან
-- **Kotlin** - Android/JVM ბიბლიოთეკა `com.lashasoft:kartulikit` [`kotlin/`](kotlin)-ში (ყველა მოდული, გარდა linter-ისა და SwiftUI-სი; ჯერ გამოუქვეყნებელი), იმავე JSON-იდან
+- **v0.4** - Grammar, ზედსართავები, ძებნა სიტყვის ფორმებით
+- **v1.0** - სტაბილური API, DocC; ენის წესები, მონაცემები და ტესტები საერთო JSON-ში
+- **TypeScript** - npm `kartulikit` 0.1.0, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი
+- **Kotlin** - `com.lashasoft:kartulikit`, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი; შემდეგი ნაბიჯი Maven Central
+- **მოგვიანებით** - KartuliUI (შრიფტები, სტრიქონის სიმაღლე, ენის გადამრთველი)
 
 ### წვლილის შეტანა
 
 Issue-ები და pull request-ები მისასალმებელია. ენობრივი წესის დამატებისას მიუთითე რეალური
-მაგალითები და, თუ შესაძლებელია, წყარო.
+მაგალითები და, თუ შესაძლებელია, წყარო. ენის წესი იცვლება მხოლოდ `rules/`-ის JSON-ში.
 
 ### ლიცენზია
 
