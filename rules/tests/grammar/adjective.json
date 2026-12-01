@@ -1,0 +1,14 @@
+{
+  "function": "adjective",
+  "description": {
+    "en": "The adjective (or number word) input in the form it takes before a noun in options.form.",
+    "ka": "ზედსართავი (ან რიცხვითი სახელი) input იმ ფორმით, რომელსაც სახელის წინ იღებს options.form-ში."
+  },
+  "source": "Lasha 2026-11-30 (A1-A3)",
+  "cases": [
+    {"input": "დიდი", "options": {"form": "inside"}, "expected": "დიდ"},
+    {"input": "დიდი", "options": {"form": "ergative"}, "expected": "დიდმა"},
+    {"input": "დიდი", "options": {"form": "genitive"}, "expected": "დიდი"},
+    {"input": "მწვანე", "options": {"form": "ergative"}, "expected": "მწვანე"}
+  ]
+}

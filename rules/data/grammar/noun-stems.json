@@ -1,0 +1,11 @@
+{
+  "description": {
+    "en": "Finding possible noun stems of a word form, for search. Remove one ending (longest list first, every match is a candidate), then the plural marker, then optionally one dropped final vowel; map a syncopated stem back to the full stem (from nouns.json knownStems: the nominative without its final ი). Keep stems of at least minimumStemLength letters.",
+    "ka": "სიტყვის ფორმის შესაძლო ფუძეები, ძებნისთვის. მოიშორე ერთი დაბოლოება (ყოველი დამთხვევა კანდიდატია), მერე მრავლობითის ნიშანი, მერე, სურვილისამებრ, ერთი ბოლო ხმოვანი; შეკვეცილი ფუძე სრულზე დააბრუნე (nouns.json knownStems: სახელობითი ბოლო ი-ს გარეშე). დატოვე მინიმუმ minimumStemLength ასოიანი ფუძეები."
+  },
+  "source": "Lasha 2026-11-30 (G8, S1-S4)",
+  "formEndings": ["ისთვის", "სთვის", "იდან", "ამდე", "სთან", "თან", "დან", "მდე", "ში", "ზე", "ის", "ით", "თი", "ად", "მა", "დ", "მ", "ს", "ი"],
+  "pluralMarker": "ებ",
+  "droppedFinalVowels": ["ა", "ე", "ი"],
+  "minimumStemLength": 3
+}

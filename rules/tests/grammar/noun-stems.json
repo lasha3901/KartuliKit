@@ -1,0 +1,35 @@
+{
+  "function": "nounStems",
+  "description": {
+    "en": "Possible noun stems of the word form input, for search. expected.includes: stems that must be found; expected.excludes: stems that must not; expected.isEmpty: no stem at all. The vocative is not a form: ო is never dropped.",
+    "ka": "input ფორმის შესაძლო ფუძეები, ძებნისთვის. expected.includes: ფუძეები, რომლებიც უნდა იყოს; expected.excludes: რომლებიც არ უნდა იყოს; expected.isEmpty: ფუძე საერთოდ არ არის. წოდებითი ფორმა არაა: ო არ იკვეცება."
+  },
+  "source": "Lasha 2026-11-30 (G8, S1-S4)",
+  "cases": [
+    {"input": "თბილისი", "expected": {"includes": ["თბილის"]}},
+    {"input": "თბილისში", "expected": {"includes": ["თბილის"]}},
+    {"input": "ფაილს", "expected": {"includes": ["ფაილ"]}},
+    {"input": "ფაილმა", "expected": {"includes": ["ფაილ"]}},
+    {"input": "ფაილიდან", "expected": {"includes": ["ფაილ"]}},
+    {"input": "ფაილისთვის", "expected": {"includes": ["ფაილ"]}},
+    {"input": "მანქანა", "expected": {"includes": ["მანქან"]}},
+    {"input": "მანქანის", "expected": {"includes": ["მანქან"]}},
+    {"input": "მანქანასთან", "expected": {"includes": ["მანქანა"]}},
+    {"input": "რადიოთი", "expected": {"includes": ["რადიო"]}},
+    {"input": "რადიოსთვის", "expected": {"includes": ["რადიო"]}},
+    {"input": "იანვრის", "expected": {"includes": ["იანვარ"]}},
+    {"input": "იანვარში", "expected": {"includes": ["იანვარ"]}},
+    {"input": "ნოემბრიდან", "expected": {"includes": ["ნოემბერ"]}},
+
+    {"input": "თბილისო", "expected": {"excludes": ["თბილის"]}},
+
+    {"input": "ფაილებში", "expected": {"includes": ["ფაილ"]}},
+    {"input": "ფაილები", "expected": {"includes": ["ფაილ"]}},
+    {"input": "მანქანების", "expected": {"includes": ["მანქან"]}},
+
+    {"input": "ხეზე", "expected": {"excludes": ["ხე"]}},
+    {"input": "ხე", "expected": {"isEmpty": true}},
+    {"input": "ხის", "expected": {"excludes": ["ხ"]}},
+    {"input": "მზე", "expected": {"excludes": ["მზ"]}}
+  ]
+}

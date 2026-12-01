@@ -75,60 +75,20 @@ public struct KartuliNoun: Sendable, Hashable {
     /// The noun alone in `form`. / მხოლოდ სახელი `form` ფორმაში.
     private func nounForm(_ form: KartuliNounForm) -> String {
         guard let last = word.last else { return word }
-        switch last {
-        case "ი":
-            let stem = String(word.dropLast())
-            let vowelStem = syncopatedStem ?? stem
-            switch form {
-            case .nominative: return word
-            case .ergative: return stem + "მა"
-            case .dative: return stem + "ს"
-            case .genitive: return vowelStem + "ის"
-            case .instrumental: return vowelStem + "ით"
-            case .adverbial: return vowelStem + "ად"
-            case .inside: return stem + "ში"
-            case .on: return stem + "ზე"
-            case .at: return stem + "თან"
-            case .from: return vowelStem + "იდან"
-            case .until: return vowelStem + "ამდე"
-            case .for: return vowelStem + "ისთვის"
-            }
-        case "ა", "ე":
-            // ა and ე drop before ის, ით, იდან, ისთვის: მანქანის, ხის.
-            // ა და ე იკვეცება ის, ით, იდან, ისთვის-ის წინ: მანქანის, ხის.
-            let cut = syncopatedStem ?? String(word.dropLast())
-            switch form {
-            case .nominative: return word
-            case .ergative: return word + "მ"
-            case .dative: return word + "ს"
-            case .genitive: return cut + "ის"
-            case .instrumental: return cut + "ით"
-            case .adverbial: return word + "დ"
-            case .inside: return word + "ში"
-            case .on: return word + "ზე"
-            case .at: return word + "სთან"
-            case .from: return cut + "იდან"
-            case .until: return word + "მდე"
-            case .for: return cut + "ისთვის"
-            }
-        case "ო", "უ":
-            switch form {
-            case .nominative: return word
-            case .ergative: return word + "მ"
-            case .dative, .genitive: return word + "ს"
-            case .instrumental: return word + "თი"
-            case .adverbial: return word + "დ"
-            case .inside: return word + "ში"
-            case .on: return word + "ზე"
-            case .at: return word + "სთან"
-            case .from: return word + "დან"
-            case .until: return word + "მდე"
-            case .for: return word + "სთვის"
-            }
-        default:
+        guard let nounClass = NounTables.nounClass(endingWith: last) else {
             // Not a Georgian vowel at the end (a brand, a number): attach with a hyphen.
             // ბოლოში ქართული ხმოვანი არ არის (ბრენდი, რიცხვი): დეფისით მიებმება.
             return word.kartuliAttached(form)
+        }
+        return apply(nounClass.rule(for: form))
+    }
+
+    /// base + ending. / ფუძე + დაბოლოება.
+    private func apply(_ rule: FormRule) -> String {
+        switch rule.base {
+        case .word: word + rule.ending
+        case .stem: String(word.dropLast()) + rule.ending
+        case .vowelStem: (syncopatedStem ?? String(word.dropLast())) + rule.ending
         }
     }
 
@@ -138,45 +98,24 @@ public struct KartuliNoun: Sendable, Hashable {
     /// ზედსართავი მხოლობითში რჩება (A3): „დიდი ფაილები“.
     public var plural: KartuliNoun {
         guard let last = word.last else { return self }
-        let pluralWord: String
-        switch last {
-        case "ი", "ა": pluralWord = (syncopatedStem ?? String(word.dropLast())) + "ები"
-        case "ე", "ო", "უ": pluralWord = word + "ები"
-        default: pluralWord = word + "-ები"
+        let pluralWord = if let nounClass = NounTables.nounClass(endingWith: last) {
+            apply(nounClass.plural)
+        } else {
+            word + NounTables.attachedSeparator + NounTables.attachedPlural
         }
         return KartuliNoun(pluralWord, adjectives: adjectives)
     }
 
     /// Stems confirmed by a native speaker (months). / დადასტურებული ფუძეები (თვეები).
-    static let knownStems: [String: String] = [
-        "იანვარი": "იანვრ",
-        "თებერვალი": "თებერვლ",
-        "სექტემბერი": "სექტემბრ",
-        "ოქტომბერი": "ოქტომბრ",
-        "ნოემბერი": "ნოემბრ",
-        "დეკემბერი": "დეკემბრ",
-    ]
+    static var knownStems: [String: String] { NounTables.knownStems }
 }
 
 extension StringProtocol {
     /// A Latin word, brand or number with a Georgian ending after a hyphen: „iPhone-ზე“, „5-ში“, „2026-ის“.
     /// ლათინური სიტყვა, ბრენდი ან რიცხვი ქართული დაბოლოებით დეფისის შემდეგ: „iPhone-ზე“, „5-ში“, „2026-ის“.
     public func kartuliAttached(_ form: KartuliNounForm) -> String {
-        let ending: String
-        switch form {
-        case .nominative: return String(self)
-        case .ergative: ending = "მა"
-        case .dative: ending = "ს"
-        case .genitive: ending = "ის"
-        case .instrumental: ending = "ით"
-        case .adverbial: ending = "ად"
-        case .inside: ending = "ში"
-        case .on: ending = "ზე"
-        case .at: ending = "თან"
-        case .from: ending = "იდან"
-        case .until: ending = "ამდე"
-        case .for: ending = "ისთვის"
-        }
-        return self + "-" + ending
+        let ending = NounTables.attachedEndings[form] ?? ""
+        if ending.isEmpty { return String(self) }
+        return self + NounTables.attachedSeparator + ending
     }
 }

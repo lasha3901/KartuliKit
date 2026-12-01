@@ -1,0 +1,112 @@
+{
+  "description": {
+    "en": "Noun forms (cases without the vocative, and postpositions). A noun's class is chosen by its last letter; a word ending in anything else (Latin, digits) is attached with a hyphen. Each form is base + ending, where base is: word (the whole nominative), stem (the word without its final vowel), vowelStem (the syncopated stem if known, otherwise stem). Stems that lose a vowel are never guessed: only knownStems or a stem given by the app.",
+    "ka": "სახელის ფორმები (ბრუნვები წოდებითის გარეშე და თანდებულები). კლასი ბოლო ასოთი ირჩევა; სხვა ბოლოსიანი სიტყვა (ლათინური, ციფრები) დეფისით მიებმება. ყოველი ფორმა არის base + ending, სადაც base: word (მთელი სახელობითი), stem (სიტყვა ბოლო ხმოვნის გარეშე), vowelStem (შეკვეცილი ფუძე, თუ ცნობილია, სხვაგან stem). კვეცა არასდროს გამოიცნობა: მხოლოდ knownStems ან აპის მიცემული ფუძე."
+  },
+  "source": "Lasha 2026-11-30 (G1-G7, PR #13 review)",
+  "forms": ["nominative", "ergative", "dative", "genitive", "instrumental", "adverbial", "inside", "on", "at", "from", "until", "for"],
+  "classes": [
+    {
+      "id": "i",
+      "finalLetters": ["ი"],
+      "plural": { "base": "vowelStem", "ending": "ები" },
+      "forms": {
+        "nominative": { "base": "word", "ending": "" },
+        "ergative": { "base": "stem", "ending": "მა" },
+        "dative": { "base": "stem", "ending": "ს" },
+        "genitive": { "base": "vowelStem", "ending": "ის" },
+        "instrumental": { "base": "vowelStem", "ending": "ით" },
+        "adverbial": { "base": "vowelStem", "ending": "ად" },
+        "inside": { "base": "stem", "ending": "ში" },
+        "on": { "base": "stem", "ending": "ზე" },
+        "at": { "base": "stem", "ending": "თან" },
+        "from": { "base": "vowelStem", "ending": "იდან" },
+        "until": { "base": "vowelStem", "ending": "ამდე" },
+        "for": { "base": "vowelStem", "ending": "ისთვის" }
+      }
+    },
+    {
+      "id": "a",
+      "finalLetters": ["ა"],
+      "plural": { "base": "vowelStem", "ending": "ები" },
+      "forms": {
+        "nominative": { "base": "word", "ending": "" },
+        "ergative": { "base": "word", "ending": "მ" },
+        "dative": { "base": "word", "ending": "ს" },
+        "genitive": { "base": "vowelStem", "ending": "ის" },
+        "instrumental": { "base": "vowelStem", "ending": "ით" },
+        "adverbial": { "base": "word", "ending": "დ" },
+        "inside": { "base": "word", "ending": "ში" },
+        "on": { "base": "word", "ending": "ზე" },
+        "at": { "base": "word", "ending": "სთან" },
+        "from": { "base": "vowelStem", "ending": "იდან" },
+        "until": { "base": "word", "ending": "მდე" },
+        "for": { "base": "vowelStem", "ending": "ისთვის" }
+      }
+    },
+    {
+      "id": "e",
+      "finalLetters": ["ე"],
+      "plural": { "base": "word", "ending": "ები" },
+      "forms": {
+        "nominative": { "base": "word", "ending": "" },
+        "ergative": { "base": "word", "ending": "მ" },
+        "dative": { "base": "word", "ending": "ს" },
+        "genitive": { "base": "vowelStem", "ending": "ის" },
+        "instrumental": { "base": "vowelStem", "ending": "ით" },
+        "adverbial": { "base": "word", "ending": "დ" },
+        "inside": { "base": "word", "ending": "ში" },
+        "on": { "base": "word", "ending": "ზე" },
+        "at": { "base": "word", "ending": "სთან" },
+        "from": { "base": "vowelStem", "ending": "იდან" },
+        "until": { "base": "word", "ending": "მდე" },
+        "for": { "base": "vowelStem", "ending": "ისთვის" }
+      }
+    },
+    {
+      "id": "ou",
+      "finalLetters": ["ო", "უ"],
+      "plural": { "base": "word", "ending": "ები" },
+      "forms": {
+        "nominative": { "base": "word", "ending": "" },
+        "ergative": { "base": "word", "ending": "მ" },
+        "dative": { "base": "word", "ending": "ს" },
+        "genitive": { "base": "word", "ending": "ს" },
+        "instrumental": { "base": "word", "ending": "თი" },
+        "adverbial": { "base": "word", "ending": "დ" },
+        "inside": { "base": "word", "ending": "ში" },
+        "on": { "base": "word", "ending": "ზე" },
+        "at": { "base": "word", "ending": "სთან" },
+        "from": { "base": "word", "ending": "დან" },
+        "until": { "base": "word", "ending": "მდე" },
+        "for": { "base": "word", "ending": "სთვის" }
+      }
+    }
+  ],
+  "attached": {
+    "separator": "-",
+    "plural": "ები",
+    "endings": {
+      "nominative": "",
+      "ergative": "მა",
+      "dative": "ს",
+      "genitive": "ის",
+      "instrumental": "ით",
+      "adverbial": "ად",
+      "inside": "ში",
+      "on": "ზე",
+      "at": "თან",
+      "from": "იდან",
+      "until": "ამდე",
+      "for": "ისთვის"
+    }
+  },
+  "knownStems": {
+    "იანვარი": "იანვრ",
+    "თებერვალი": "თებერვლ",
+    "სექტემბერი": "სექტემბრ",
+    "ოქტომბერი": "ოქტომბრ",
+    "ნოემბერი": "ნოემბრ",
+    "დეკემბერი": "დეკემბრ"
+  }
+}

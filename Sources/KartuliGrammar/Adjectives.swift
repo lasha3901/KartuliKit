@@ -23,12 +23,11 @@ extension StringProtocol {
     /// "მწვანე".kartuliAdjective(.inside)  // "მწვანე"
     /// ```
     public func kartuliAdjective(_ form: KartuliNounForm) -> String {
-        guard last == "ი" else { return String(self) }
-        let stem = String(dropLast())
-        switch form {
-        case .nominative, .genitive, .instrumental, .from, .for: return String(self)
-        case .ergative: return stem + "მა"
-        case .dative, .adverbial, .inside, .on, .at, .until: return stem
+        guard last == NounTables.adjectiveChangingFinalLetter,
+              let rule = NounTables.adjectiveForms[form] else { return String(self) }
+        switch rule.base {
+        case .word: return self + rule.ending
+        case .stem, .vowelStem: return dropLast() + rule.ending
         }
     }
 }
