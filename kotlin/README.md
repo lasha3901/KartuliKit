@@ -6,9 +6,9 @@
 **ქართული ენის მხარდაჭერა Android-ისა და JVM-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
 > [!WARNING]
-> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing, Translit.
+> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing, Translit, Numbers.
 >
-> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing, Translit.
+> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing, Translit, Numbers.
 
 - Kotlin/JVM library, Java 8 bytecode: works on Android (minSdk 21) and any JVM
 - **Zero runtime dependencies** (only the Kotlin standard library)
@@ -22,6 +22,7 @@
 import com.lashasoft.kartulikit.core.*
 import com.lashasoft.kartulikit.casing.*
 import com.lashasoft.kartulikit.translit.*
+import com.lashasoft.kartulikit.numbers.*
 
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliConverted(to = KartuliScript.MKHEDRULI)       // "თბილისი"
 "ᲗᲑᲘᲚᲘ​ᲡᲘ".kartuliNormalized()                             // "თბილისი"
@@ -33,6 +34,11 @@ import com.lashasoft.kartulikit.translit.*
 "წყალტუბო".kartuliRomanized(KartuliRomanization.NATIONAL_WITH_APOSTROPHES) // "ts'q'alt'ubo"
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliRomanized()                                    // "TBILISI"
 "saqarTvelo".kartuliKeyboardLayoutFixed(KartuliLayoutConversion.LATIN_TO_GEORGIAN) // "საქართველო"
+1985.kartuliWords                                               // "ათას ცხრაას ოთხმოცდახუთი"
+21.kartuliOrdinalWords                                          // "ოცდამეერთე"
+21.kartuliOrdinalShort                                          // "21-ე"
+2026.kartuliAlphabeticNumeral()                                 // "ცკვ"
+KartuliMoney(5, 30, KartuliMoney.Currency.LARI).words()         // "ხუთი ლარი და ოცდაათი თეთრი"
 ```
 
 Names follow the Swift 1.0 API: Swift members on `String` or `Int` are Kotlin extensions with the same name
