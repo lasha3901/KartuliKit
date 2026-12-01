@@ -19,6 +19,15 @@ public struct LocalizedEntry: Sendable, Hashable {
     /// The 1-based line in the file. / ხაზი ფაილში (1-დან).
     public var line: Int
 
+    /// Creates an entry, for example from a file format of your own. / ქმნის ჩანაწერს, მაგალითად საკუთარი ფორმატიდან.
+    ///
+    /// - Parameters:
+    ///   - key: See ``key``. / იხ. ``key``.
+    ///   - variation: See ``variation``. / იხ. ``variation``.
+    ///   - source: See ``source``. / იხ. ``source``.
+    ///   - sourceIsKey: See ``sourceIsKey``. / იხ. ``sourceIsKey``.
+    ///   - value: See ``value``. / იხ. ``value``.
+    ///   - line: See ``line``. / იხ. ``line``.
     public init(key: String, variation: String? = nil, source: String?, sourceIsKey: Bool = false, value: String?, line: Int) {
         self.key = key
         self.variation = variation
@@ -28,7 +37,7 @@ public struct LocalizedEntry: Sendable, Hashable {
         self.line = line
     }
 
-    /// `key` or `key/variation`. / `key` ან `key/variation`.
+    /// `key` or `key/variation`, as shown in diagnostics. / `key` ან `key/variation`, როგორც შედეგებში ჩანს.
     public var displayKey: String {
         variation.map { "\(key)/\($0)" } ?? key
     }

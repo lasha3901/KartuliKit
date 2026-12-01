@@ -47,6 +47,12 @@ public struct KartuliSearch: Sendable {
         /// დადასტურებული Grammar-ის წესებით; 3 ასოზე მოკლე ფუძე არ გამოიყენება. ნაგულისხმევად `true` (S1-S4).
         public var matchesWordForms: Bool
 
+        /// Creates options; every default is the confirmed behavior. / ქმნის პარამეტრებს; ნაგულისხმევები დადასტურებული ქცევაა.
+        ///
+        /// - Parameters:
+        ///   - matchesPrefix: See ``matchesPrefix``. / იხ. ``matchesPrefix``.
+        ///   - typoTolerance: See ``typoTolerance``. / იხ. ``typoTolerance``.
+        ///   - matchesWordForms: See ``matchesWordForms``. / იხ. ``matchesWordForms``.
         public init(matchesPrefix: Bool = true, typoTolerance: TypoTolerance = .automatic, matchesWordForms: Bool = true) {
             self.matchesPrefix = matchesPrefix
             self.typoTolerance = typoTolerance
@@ -58,6 +64,14 @@ public struct KartuliSearch: Sendable {
     public var options: Options
 
     /// Creates a search. / ქმნის ძებნას.
+    ///
+    /// ```swift
+    /// let exact = KartuliSearch(options: .init(matchesPrefix: false, typoTolerance: .none))
+    /// exact.matches("tbil", in: "თბილისი")  // false
+    /// ```
+    ///
+    /// - Parameter options: The options. Default ``Options/init(matchesPrefix:typoTolerance:matchesWordForms:)``.
+    ///   პარამეტრები. ნაგულისხმევად ``Options/init(matchesPrefix:typoTolerance:matchesWordForms:)``.
     public init(options: Options = Options()) {
         self.options = options
     }
@@ -71,12 +85,24 @@ public struct KartuliSearch: Sendable {
     /// ```swift
     /// KartuliSearch().key(for: "ᲗᲑᲘᲚᲘᲡᲘ, ქუთაისი")  // "tbilisi kutaisi"
     /// ```
+    ///
+    /// - Parameter text: Any text. / ნებისმიერი ტექსტი.
+    /// - Returns: The key. / გასაღები.
     public func key(for text: some StringProtocol) -> String {
         SearchKeys.words(text).map(SearchKeys.textKey).joined(separator: " ")
     }
 
     /// `true` if every query word matches a word of the text.
     /// `true`, თუ მოთხოვნის ყველა სიტყვა ტექსტის რომელიმე სიტყვას ემთხვევა.
+    ///
+    /// ```swift
+    /// KartuliSearch().matches("bagrat", in: "ბაგრატის ტაძარი")  // true
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - query: What the user typed. / რაც მომხმარებელმა აკრიფა.
+    ///   - text: The text to search in. / ტექსტი, რომელშიც ვეძებთ.
+    /// - Returns: `true` for a match. / `true`, თუ ემთხვევა.
     public func matches(_ query: some StringProtocol, in text: some StringProtocol) -> Bool {
         score(query, in: text) != nil
     }
@@ -86,6 +112,26 @@ public struct KartuliSearch: Sendable {
     ///
     /// რამდენად ემთხვევა მოთხოვნა ტექსტს: 1.0 ზუსტი, ნაკლები prefix-ისა და შეცდომისთვის, `nil` - არა.
     /// ცარიელი მოთხოვნა ყველაფერს 1.0-ით ემთხვევა.
+    ///
+    /// Each query word gets the score of its best text word: exact 1.0, prefix 0.9, another noun form 0.85,
+    /// typos 0.8 - 0.1 per typo, typos inside a prefix 0.7 - 0.1 per typo. A query of several words gets the
+    /// average, and every word must match.
+    ///
+    /// მოთხოვნის თითოეული სიტყვა საუკეთესო ტექსტის სიტყვის ქულას იღებს: ზუსტი 1.0, prefix 0.9, სახელის სხვა
+    /// ფორმა 0.85, შეცდომები 0.8 - 0.1 თითოზე, შეცდომები prefix-ში 0.7 - 0.1 თითოზე. რამდენიმესიტყვიანი
+    /// მოთხოვნა საშუალოს იღებს და ყველა სიტყვა უნდა დაემთხვეს.
+    ///
+    /// ```swift
+    /// let search = KartuliSearch()
+    /// search.score("baghdati", in: "ბაღდათი")  // 1.0
+    /// search.score("baghd", in: "ბაღდათი")     // 0.9
+    /// search.score("batumi", in: "ბაღდათი")    // nil
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - query: What the user typed. / რაც მომხმარებელმა აკრიფა.
+    ///   - text: The text to search in. / ტექსტი, რომელშიც ვეძებთ.
+    /// - Returns: A score in 0...1, or `nil`. / ქულა 0...1, ან `nil`.
     public func score(_ query: some StringProtocol, in text: some StringProtocol) -> Double? {
         // Apostrophes (ejective marks) are dropped, so "ts'q'alt'ubo" stays one word.
         // აპოსტროფები (მკვეთრის ნიშანი) იშლება, რომ "ts'q'alt'ubo" ერთ სიტყვად დარჩეს.
@@ -148,6 +194,9 @@ extension StringProtocol {
     /// ```swift
     /// "საგზაო შემთხვევა".kartuliMatches("sagzao")  // true
     /// ```
+    ///
+    /// - Parameter query: What the user typed. / რაც მომხმარებელმა აკრიფა.
+    /// - Returns: `true` for a match. / `true`, თუ ემთხვევა.
     public func kartuliMatches(_ query: some StringProtocol) -> Bool {
         KartuliSearch().matches(query, in: self)
     }
@@ -161,6 +210,12 @@ extension Sequence {
     /// ```swift
     /// ["თბილისი", "ქუთაისი", "წყალტუბო"].kartuliSearch("wyaltubo") { $0 }  // ["წყალტუბო"]
     /// ```
+    ///
+    /// - Parameters:
+    ///   - query: What the user typed. / რაც მომხმარებელმა აკრიფა.
+    ///   - search: The search to use. Default ``KartuliSearch/init(options:)``. / გამოსაყენებელი ძებნა.
+    ///   - text: The text of an element to search in. / ელემენტის ტექსტი, რომელშიც ვეძებთ.
+    /// - Returns: The matching elements, best first. / შესაბამისი ელემენტები, საუკეთესო პირველი.
     public func kartuliSearch(
         _ query: some StringProtocol,
         using search: KartuliSearch = KartuliSearch(),

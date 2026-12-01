@@ -27,6 +27,10 @@ extension KartuliMoney {
     ///
     /// The spaces are U+00A0, so a price never breaks across lines.
     /// ჰარები U+00A0-ია, რომ ფასი ორ ხაზზე არ გაიყოს.
+    ///
+    /// - Parameter alwaysShowsMinor: Writes `.00` for whole amounts too. Default `false`.
+    ///   მთელ თანხასაც `.00`-ით წერს. ნაგულისხმევად `false`.
+    /// - Returns: The price as text. / ფასი ტექსტად.
     public func formatted(alwaysShowsMinor: Bool = false) -> String {
         var text = minorUnits < 0 ? "-" : ""
         text += major.kartuliGrouped

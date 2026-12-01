@@ -31,6 +31,15 @@ public struct LintConfiguration: Sendable, Hashable {
     /// Also use ``Glossary/builtin``. / ``Glossary/builtin``-იც გამოიყენოს.
     public var usesBuiltinGlossary: Bool
 
+    /// Creates a configuration. The defaults check Georgian with every rule at its default severity.
+    /// ქმნის კონფიგურაციას. ნაგულისხმევად ქართული მოწმდება ყველა წესით, ნაგულისხმევი დონით.
+    ///
+    /// - Parameters:
+    ///   - language: See ``language``. Default `"ka"`. / იხ. ``language``.
+    ///   - severities: See ``severities``. / იხ. ``severities``.
+    ///   - allow: See ``allow``. / იხ. ``allow``.
+    ///   - glossary: See ``glossary``. / იხ. ``glossary``.
+    ///   - usesBuiltinGlossary: See ``usesBuiltinGlossary``. Default `false`. / იხ. ``usesBuiltinGlossary``.
     public init(
         language: String = "ka",
         severities: [LintRule: LintSeverity] = [:],
@@ -46,6 +55,9 @@ public struct LintConfiguration: Sendable, Hashable {
     }
 
     /// The severity used for `rule`. / `rule`-ის დონე.
+    ///
+    /// - Parameter rule: A rule. / წესი.
+    /// - Returns: The configured severity, or the rule's default. / მითითებული დონე, ან წესის ნაგულისხმევი.
     public func severity(of rule: LintRule) -> LintSeverity {
         severities[rule] ?? rule.defaultSeverity
     }
@@ -58,11 +70,19 @@ public struct LintConfiguration: Sendable, Hashable {
 
     /// Reads `.kartuli-lint.json`. `glossaryFiles` are relative to the configuration file.
     /// კითხულობს `.kartuli-lint.json`-ს. `glossaryFiles` კონფიგურაციის ფაილის მიმართ ფარდობითია.
+    ///
+    /// - Parameter url: The configuration file. / კონფიგურაციის ფაილი.
+    /// - Throws: ``LintInputError`` for a file that cannot be read or parsed. / ``LintInputError``, თუ ფაილი ვერ იკითხება.
     public init(contentsOf url: URL) throws {
         try self.init(json: try Data(contentsOf: url), baseDirectory: url.deletingLastPathComponent())
     }
 
     /// Reads the configuration from JSON. / კითხულობს კონფიგურაციას JSON-იდან.
+    ///
+    /// - Parameters:
+    ///   - data: The JSON. / JSON.
+    ///   - baseDirectory: The folder that `glossaryFiles` are relative to. / საქაღალდე, რომლის მიმართაც `glossaryFiles` ფარდობითია.
+    /// - Throws: ``LintInputError`` for invalid JSON or a missing glossary file. / ``LintInputError`` არასწორი JSON-ისთვის ან გლოსარის ფაილის არარსებობისას.
     public init(json data: Data, baseDirectory: URL? = nil) throws {
         let object: Any
         do {

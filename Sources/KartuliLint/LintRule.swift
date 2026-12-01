@@ -12,6 +12,7 @@ public enum LintSeverity: String, Sendable, Hashable, CaseIterable, Comparable {
     /// Stops the build or CI (exit code 1). / build-ს ან CI-ს აჩერებს (გასვლის კოდი 1).
     case error
 
+    /// `off` < `warning` < `error`. / `off` < `warning` < `error` (გამორთული < გაფრთხილება < შეცდომა).
     public static func < (lhs: LintSeverity, rhs: LintSeverity) -> Bool {
         let order: [LintSeverity] = [.off, .warning, .error]
         return order.firstIndex(of: lhs)! < order.firstIndex(of: rhs)!

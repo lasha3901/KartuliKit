@@ -34,6 +34,10 @@ public struct KartuliMoney: Sendable, Hashable {
 
     /// `KartuliMoney(minorUnits: 530, currency: .lari)` is 5 lari 30 tetri.
     /// `KartuliMoney(minorUnits: 530, currency: .lari)` არის 5 ლარი და 30 თეთრი.
+    ///
+    /// - Parameters:
+    ///   - minorUnits: The whole amount in minor units, negative for minus. / მთელი თანხა წვრილ ერთეულებში, მინუსი უარყოფითით.
+    ///   - currency: The currency. / ვალუტა.
     public init(minorUnits: Int, currency: Currency) {
         self.minorUnits = minorUnits
         self.currency = currency
@@ -44,6 +48,11 @@ public struct KartuliMoney: Sendable, Hashable {
     ///
     /// `KartuliMoney(5, 30, .lari)` არის 5 ლარი და 30 თეთრი, `KartuliMoney(-5, 30, .lari)` - მინუს 5 ლარი და 30 თეთრი.
     /// `minor` უნდა იყოს 0...99; ნიშანს `major` განსაზღვრავს. -0.30-ისთვის გამოიყენე `init(minorUnits:currency:)`.
+    ///
+    /// - Parameters:
+    ///   - major: Major units (lari, dollars), with the sign. / ძირითადი ერთეულები (ლარი, დოლარი), ნიშნით.
+    ///   - minor: Minor units (tetri, cents), 0...99. Default 0. / წვრილი ერთეულები (თეთრი, ცენტი), 0...99. ნაგულისხმევად 0.
+    ///   - currency: The currency. / ვალუტა.
     public init(_ major: Int, _ minor: Int = 0, _ currency: Currency) {
         precondition((0...99).contains(minor), "minor must be 0...99 / minor უნდა იყოს 0...99")
         self.init(minorUnits: major < 0 ? major * 100 - minor : major * 100 + minor, currency: currency)
@@ -73,6 +82,7 @@ public struct KartuliMoney: Sendable, Hashable {
     ///     „ნული ლარი“-ს დაწერა, როცა ძირითადი ერთეული არ არის. ნაგულისხმევად `false`.
     ///   - includeZeroMinor: Also write "ნული თეთრი" when there are no minor units. Default `false`.
     ///     „ნული თეთრი“-ს დაწერა, როცა წვრილი ერთეული არ არის. ნაგულისხმევად `false`.
+    /// - Returns: The words, or `nil` outside ``kartuliWordsRange``. / სიტყვები, ან `nil` ``kartuliWordsRange``-ის გარეთ.
     public func words(includeZeroMajor: Bool = false, includeZeroMinor: Bool = false) -> String? {
         guard let majorWords = major.kartuliWords, let minorWords = minor.kartuliWords else { return nil }
         let majorPart = majorWords + " " + currency.majorUnitName

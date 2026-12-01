@@ -19,6 +19,15 @@ public struct LintDiagnostic: Sendable, Hashable, CustomStringConvertible {
     /// ლოკალიზაციის გასაღები, ვარიაციის გზით, თუ არის (`files_count/plural.one`).
     public var key: String?
 
+    /// Creates a diagnostic. / ქმნის diagnostic-ს.
+    ///
+    /// - Parameters:
+    ///   - file: See ``file``. / იხ. ``file``.
+    ///   - line: See ``line``. / იხ. ``line``.
+    ///   - severity: See ``severity``. / იხ. ``severity``.
+    ///   - rule: See ``rule``. / იხ. ``rule``.
+    ///   - message: See ``message``. / იხ. ``message``.
+    ///   - key: See ``key``. / იხ. ``key``.
     public init(file: String, line: Int, severity: LintSeverity, rule: LintRule, message: String, key: String?) {
         self.file = file
         self.line = line

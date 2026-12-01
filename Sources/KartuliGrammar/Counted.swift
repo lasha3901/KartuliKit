@@ -15,6 +15,12 @@ extension BinaryInteger {
     /// 5.kartuliCounted(KartuliNoun("ფაილი"), .inside)                 // "5 ფაილში"
     /// 5.kartuliCounted(KartuliNoun("ფაილი"), .inside, numbers: .words)  // "ხუთ ფაილში"
     /// ```
+    ///
+    /// - Parameters:
+    ///   - noun: The noun, singular. / სახელი, მხოლობითში.
+    ///   - form: The form of the phrase. Default ``KartuliNounForm/nominative``. / ფრაზის ფორმა.
+    ///   - numbers: Digits („5 ფაილში“) or words („ხუთ ფაილში“). Default `.digits`. / ციფრები ან სიტყვები.
+    /// - Returns: The phrase. / ფრაზა.
     public func kartuliCounted(_ noun: KartuliNoun, _ form: KartuliNounForm = .nominative, numbers: KartuliNumberStyle = .digits) -> String {
         let nounForm = noun.form(form)
         guard numbers == .words, let words = Int(exactly: self)?.kartuliWords else { return "\(self) \(nounForm)" }

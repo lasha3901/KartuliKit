@@ -22,6 +22,9 @@ extension StringProtocol {
     /// "დიდი".kartuliAdjective(.genitive)  // "დიდი"
     /// "მწვანე".kartuliAdjective(.inside)  // "მწვანე"
     /// ```
+    ///
+    /// - Parameter form: The form of the noun after it. / მის შემდეგ მდგომი სახელის ფორმა.
+    /// - Returns: The adjective in that position. / ზედსართავი ამ პოზიციაში.
     public func kartuliAdjective(_ form: KartuliNounForm) -> String {
         guard last == NounTables.adjectiveChangingFinalLetter,
               let rule = NounTables.adjectiveForms[form] else { return String(self) }

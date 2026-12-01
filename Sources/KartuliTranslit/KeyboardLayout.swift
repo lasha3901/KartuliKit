@@ -71,6 +71,9 @@ extension StringProtocol {
     ///
     /// ეს კლავიშ-კლავიშ გადაყვანაა და არა ტრანსლიტერაცია: `chemi` ხდება `ცჰემი`.
     /// არაფორმალური ლათინურისთვის იხილე დაგეგმილი `InformalTransliteration`.
+    ///
+    /// - Parameter conversion: The direction of the fix. / გასწორების მიმართულება.
+    /// - Returns: The re-typed string. / თავიდან აკრეფილი სტრიქონი.
     public func kartuliKeyboardLayoutFixed(
         _ conversion: KartuliLayoutConversion
     ) -> String {

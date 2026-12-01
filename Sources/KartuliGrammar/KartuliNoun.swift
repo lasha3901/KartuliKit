@@ -59,6 +59,14 @@ public struct KartuliNoun: Sendable, Hashable {
     /// ზედსართავები სახელის წინ, სახელობითში (დიდი, მწვანე). ფორმას ეთანხმებიან (A1-A3).
     public let adjectives: [String]
 
+    /// Creates a noun. / ქმნის არსებით სახელს.
+    ///
+    /// - Parameters:
+    ///   - word: The nominative form: ფაილი, მანქანა, ხე, რადიო. / სახელობითი ფორმა.
+    ///   - syncopatedStem: The stem when the word loses a vowel (ფანჯარა → ფანჯრ). Leave it out for words that
+    ///     keep their vowels and for the built-in months.
+    ///     ფუძე, როცა სიტყვა ხმოვანს კარგავს (ფანჯარა → ფანჯრ). გამოტოვე, თუ ხმოვანი არ იკარგება, და თვეებისთვის.
+    ///   - adjectives: Adjectives before the noun, in the nominative (დიდი, ახალი). / ზედსართავები სახელობითში.
     public init(_ word: String, syncopatedStem: String? = nil, adjectives: [String] = []) {
         self.word = word
         self.syncopatedStem = syncopatedStem ?? KartuliNoun.knownStems[word]
@@ -66,6 +74,16 @@ public struct KartuliNoun: Sendable, Hashable {
     }
 
     /// The noun in `form`, with its adjectives: „დიდ ფაილში“. / სახელი `form` ფორმაში, ზედსართავებით.
+    ///
+    /// ```swift
+    /// KartuliNoun("ფაილი").form(.ergative)            // "ფაილმა"
+    /// KartuliNoun("ხე").form(.genitive)               // "ხის"
+    /// KartuliNoun("რადიო").form(.from)                // "რადიოდან"
+    /// KartuliNoun("ფაილი", adjectives: ["დიდი", "ახალი"]).form(.inside)  // "დიდ ახალ ფაილში"
+    /// ```
+    ///
+    /// - Parameter form: A case or a postposition. / ბრუნვა ან თანდებული.
+    /// - Returns: The words. / სიტყვები.
     public func form(_ form: KartuliNounForm) -> String {
         let noun = nounForm(form)
         guard !adjectives.isEmpty else { return noun }
@@ -113,6 +131,15 @@ public struct KartuliNoun: Sendable, Hashable {
 extension StringProtocol {
     /// A Latin word, brand or number with a Georgian ending after a hyphen: „iPhone-ზე“, „5-ში“, „2026-ის“.
     /// ლათინური სიტყვა, ბრენდი ან რიცხვი ქართული დაბოლოებით დეფისის შემდეგ: „iPhone-ზე“, „5-ში“, „2026-ის“.
+    ///
+    /// ```swift
+    /// "iPhone".kartuliAttached(.on)      // "iPhone-ზე"
+    /// "iPhone".kartuliAttached(.from)    // "iPhone-იდან"
+    /// "1984".kartuliAttached(.genitive)  // "1984-ის"
+    /// ```
+    ///
+    /// - Parameter form: A case or a postposition; the nominative adds nothing. / ბრუნვა ან თანდებული; სახელობითი არაფერს ამატებს.
+    /// - Returns: The word with its ending. / სიტყვა დაბოლოებით.
     public func kartuliAttached(_ form: KartuliNounForm) -> String {
         let ending = NounTables.attachedEndings[form] ?? ""
         if ending.isEmpty { return String(self) }

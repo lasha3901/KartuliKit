@@ -93,6 +93,10 @@ extension StringProtocol {
     /// "ქართველი".kartuliConverted(to: .asomtavruli)   // "ႵႠႰႧႥႤႪႨ"
     /// "ႵႠႰႧႥႤႪႨ".kartuliConverted(to: .mkhedruli)     // "ქართველი"
     /// ```
+    ///
+    /// - Parameter script: The Georgian script to write the letters in.
+    ///   ქართული დამწერლობა, რომლითაც ასოები დაიწერება.
+    /// - Returns: The converted string. / გადაყვანილი სტრიქონი.
     public func kartuliConverted(to script: KartuliScript) -> String {
         mapScalars { $0.converted(to: script) }
     }

@@ -38,6 +38,9 @@ extension View {
     /// }
     /// .kartuliUppercasing(.preserve)
     /// ```
+    ///
+    /// - Parameter mode: What uppercasing does with Mkhedruli. / რას უკეთებს uppercase მხედრულს.
+    /// - Returns: A view with the mode in its environment. / view, რომლის environment-შიც ეს რეჟიმია.
     public func kartuliUppercasing(_ mode: KartuliUppercasing) -> some View {
         environment(\.kartuliUppercasing, mode)
     }
@@ -61,22 +64,29 @@ public struct KartuliText: View {
 
     /// Creates a view that displays a string without localizing it.
     /// ქმნის view-ს, რომელიც სტრიქონს ლოკალიზაციის გარეშე აჩვენებს.
+    ///
+    /// - Parameter content: The text to show. / საჩვენებელი ტექსტი.
     public init(verbatim content: String) {
         self.content = content
     }
 
     /// Creates a view that displays a string without localizing it.
     /// ქმნის view-ს, რომელიც სტრიქონს ლოკალიზაციის გარეშე აჩვენებს.
+    ///
+    /// - Parameter content: The text to show. / საჩვენებელი ტექსტი.
     public init<S: StringProtocol>(_ content: S) {
         self.content = String(content)
     }
 
     /// Creates a view that displays localized text from a key in the main bundle.
     /// ქმნის view-ს, რომელიც მთავარი bundle-დან ლოკალიზებულ ტექსტს აჩვენებს.
+    ///
+    /// - Parameter key: The localization key. / ლოკალიზაციის გასაღები.
     public init(localized key: String.LocalizationValue) {
         self.content = String(localized: key)
     }
 
+    /// The text, cased by the environment. / ტექსტი environment-ის რეგისტრით.
     public var body: some View {
         Text(verbatim: cased)
             .textCase(nil)

@@ -25,6 +25,14 @@ public struct KartuliTypographyIssue: Sendable, Hashable {
     /// რა უნდა ეწეროს, ან `nil`, როცა ავტომატური გასწორება არ არის (მაგალითად წყვილის გარეშე ბრჭყალი).
     public let suggestion: Character?
 
+    /// Creates an issue, for example in tests or in a tool of your own.
+    /// ქმნის შეცდომას, მაგალითად ტესტებში ან საკუთარ ხელსაწყოში.
+    ///
+    /// - Parameters:
+    ///   - kind: The kind of issue. / შეცდომის სახე.
+    ///   - offset: The offset in `Character`s. / პოზიცია `Character`-ებში.
+    ///   - found: The character found. / ნაპოვნი სიმბოლო.
+    ///   - suggestion: What to write instead, or `nil`. / რა უნდა ეწეროს, ან `nil`.
     public init(kind: Kind, offset: Int, found: Character, suggestion: Character?) {
         self.kind = kind
         self.offset = offset
@@ -37,7 +45,11 @@ public struct KartuliTypographyIssue: Sendable, Hashable {
 ///
 /// რომელ გასწორებებს ასრულებს ``Swift/StringProtocol/kartuliTypographyFixed(_:)``.
 public struct KartuliTypographyOptions: OptionSet, Sendable, Hashable {
+    /// The bits of the set options. / ჩართული გასწორებების ბიტები.
     public let rawValue: Int
+    /// Creates options from bits; prefer the named options. / ქმნის ბიტებიდან; უმჯობესია სახელიანი გასწორებები.
+    ///
+    /// - Parameter rawValue: The bits. / ბიტები.
     public init(rawValue: Int) { self.rawValue = rawValue }
 
     /// "…", “…”, «…» around Georgian text → „…“. / ქართული ტექსტის ბრჭყალები → „…“.

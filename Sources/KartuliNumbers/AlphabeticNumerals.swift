@@ -39,6 +39,10 @@ extension BinaryInteger {
     /// 2026.kartuliAlphabeticNumeral(.asomtavruli)   // "ႺႩႥ"
     /// 10000.kartuliAlphabeticNumeral()              // "ჵ"
     /// ```
+    ///
+    /// - Parameter script: The letters to use. Default ``KartuliAlphabeticNumeralScript/mkhedruli``.
+    ///   რომელი ასოებით. ნაგულისხმევად ``KartuliAlphabeticNumeralScript/mkhedruli``.
+    /// - Returns: The numeral, or `nil` outside 1...10 000. / რიცხვი, ან `nil` 1...10 000-ის გარეთ.
     public func kartuliAlphabeticNumeral(_ script: KartuliAlphabeticNumeralScript = .mkhedruli) -> String? {
         guard let n = Int(exactly: self), (1...10_000).contains(n) else { return nil }
         let text = AlphabeticNumerals.mkhedruli(n)

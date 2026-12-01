@@ -17,20 +17,51 @@ KartuliKit ნაგულისხმევად მკვეთრები�
 ```swift
 import KartuliTranslit
 
-"თბილისი".kartuliRomanized()                          // "tbilisi"
+"ბაღდათი".kartuliRomanized()                          // "baghdati"
+"ბაგრატის ტაძარი".kartuliRomanized()                  // "bagratis tadzari"
 "წყალტუბო".kartuliRomanized()                         // "tsqaltubo"
 "წყალტუბო".kartuliRomanized(.nationalWithApostrophes) // "ts'q'alt'ubo"
-"ᲗᲑᲘᲚᲘᲡᲘ".kartuliRomanized()                          // "TBILISI"
+```
 
-"gamarjoba".kartuliKeyboardLayoutFixed(.latinToGeorgian)  // "გამარჯობა"
+### Mtavruli and Khutsuri / მთავრული და ხუცური
+
+Mkhedruli has no case, so the result is lowercase. Mtavruli marks whole words, so it becomes whole-word
+uppercase Latin. Asomtavruli and Nuskhuri are read like Mkhedruli.
+
+მხედრულს რეგისტრი არ აქვს, ამიტომ შედეგი lowercase-ია. მთავრული მთლიან სიტყვას გამოკვეთს, ამიტომ
+მთლიანად uppercase ლათინური ხდება. ასომთავრული და ნუსხური მხედრულივით იკითხება.
+
+```swift
+"ᲑᲐᲦᲓᲐᲗᲘ".kartuliRomanized()   // "BAGHDATI"
+"ႡႠႶႣႠႧႨ".kartuliRomanized()   // "baghdati"
+```
+
+### Wrong keyboard layout / არასწორი განლაგება
+
+People often type Georgian with the English layout active, or the other way round.
+``Swift/StringProtocol/kartuliKeyboardLayoutFixed(_:)`` re-types the text key by key on the standard
+Georgian QWERTY layout (the same on macOS and iOS). Shift gives another letter on seven keys:
+R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ. This is not transliteration: `chemi` becomes `ცჰემი`.
+
+ხშირად ქართულს ინგლისური განლაგებით კრეფენ, ან პირიქით. ``Swift/StringProtocol/kartuliKeyboardLayoutFixed(_:)``
+ტექსტს კლავიშ-კლავიშ თავიდან აკრეფს სტანდარტულ ქართულ QWERTY განლაგებაზე (ერთნაირია macOS-ზე და iOS-ზე).
+Shift შვიდ კლავიშზე სხვა ასოს იძლევა: R ღ, W ჭ, T თ, S შ, J ჟ, Z ძ, C ჩ. ეს ტრანსლიტერაცია არ არის:
+`chemi` ხდება `ცჰემი`.
+
+```swift
+"baRdaTi".kartuliKeyboardLayoutFixed(.latinToGeorgian)   // "ბაღდათი"
+"gamarjoba".kartuliKeyboardLayoutFixed(.latinToGeorgian) // "გამარჯობა"
+"ჰელლო".kartuliKeyboardLayoutFixed(.georgianToLatin)     // "hello"
 ```
 
 ## Topics
 
 ### Romanization / რომანიზაცია
 
+- ``Swift/StringProtocol/kartuliRomanized(_:)``
 - ``KartuliRomanization``
 
 ### Keyboard layout / კლავიატურის განლაგება
 
+- ``Swift/StringProtocol/kartuliKeyboardLayoutFixed(_:)``
 - ``KartuliLayoutConversion``
