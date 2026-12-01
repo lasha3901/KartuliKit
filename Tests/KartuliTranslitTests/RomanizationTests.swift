@@ -53,8 +53,8 @@ struct RomanizationTests {
         let all: String = scalars.map { String($0) }.joined()
         for romanization in [KartuliRomanization.national, .nationalWithApostrophes] {
             #expect(all.kartuliRomanized(romanization).containsGeorgian == false)
-            #expect(all.mkhedruliToMtavruli().kartuliRomanized(romanization).containsGeorgian == false)
-            #expect(all.mkhedruliToAsomtavruli().kartuliRomanized(romanization).containsGeorgian == false)
+            #expect(all.kartuliConverted(to: .mtavruli).kartuliRomanized(romanization).containsGeorgian == false)
+            #expect(all.kartuliConverted(to: .asomtavruli).kartuliRomanized(romanization).containsGeorgian == false)
         }
     }
 }

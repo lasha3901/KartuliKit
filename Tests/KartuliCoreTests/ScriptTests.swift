@@ -72,26 +72,21 @@ struct ScriptConversionTests {
     @Test("Shared cases / საერთო მაგალითები", arguments: SharedRules.cases("core/convert-script"))
     func convert(_ example: SharedCase) throws {
         let text = try #require(example.input.string)
-        let result: String? = switch example.options["conversion"]?.string {
-        case "mtavruliToMkhedruli": text.mtavruliToMkhedruli()
-        case "mkhedruliToMtavruli": text.mkhedruliToMtavruli()
-        case "mkhedruliToAsomtavruli": text.mkhedruliToAsomtavruli()
-        case "toMkhedruli": text.toMkhedruli()
-        default: nil
-        }
-        #expect(result == example.expected.string)
+        let script = try #require(example.options["to"]?.string.flatMap(KartuliScript.init(rawValue:)))
+        #expect(text.kartuliConverted(to: script) == example.expected.string)
     }
 
     @Test("Mtavruli ↔ Mkhedruli round trip for all letters / მთავრული ↔ მხედრული ყველა ასოსთვის")
     func roundTrip() {
         let mkhedruli = (0x10D0...0x10FA).compactMap(Unicode.Scalar.init).map(String.init).joined()
             + "ჽჾჿ"
-        let mtavruli = mkhedruli.mkhedruliToMtavruli()
+        let mtavruli = mkhedruli.kartuliConverted(to: .mtavruli)
         #expect(mtavruli.kartuliScripts == [.mtavruli])
-        #expect(mtavruli.mtavruliToMkhedruli() == mkhedruli)
+        #expect(mtavruli.kartuliConverted(to: .mkhedruli) == mkhedruli)
         // Must match Unicode's own case mapping. / უნდა ემთხვეოდეს Unicode-ის რეგისტრს.
         #expect(mtavruli == mkhedruli.uppercased())
-        #expect("ქართველი".mkhedruliToAsomtavruli().toMkhedruli() == "ქართველი")
+        #expect("ქართველი".kartuliConverted(to: .asomtavruli).kartuliConverted(to: .mkhedruli) == "ქართველი")
+        #expect("Tbilisi".kartuliConverted(to: .latin) == "Tbilisi")
     }
 }
 

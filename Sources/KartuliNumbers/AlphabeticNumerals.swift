@@ -44,7 +44,7 @@ extension BinaryInteger {
         let text = AlphabeticNumerals.mkhedruli(n)
         switch script {
         case .mkhedruli: return text
-        case .asomtavruli: return text.mkhedruliToAsomtavruli()
+        case .asomtavruli: return text.kartuliConverted(to: .asomtavruli)
         }
     }
 }
