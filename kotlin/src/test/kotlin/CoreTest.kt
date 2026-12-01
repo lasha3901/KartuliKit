@@ -105,4 +105,4 @@ class CoreTest {
 
 /** `"collapseWhitespace"` → `COLLAPSE_WHITESPACE` */
 fun normalizationOption(name: String): KartuliNormalizationOption =
-    KartuliNormalizationOption.valueOf(name.replace(Regex("([A-Z])"), "_$1").uppercase())
+    KartuliNormalizationOption.valueOf(constantName(name))

@@ -6,9 +6,9 @@
 **ქართული ენის მხარდაჭერა Android-ისა და JVM-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
 > [!WARNING]
-> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing.
+> **Work in progress, not on Maven Central yet.** Ported so far: Core, Casing, Translit.
 >
-> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing.
+> **მუშაობა მიმდინარეობს, Maven Central-ზე ჯერ არ არის.** ჯერ გადმოტანილია: Core, Casing, Translit.
 
 - Kotlin/JVM library, Java 8 bytecode: works on Android (minSdk 21) and any JVM
 - **Zero runtime dependencies** (only the Kotlin standard library)
@@ -21,6 +21,7 @@
 ```kotlin
 import com.lashasoft.kartulikit.core.*
 import com.lashasoft.kartulikit.casing.*
+import com.lashasoft.kartulikit.translit.*
 
 "ᲗᲑᲘᲚᲘᲡᲘ".kartuliConverted(to = KartuliScript.MKHEDRULI)       // "თბილისი"
 "ᲗᲑᲘᲚᲘ​ᲡᲘ".kartuliNormalized()                             // "თბილისი"
@@ -28,6 +29,10 @@ import com.lashasoft.kartulikit.casing.*
 "თბილისი და ქუთaისი".kartuliMixedScriptWords                    // ["ქუთaისი"]
 "Save შენახვა".kartuliUppercased()                              // "SAVE ᲨᲔᲜᲐᲮᲕᲐ"
 "iPhone-ის ეკრანი".kartuliUppercased(georgian = KartuliUppercasing.PRESERVE) // "IPHONE-ის ეკრანი"
+"წყალტუბო".kartuliRomanized()                                   // "tsqaltubo"
+"წყალტუბო".kartuliRomanized(KartuliRomanization.NATIONAL_WITH_APOSTROPHES) // "ts'q'alt'ubo"
+"ᲗᲑᲘᲚᲘᲡᲘ".kartuliRomanized()                                    // "TBILISI"
+"saqarTvelo".kartuliKeyboardLayoutFixed(KartuliLayoutConversion.LATIN_TO_GEORGIAN) // "საქართველო"
 ```
 
 Names follow the Swift 1.0 API: Swift members on `String` or `Int` are Kotlin extensions with the same name
