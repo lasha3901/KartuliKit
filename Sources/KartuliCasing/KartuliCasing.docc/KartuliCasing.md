@@ -31,7 +31,7 @@ Mtavruli is never a "first capital letter": there is no Georgian `capitalized()`
 მთავრული არასდროს არის „პირველი დიდი ასო“: ქართული `capitalized()` არ არსებობს. ასომთავრული და
 ნუსხური (ხუცური) ორივე რეჟიმში Unicode-ის სტანდარტულ რეგისტრს იცავს (ⴁ ↔ Ⴁ).
 
-### SwiftUI
+### SwiftUI views / SwiftUI view-ები
 
 SwiftUI's `.textCase(.uppercase)` turns Georgian in `Text` into Mtavruli. ``KartuliText`` reads the same
 environment value and applies the same rule, so `.kartuliUppercasing(.preserve)` can keep Mkhedruli.
@@ -55,7 +55,7 @@ KartuliText("შენახვა Save")
 - ``KartuliUppercasing``
 - ``Swift/StringProtocol/containsMtavruli``
 
-### SwiftUI
+### SwiftUI views / SwiftUI view-ები
 
 - ``KartuliText``
 - ``SwiftUI/View/kartuliUppercasing(_:)``
