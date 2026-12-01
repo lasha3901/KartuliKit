@@ -26,6 +26,9 @@ enum SearchKeys {
         return string.split { !($0.isLetter || $0.isNumber) }
     }
 
+    // Shared source for `digraphs`, `singles` and `maxVariants`: `rules/data/search/query-letters.json`;
+    // a test compares them. / საერთო წყარო: `rules/data/search/query-letters.json`; ტესტი ადარებს.
+
     /// Latin digraphs of the National System, read as one sound. / ეროვნული სისტემის ორასოიანი ბგერები.
     static let digraphs: [String: [String]] = [
         "ch": ["ch"], "sh": ["sh"], "kh": ["kh"], "gh": ["gh"], "ts": ["ts"], "dz": ["dz"], "zh": ["zh"],

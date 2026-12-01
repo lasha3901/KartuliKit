@@ -1,156 +1,81 @@
-// Tests for Georgian search. Rules confirmed by Lasha on 2026-11-29.
-// ტესტები ქართული ძებნისთვის. წესები დაადასტურა Lasha-მ 2026-11-29-ს.
+// Tests for Georgian search. Rules confirmed by Lasha on 2026-11-29, word forms (G8, S1-S4) on 2026-11-30.
+// ტესტები ქართული ძებნისთვის. წესები დაადასტურა Lasha-მ 2026-11-29-ს, ფორმები (G8, S1-S4) 2026-11-30-ს.
+//
+// Examples live in `rules/tests/search/*.json`, tables in `rules/data/search/*.json`,
+// shared with the other language ports.
+// მაგალითები `rules/tests/search/*.json`-შია, ცხრილები `rules/data/search/*.json`-ში,
+// საერთო სხვა ენების ვერსიებთან.
 
 import Testing
+import KartuliTestSupport
 @testable import KartuliSearch
 
-@Suite("Search keys / საძიებო გასაღებები")
-struct KeyTests {
-    @Test("Text keys / ტექსტის გასაღებები")
-    func textKeys() {
-        let search = KartuliSearch()
-        #expect(search.key(for: "ᲗᲑᲘᲚᲘᲡᲘ, ქუთაისი") == "tbilisi kutaisi")
-        #expect(search.key(for: "წყალტუბო") == "tsqaltubo")
-        #expect(search.key(for: "Right of Way - საგზაო წესები") == "right of way sagzao tsesebi")
+/// A search with the options of a shared case. / ძებნა საერთო მაგალითის პარამეტრებით.
+func search(_ example: SharedCase) -> KartuliSearch {
+    KartuliSearch(options: .init(
+        matchesPrefix: example.options["matchesPrefix"]?.bool ?? true,
+        typoTolerance: example.options["typoTolerance"]?.string == "none" ? .none : .automatic,
+        matchesWordForms: example.options["matchesWordForms"]?.bool ?? true
+    ))
+}
+
+@Suite("Search / ძებნა")
+struct SearchTests {
+    @Test("Keys / გასაღებები", arguments: SharedRules.cases("search/key"))
+    func key(_ example: SharedCase) throws {
+        let text = try #require(example.input.string)
+        #expect(KartuliSearch().key(for: text) == example.expected.string)
+    }
+
+    @Test("Matching / დამთხვევა", arguments: SharedRules.cases("search/matches"))
+    func matches(_ example: SharedCase) throws {
+        let query = try #require(example.input["query"]?.string)
+        let text = try #require(example.input["text"]?.string)
+        #expect(search(example).matches(query, in: text) == example.expected.bool)
+    }
+
+    @Test("Scores / ქულები", arguments: SharedRules.cases("search/score"))
+    func score(_ example: SharedCase) throws {
+        let query = try #require(example.input["query"]?.string)
+        let text = try #require(example.input["text"]?.string)
+        let expected: Double? = if case .number(let value) = example.expected { value } else { nil }
+        #expect(search(example).score(query, in: text) == expected)
+    }
+
+    @Test("Ranking / რანჟირება", arguments: SharedRules.cases("search/rank"))
+    func rank(_ example: SharedCase) throws {
+        let query = try #require(example.input["query"]?.string)
+        let items = try #require(example.input["items"]?.array).compactMap(\.string)
+        #expect(items.kartuliSearch(query) { $0 } == example.expected.array?.compactMap(\.string))
     }
 }
 
-@Suite("Matching / დამთხვევა")
-struct MatchTests {
-    @Test("Georgian, Mtavruli and official Latin / ქართული, მთავრული, ოფიციალური ლათინური", arguments: [
-        ("თბილისი", "თბილისი"), ("ᲗᲑᲘᲚᲘᲡᲘ", "თბილისი"), ("tbilisi", "თბილისი"), ("Tbilisi", "თბილისი"),
-        ("tbilisi", "ᲗᲑᲘᲚᲘᲡᲘ"), ("kutaisi", "ქუთაისი"), ("mtskheta", "მცხეთა"), ("shota", "შოთა"),
-        ("khachapuri", "ხაჭაპური"), ("tsqaltubo", "წყალტუბო"), ("ts'q'alt'ubo", "წყალტუბო"),
-        ("Zugdidi", "ზუგდიდი"), ("sakartvelo", "საქართველო"),
-    ])
-    func official(query: String, text: String) {
-        #expect(text.kartuliMatches(query))
+@Suite("Swift tables = shared JSON / Swift-ის ცხრილები = საერთო JSON")
+struct SearchTableTests {
+    @Test func queryLetters() throws {
+        let data = SharedRules.json("data/search/query-letters")
+        let digraphs = try #require(data["digraphs"]?.object).mapValues { $0.array?.compactMap(\.string) ?? [] }
+        #expect(digraphs == SearchKeys.digraphs)
+        var singles: [Character: [String]] = [:]
+        for (key, value) in try #require(data["singles"]?.object) {
+            singles[try #require(key.first)] = value.array?.compactMap(\.string) ?? []
+        }
+        #expect(singles == SearchKeys.singles)
+        #expect(data["maxVariants"]?.int == SearchKeys.maxVariants)
     }
 
-    @Test("Keyboard layout and Shift / კლავიატურის განლაგება და Shift", arguments: [
-        ("saqartvelo", "საქართველო"), ("saqarTvelo", "საქართველო"), ("wyali", "წყალი"),
-        ("Wiqa", "ჭიქა"), ("Cemi", "ჩემი"), ("Rvino", "ღვინო"), ("Jangi", "ჟანგი"), ("Zma", "ძმა"),
-        ("Sen", "შენ"), ("xelSekruleba", "ხელშეკრულება"), ("gamarjoba", "გამარჯობა"),
-    ])
-    func layout(query: String, text: String) {
-        #expect(text.kartuliMatches(query))
-    }
-
-    @Test("Informal habits / არაფორმალური ჩვევები", arguments: [
-        ("xachapuri", "ხაჭაპური"), ("gvino", "ღვინო"), ("djavakheti", "ჯავახეთი"),
-        ("wyaltubo", "წყალტუბო"), ("wiqa", "ჭიქა"), ("yvavili", "ყვავილი"),
-    ])
-    func informal(query: String, text: String) {
-        #expect(text.kartuliMatches(query))
-    }
-
-    @Test("Aspirate/ejective pairs both match / მკვეთრი და ფშვინვიერი ორივე ემთხვევა")
-    func pairs() {
-        #expect("თბილისი".kartuliMatches("ტბილისი"))
-        #expect("კუდი".kartuliMatches("kudi"))
-        #expect("ქუდი".kartuliMatches("kudi"))
-    }
-
-    @Test("Prefix / prefix")
-    func prefix() {
-        #expect("თბილისი".kartuliMatches("tbil"))
-        #expect("თბილისი".kartuliMatches("თბილ"))
-        #expect("თბილისში".kartuliMatches("tbilis"))
-        let exactOnly = KartuliSearch(options: .init(matchesPrefix: false, typoTolerance: .none))
-        #expect(!exactOnly.matches("tbil", in: "თბილისი"))
-    }
-
-    @Test("Typos by word length / შეცდომები სიტყვის სიგრძით")
-    func typos() {
-        #expect("თბილისი".kartuliMatches("tbilsii"))      // swap, 7 letters → 1 / გადანაცვლება
-        #expect("თბილისი".kartuliMatches("tbiliso"))      // 1 typo
-        #expect(!"თბილისი".kartuliMatches("tbalaso"))     // 3 typos
-        #expect("საქართველო".kartuliMatches("sakartvleo")) // 10 letters → 2
-        #expect(!"ძმა".kartuliMatches("zmo"))             // 3 letters → 0
-        #expect(!"თბილისი".kartuliMatches("tbiliso", options: .init(typoTolerance: .none)))
-    }
-
-    @Test("All query words must match / მოთხოვნის ყველა სიტყვა უნდა დაემთხვეს")
-    func multiword() {
-        #expect("საგზაო შემთხვევა თბილისში".kartuliMatches("sagzao tbilisi"))
-        #expect(!"საგზაო შემთხვევა".kartuliMatches("sagzao batumi"))
-        #expect("საგზაო შემთხვევა".kartuliMatches(""))
-    }
-
-    @Test("Latin text is searchable too / ლათინური ტექსტიც იძებნება")
-    func latin() {
-        #expect("Right of Way".kartuliMatches("right"))
-        #expect("iPhone-ის ეკრანი".kartuliMatches("iphone ekrani"))
-    }
-}
-
-@Suite("Ranking / რანჟირება")
-struct RankingTests {
-    @Test("Best first / საუკეთესო პირველი")
-    func ranking() {
-        let cities = ["ბათუმი", "თბილისი", "წყალტუბო", "თბილისის ზღვა"]
-        #expect(cities.kartuliSearch("tbilisi") { $0 } == ["თბილისი", "თბილისის ზღვა"])
-        #expect(cities.kartuliSearch("wyaltubo") { $0 } == ["წყალტუბო"])
-        #expect(cities.kartuliSearch("ბათუმი") { $0 } == ["ბათუმი"])
-    }
-
-    @Test("Scores / ქულები")
-    func scores() {
-        let search = KartuliSearch()
-        #expect(search.score("tbilisi", in: "თბილისი") == 1.0)
-        #expect(search.score("tbil", in: "თბილისი") == 0.9)
-        #expect(search.score("batumi", in: "თბილისი") == nil)
-    }
-}
-
-extension StringProtocol {
-    func kartuliMatches(_ query: String, options: KartuliSearch.Options) -> Bool {
-        KartuliSearch(options: options).matches(query, in: self)
-    }
-}
-
-// G8 / S1-S4 confirmed by Lasha (2026-11-30). / G8 / S1-S4 დაადასტურა Lasha-მ (2026-11-30).
-@Suite("Word forms / სიტყვის ფორმები")
-struct WordFormTests {
-    @Test("Other forms of a noun match (S1) / სახელის სხვა ფორმები ემთხვევა (S1)", arguments: [
-        ("თბილისში", "თბილისი"), ("თბილისი", "თბილისში"), ("თბილისიდან", "თბილისის რუკა"),
-        ("იანვარში", "იანვრის ანგარიში"), ("ნოემბრიდან", "ნოემბერი"), ("მანქანის", "მანქანა"),
-        ("რადიოთი", "რადიოსთან"),
-    ])
-    func forms(query: String, text: String) {
-        #expect(text.kartuliMatches(query))
-    }
-
-    @Test("Latin queries (S3) / ლათინური მოთხოვნა (S3)", arguments: [
-        ("tbilisshi", "თბილისი"), ("ianvarshi", "იანვრის"), ("failebshi", "ფაილი"),
-    ])
-    func latin(query: String, text: String) {
-        #expect(text.kartuliMatches(query))
-    }
-
-    @Test("Plural (S4) / მრავლობითი (S4)")
-    func plural() {
-        #expect("ფაილი".kartuliMatches("ფაილებში"))
-        #expect("ფაილებში".kartuliMatches("ფაილს"))
-    }
-
-    @Test("Short stems do not match (S2) / მოკლე ფუძე არ ემთხვევა (S2)")
-    func short() {
-        #expect(!"ხეობა".kartuliMatches("ხეზე"))
-    }
-
-    @Test("Ranking: exact, prefix, other form / რიგი: ზუსტი, prefix, სხვა ფორმა")
-    func ranking() {
-        let search = KartuliSearch()
-        #expect(search.score("თბილისში", in: "თბილისში") == 1.0)
-        #expect(search.score("თბილისში", in: "თბილისი") == 0.85)
-        #expect(search.score("თბილ", in: "თბილისი") == 0.9)
-    }
-
-    @Test("Can be turned off / შეიძლება გამოირთოს")
-    func off() {
-        let search = KartuliSearch(options: .init(typoTolerance: .none, matchesWordForms: false))
-        #expect(!search.matches("თბილისში", in: "თბილისი"))
-        #expect(KartuliSearch(options: .init(typoTolerance: .none)).matches("თბილისში", in: "თბილისი"))
+    @Test func scoring() throws {
+        let data = SharedRules.json("data/search/scoring")
+        func number(_ value: JSONValue?) -> Double? { if case .number(let n) = value { n } else { nil } }
+        #expect(number(data["exact"]) == SearchScores.exact)
+        #expect(number(data["prefix"]) == SearchScores.prefix)
+        #expect(number(data["wordForm"]) == SearchScores.wordForm)
+        #expect(number(data["typo"]?["base"]) == SearchScores.typo.base)
+        #expect(number(data["typo"]?["step"]) == SearchScores.typo.step)
+        #expect(number(data["typoInPrefix"]?["base"]) == SearchScores.typoInPrefix.base)
+        #expect(number(data["typoInPrefix"]?["step"]) == SearchScores.typoInPrefix.step)
+        let rows = try #require(data["automaticTypos"]?.array)
+        #expect(rows.compactMap { $0["minLength"]?.int } == SearchScores.automaticTypos.map(\.minLength))
+        #expect(rows.compactMap { $0["typos"]?.int } == SearchScores.automaticTypos.map(\.typos))
     }
 }

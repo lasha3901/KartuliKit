@@ -51,6 +51,11 @@ rules/
 | `tests/grammar/counted.json` | `kartuliCounted(_:_:inWords:)` |
 | `tests/grammar/attached.json`, `adjective.json` | `kartuliAttached(_:)`, `kartuliAdjective(_:)` |
 | `tests/grammar/noun-stems.json` | `kartuliNounStems` |
+| `data/search/query-letters.json` | `SearchKeys.digraphs`, `singles`, `maxVariants` |
+| `data/search/scoring.json` | `SearchScores` |
+| `tests/search/key.json` | `KartuliSearch.key(for:)` |
+| `tests/search/matches.json`, `score.json` | `KartuliSearch.matches(_:in:)`, `score(_:in:)` |
+| `tests/search/rank.json` | `kartuliSearch(_:using:by:)` |
 
 ## Test case files / ტესტების ფაილები
 

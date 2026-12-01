@@ -1,0 +1,13 @@
+{
+  "function": "searchRank",
+  "description": {
+    "en": "input.items that match input.query, best score first; equal scores keep their order.",
+    "ka": "input.items, რომლებიც input.query-ს ემთხვევა, საუკეთესო ქულა პირველი; თანაბარი ქულისას რიგი რჩება."
+  },
+  "source": "Lasha 2026-11-29 (search), 2026-11-30 (G8, S1-S4)",
+  "cases": [
+    {"input": {"query": "tbilisi", "items": ["ბათუმი", "თბილისი", "წყალტუბო", "თბილისის ზღვა"]}, "expected": ["თბილისი", "თბილისის ზღვა"]},
+    {"input": {"query": "wyaltubo", "items": ["ბათუმი", "თბილისი", "წყალტუბო", "თბილისის ზღვა"]}, "expected": ["წყალტუბო"]},
+    {"input": {"query": "ბათუმი", "items": ["ბათუმი", "თბილისი", "წყალტუბო", "თბილისის ზღვა"]}, "expected": ["ბათუმი"]}
+  ]
+}

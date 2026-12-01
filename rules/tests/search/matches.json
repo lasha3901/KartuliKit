@@ -1,0 +1,81 @@
+{
+  "function": "searchMatches",
+  "description": {
+    "en": "Whether input.query matches input.text. options: matchesPrefix (default true), typoTolerance (automatic by default, or none), matchesWordForms (default true).",
+    "ka": "ემთხვევა თუ არა input.query input.text-ს. options: matchesPrefix (ნაგულისხმევად true), typoTolerance (ნაგულისხმევად automatic, ან none), matchesWordForms (ნაგულისხმევად true)."
+  },
+  "source": "Lasha 2026-11-29 (search), 2026-11-30 (G8, S1-S4)",
+  "cases": [
+    {"input": {"query": "თბილისი", "text": "თბილისი"}, "expected": true},
+    {"input": {"query": "ᲗᲑᲘᲚᲘᲡᲘ", "text": "თბილისი"}, "expected": true},
+    {"input": {"query": "tbilisi", "text": "თბილისი"}, "expected": true},
+    {"input": {"query": "Tbilisi", "text": "თბილისი"}, "expected": true},
+    {"input": {"query": "tbilisi", "text": "ᲗᲑᲘᲚᲘᲡᲘ"}, "expected": true},
+    {"input": {"query": "kutaisi", "text": "ქუთაისი"}, "expected": true},
+    {"input": {"query": "mtskheta", "text": "მცხეთა"}, "expected": true},
+    {"input": {"query": "shota", "text": "შოთა"}, "expected": true},
+    {"input": {"query": "khachapuri", "text": "ხაჭაპური"}, "expected": true},
+    {"input": {"query": "tsqaltubo", "text": "წყალტუბო"}, "expected": true},
+    {"input": {"query": "ts'q'alt'ubo", "text": "წყალტუბო"}, "expected": true},
+    {"input": {"query": "Zugdidi", "text": "ზუგდიდი"}, "expected": true},
+    {"input": {"query": "sakartvelo", "text": "საქართველო"}, "expected": true},
+
+    {"input": {"query": "saqartvelo", "text": "საქართველო"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "saqarTvelo", "text": "საქართველო"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "wyali", "text": "წყალი"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "Wiqa", "text": "ჭიქა"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "Cemi", "text": "ჩემი"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "Rvino", "text": "ღვინო"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "Jangi", "text": "ჟანგი"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "Zma", "text": "ძმა"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "Sen", "text": "შენ"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "xelSekruleba", "text": "ხელშეკრულება"}, "expected": true, "note": "keyboard layout"},
+    {"input": {"query": "gamarjoba", "text": "გამარჯობა"}, "expected": true, "note": "keyboard layout"},
+
+    {"input": {"query": "xachapuri", "text": "ხაჭაპური"}, "expected": true, "note": "informal habit"},
+    {"input": {"query": "gvino", "text": "ღვინო"}, "expected": true, "note": "informal habit"},
+    {"input": {"query": "djavakheti", "text": "ჯავახეთი"}, "expected": true, "note": "informal habit"},
+    {"input": {"query": "wyaltubo", "text": "წყალტუბო"}, "expected": true, "note": "informal habit"},
+    {"input": {"query": "wiqa", "text": "ჭიქა"}, "expected": true, "note": "informal habit"},
+    {"input": {"query": "yvavili", "text": "ყვავილი"}, "expected": true, "note": "informal habit"},
+
+    {"input": {"query": "ტბილისი", "text": "თბილისი"}, "expected": true, "note": "aspirate/ejective pairs both match"},
+    {"input": {"query": "kudi", "text": "კუდი"}, "expected": true},
+    {"input": {"query": "kudi", "text": "ქუდი"}, "expected": true},
+
+    {"input": {"query": "tbil", "text": "თბილისი"}, "expected": true, "note": "prefix"},
+    {"input": {"query": "თბილ", "text": "თბილისი"}, "expected": true},
+    {"input": {"query": "tbilis", "text": "თბილისში"}, "expected": true},
+    {"input": {"query": "tbil", "text": "თბილისი"}, "options": {"matchesPrefix": false, "typoTolerance": "none"}, "expected": false},
+
+    {"input": {"query": "tbilsii", "text": "თბილისი"}, "expected": true, "note": "7 letters: 1 typo"},
+    {"input": {"query": "tbiliso", "text": "თბილისი"}, "expected": true},
+    {"input": {"query": "tbalaso", "text": "თბილისი"}, "expected": false, "note": "3 typos"},
+    {"input": {"query": "sakartvleo", "text": "საქართველო"}, "expected": true, "note": "10 letters: 2 typos"},
+    {"input": {"query": "zmo", "text": "ძმა"}, "expected": false, "note": "3 letters: no typos"},
+    {"input": {"query": "tbiliso", "text": "თბილისი"}, "options": {"typoTolerance": "none"}, "expected": false},
+
+    {"input": {"query": "sagzao tbilisi", "text": "საგზაო შემთხვევა თბილისში"}, "expected": true, "note": "all query words must match"},
+    {"input": {"query": "sagzao batumi", "text": "საგზაო შემთხვევა"}, "expected": false},
+    {"input": {"query": "", "text": "საგზაო შემთხვევა"}, "expected": true, "note": "empty query matches everything"},
+
+    {"input": {"query": "right", "text": "Right of Way"}, "expected": true},
+    {"input": {"query": "iphone ekrani", "text": "iPhone-ის ეკრანი"}, "expected": true},
+
+    {"input": {"query": "თბილისში", "text": "თბილისი"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "თბილისი", "text": "თბილისში"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "თბილისიდან", "text": "თბილისის რუკა"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "იანვარში", "text": "იანვრის ანგარიში"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "ნოემბრიდან", "text": "ნოემბერი"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "მანქანის", "text": "მანქანა"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "რადიოთი", "text": "რადიოსთან"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "tbilisshi", "text": "თბილისი"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "ianvarshi", "text": "იანვრის"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "failebshi", "text": "ფაილი"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "ფაილებში", "text": "ფაილი"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "ფაილს", "text": "ფაილებში"}, "expected": true, "note": "other form of a noun (S1-S4)"},
+    {"input": {"query": "ხეზე", "text": "ხეობა"}, "expected": false, "note": "stems shorter than 3 letters are not used (S2)"},
+    {"input": {"query": "თბილისში", "text": "თბილისი"}, "options": {"typoTolerance": "none", "matchesWordForms": false}, "expected": false},
+    {"input": {"query": "თბილისში", "text": "თბილისი"}, "options": {"typoTolerance": "none"}, "expected": true}
+  ]
+}

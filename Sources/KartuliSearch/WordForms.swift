@@ -9,7 +9,7 @@ import KartuliGrammar
 enum WordForms {
     /// Score of a match by another form: below exact (1.0) and prefix (0.9), above typos (0.8 and lower).
     /// სხვა ფორმით დამთხვევის ქულა: ზუსტზე (1.0) და prefix-ზე (0.9) დაბლა, შეცდომებზე (0.8) მაღლა.
-    static let score = 0.85
+    static let score = SearchScores.wordForm
 
     static let endings = KartuliNoun.formEndings.map(SearchKeys.textKey)
     static let pluralMarker = SearchKeys.textKey(KartuliNoun.pluralMarker)

@@ -1,0 +1,16 @@
+{
+  "function": "searchScore",
+  "description": {
+    "en": "The score of input.query in input.text with default options: 1.0 exact, 0.9 prefix, 0.85 another form of a noun; null for no match.",
+    "ka": "input.query-ის ქულა input.text-ში ნაგულისხმევი პარამეტრებით: 1.0 ზუსტი, 0.9 prefix, 0.85 სახელის სხვა ფორმა; null - არ ემთხვევა."
+  },
+  "source": "Lasha 2026-11-29 (search), 2026-11-30 (G8, S1-S4)",
+  "cases": [
+    {"input": {"query": "tbilisi", "text": "თბილისი"}, "expected": 1.0},
+    {"input": {"query": "tbil", "text": "თბილისი"}, "expected": 0.9},
+    {"input": {"query": "batumi", "text": "თბილისი"}, "expected": null},
+    {"input": {"query": "თბილისში", "text": "თბილისში"}, "expected": 1.0},
+    {"input": {"query": "თბილისში", "text": "თბილისი"}, "expected": 0.85},
+    {"input": {"query": "თბილ", "text": "თბილისი"}, "expected": 0.9}
+  ]
+}
