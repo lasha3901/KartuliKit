@@ -51,3 +51,17 @@ export function convertCodePoint(codePoint: number, to: KartuliScript): number {
     return scriptOfCodePoint(result) === to ? result : codePoint;
 }
 
+
+const segmenter: { segment(text: string): Iterable<{ segment: string }> } | undefined =
+    typeof Intl !== "undefined" && "Segmenter" in Intl
+        ? new (Intl as unknown as { Segmenter: new (locale?: string, options?: object) => { segment(text: string): Iterable<{ segment: string }> } }).Segmenter(undefined, { granularity: "grapheme" })
+        : undefined;
+
+/**
+ * The user-perceived characters (grapheme clusters) of `text`, like Swift's `Character`s; code points where
+ * `Intl.Segmenter` is missing.
+ * `text`-ის ხილული სიმბოლოები (grapheme cluster), როგორც Swift-ის `Character`; `Intl.Segmenter`-ის გარეშე - code point-ები.
+ */
+export function graphemes(text: string): string[] {
+    return segmenter === undefined ? [...text] : Array.from(segmenter.segment(text), (s) => s.segment);
+}
