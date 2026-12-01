@@ -4,7 +4,8 @@
 // Usage / გამოყენება:
 //   node rules/tools/build-dictionary.mjs <dictionary-ka index.dic> <Frequency_Dictionary_GE_363_202.txt>
 //
-// Words = every Hunspell entry + every frequency-list form seen at least MIN_COUNT times (D5, Lasha 2026-12-01).
+// Words = every Hunspell entry + every frequency-list form seen at least MIN_COUNT times (D5, Lasha 2026-12-01)
+// + the hand-added forms of rules/data/dictionary/extra-words.json.
 // Only the 33 modern Mkhedruli letters are kept. Output: "form<TAB>count", sorted by UTF-8 bytes (code points).
 // სიტყვები = Hunspell-ის ყველა ჩანაწერი + სიხშირის სიის ფორმები, რომლებიც მინიმუმ MIN_COUNT-ჯერ გვხვდება.
 
@@ -34,6 +35,13 @@ const dic = readFileSync(dicPath, "utf8").split("\n");
 for (const line of dic.slice(1)) {  // the first line is the entry count / პირველი ხაზი რაოდენობაა
   const form = line.trim().split("/")[0];
   if (form && LETTERS.test(form) && !words.has(form)) words.set(form, counts.get(form) ?? 0);
+}
+
+// Forms added by hand (Lasha), e.g. ოკ for "ok". / ხელით დამატებული ფორმები (ლაშა), მაგ. ოკ - "ok".
+const extra = JSON.parse(readFileSync(fileURLToPath(new URL("../data/dictionary/extra-words.json", import.meta.url)), "utf8"));
+for (const [form, count] of Object.entries(extra.words)) {
+  if (!LETTERS.test(form)) throw new Error(`extra-words.json: not Mkhedruli: ${form}`);
+  words.set(form, Math.max(words.get(form) ?? 0, count));
 }
 
 const sorted = [...words.keys()].sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));

@@ -58,6 +58,7 @@ rules/
 | `tests/search/rank.json` | `kartuliSearch(_:using:by:)` |
 | `data/typography/quotes.json` | `GeorgianQuotes` |
 | `data/dictionary/informal-letters.json` | `InformalLetters.units`, `singles` |
+| `data/dictionary/extra-words.json` | merged into `words.tsv` by `rules/tools/build-dictionary.mjs` |
 | `data/dictionary/words.tsv` | `KartuliWordList.shared` (bundled copy, see `data/dictionary/README.md`) |
 | `tests/dictionary/from-informal-latin.json` | `kartuliFromInformalLatin(dictionary:)` |
 | `tests/dictionary/informal-candidates.json` | `kartuliInformalCandidates(limit:dictionary:)` |

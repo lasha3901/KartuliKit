@@ -64,7 +64,7 @@ Kotlin: `"kudi".kartuliFromInformalLatin()`, `"kudi".kartuliInformalCandidates(l
   with the first choice of each letter (t→თ, k→ქ, p→ფ, ch→ჩ, ts→ც, g→გ, q→ყ, w→წ) - which of the pair should be
   first is Lasha's call. Other option: leave it in Latin.
 - **D3.** Mixed text with English words (iPhone, ok, OK). Recommendation: a word with a capital letter after
-  the first one or with a digit (iPhone, MP3) stays Latin; everything else is converted (ok → ოქ, by D2).
+  the first one or with a digit (iPhone, MP3) stays Latin; everything else is converted (ok → ოკ: Lasha added ოკ to the list by hand, `extra-words.json`).
 - **D4.** npm and Kotlin packaging. Recommendation: separate packages so the main ones stay small:
   npm `kartulikit-dictionary`, Maven `com.lashasoft:kartulikit-dictionary`. Other option: npm subpath
   `kartulikit/dictionary` (every install downloads +1 MB).

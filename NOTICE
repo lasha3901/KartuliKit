@@ -20,7 +20,8 @@ built from the following works:
   Merged from the Georgian word data of Dato Bumbeishvili and Sandro Sukhitashvili.
 
 Changes: only word forms of the 33 modern Georgian letters were kept; the frequency-list forms seen fewer
-than 50 times were dropped unless the Hunspell dictionary has them; the lists were merged and sorted.
+than 50 times were dropped unless the Hunspell dictionary has them; a few forms were added by hand
+(rules/data/dictionary/extra-words.json); the lists were merged and sorted.
 
 MIT License (ka_GE.spell, dictionary-ka, GeoWordsDatabase, Frequency_Dictionary_GE_363_202):
 

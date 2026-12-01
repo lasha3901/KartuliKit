@@ -14,7 +14,8 @@ UTF-8 ბაიტებით. `რაოდენობა` - რამდე�
 | Hunspell ka, [gamag/ka_GE.spell](https://github.com/gamag/ka_GE.spell), file `index.dic` of npm [`dictionary-ka`](https://www.npmjs.com/package/dictionary-ka) 2.0.0 | MIT; generated from [GeoWordsDatabase](https://github.com/bumbeishvili/GeoWordsDatabase) (MIT) and [Crúbadán](http://crubadan.org/languages/ka) by Kevin Scannell (CC BY 4.0) |
 | [irakli97/Frequency_Dictionary_GE_363_202](https://github.com/irakli97/Frequency_Dictionary_GE_363_202), file `Frequency_Dictionary_GE_363_202.txt` | MIT |
 
-Words = every Hunspell entry + every frequency-list form seen at least 50 times (D5). Only the 33 modern
+Words = every Hunspell entry + every frequency-list form seen at least 50 times (D5) + the forms added by hand
+in [`extra-words.json`](extra-words.json) (Lasha, e.g. ოკ for `ok`). Only the 33 modern
 Mkhedruli letters. Credits: [NOTICE](../../../NOTICE).
 
 ## Rebuilding / თავიდან აწყობა

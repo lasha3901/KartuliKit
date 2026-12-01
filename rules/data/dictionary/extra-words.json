@@ -1,0 +1,10 @@
+{
+  "description": {
+    "en": "Word forms added by hand to words.tsv (approved by Lasha), with the count they get when the sources don't have them. Build: node rules/tools/build-dictionary.mjs.",
+    "ka": "ხელით დამატებული ფორმები words.tsv-ში (ლაშას თანხმობით), რაოდენობით, რომელსაც იღებენ, თუ წყაროებში არ არის. აწყობა: node rules/tools/build-dictionary.mjs."
+  },
+  "source": "Lasha 2026-12-01",
+  "words": {
+    "ოკ": 0
+  }
+}

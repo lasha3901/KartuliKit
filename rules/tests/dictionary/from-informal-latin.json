@@ -84,6 +84,11 @@
       "note": "not in the list: k→ქ, t→თ (D2)"
     },
     {
+      "input": "ok",
+      "expected": "ოკ",
+      "note": "added by hand in extra-words.json (Lasha 2026-12-01); otherwise k→ქ"
+    },
+    {
       "input": "axali iPhone",
       "expected": "ახალი iPhone",
       "note": "capital letter inside: stays Latin (D3)"
