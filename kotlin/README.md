@@ -16,6 +16,18 @@
 - Every language rule passes the shared test cases in [`rules/tests`](../rules/tests), like the Swift package
 - Apache-2.0
 
+## Installation
+
+After the first release (Gradle, Kotlin DSL):
+
+```kotlin
+dependencies {
+    implementation("com.lashasoft:kartulikit:0.1.0")
+}
+```
+
+Needs Kotlin 1.9 or newer; Java 8 bytecode, so Android minSdk 21 works (dates need `java.time`, see below).
+
 ## Usage
 
 ```kotlin
@@ -84,6 +96,12 @@ Rule tables in `src/main/kotlin/<module>/SharedRules.generated.kt` are generated
 change the JSON, never the generated file. Tests read [`rules/tests`](../rules/tests) and fail if a case file of
 a ported module is not used.
 
+## Publishing / გამოქვეყნება
+
+Maintainers: set `version` in `build.gradle.kts`, then run the **Publish Kotlin** workflow in GitHub Actions
+(`.github/workflows/kotlin-publish.yml`; needs the Maven Central token and the GPG key as repository secrets).
+`./gradlew publishToMavenLocal` builds the same artifacts locally without keys.
+
 ## ქართულად
 
 KartuliKit-ის Kotlin ვერსია Android-ისა და JVM-ისთვის: იგივე წესები, იგივე სახელები და იგივე ტესტები, რაც Swift
@@ -94,4 +112,4 @@ KartuliKit-ის Kotlin ვერსია Android-ისა და JVM-ის�
 - წესების ცხრილები `rules/data/*.json`-იდან გენერირდება (`./gradlew generateRules`); გენერირებულ ფაილს ხელით ნუ შეცვლი.
 - ტესტები `rules/tests/*.json`-ს კითხულობს: `./gradlew check`.
 - თარიღები `java.time.Instant`-ია; Android-ზე API 26+ ან ძველ ვერსიებზე desugaring.
-- Maven Central-ზე (`com.lashasoft:kartulikit`) გამოქვეყნდება, როცა ყველა მოდული გადმოვა.
+- Maven Central-ზე (`com.lashasoft:kartulikit`) GitHub Actions-ის „Publish Kotlin“ workflow აქვეყნებს.
