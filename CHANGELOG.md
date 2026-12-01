@@ -2,8 +2,30 @@
 
 ## Unreleased (0.4.0)
 
+### Breaking: 1.0 API review / 1.0-ის API-ს გადახედვა
+
+Names are now consistent before 1.0: public types start with `Kartuli`, members on Swift/Apple types start with `kartuli`.
+სახელები 1.0-მდე ერთნაირდება: საჯარო ტიპები `Kartuli`-ით იწყება, Swift/Apple-ის ტიპების წევრები `kartuli`-ით.
+
+| Before / ადრე | Now / ახლა |
+|---|---|
+| `Script`, `Money`, `Romanization`, `LayoutConversion`, `NormalizationOptions`, `AlphabeticNumeralScript`, `TypographyIssue`, `TypographyOptions` | the same with `Kartuli` in front (`KartuliScript`, `KartuliMoney`, ...) |
+| `GeorgianUppercasing`, `.georgianUppercasing(_:)`, `\.georgianUppercasing` | `KartuliUppercasing`, `.kartuliUppercasing(_:)`, `\.kartuliUppercasing` |
+| `Money.kartuliWords(...)`, `Money.kartuliFormatted(...)` | `KartuliMoney.words(...)`, `KartuliMoney.formatted(...)` |
+| `romanized(_:)` | `kartuliRomanized(_:)` |
+| `convertingKeyboardLayout(_:layout:)` | `kartuliKeyboardLayoutFixed(_:)` (`KeyboardLayout` is internal until a second layout exists) |
+| `georgianAlphabeticNumeral(_:)` | `kartuliAlphabeticNumeral(_:)` |
+| `mixedScriptWords` | `kartuliMixedScriptWords` |
+| `mkhedruliToAsomtavruli()`, `mtavruliToMkhedruli()`, `mkhedruliToMtavruli()`, `toMkhedruli()` | `kartuliConverted(to:)` (also `.nuskhuri`) |
+| `kartuliCounted(_:_:inWords: true)` | `kartuliCounted(_:_:numbers: .words)`; `KartuliNumberStyle` is in `KartuliNumbers` |
+| `kartuliGrouped(1234)` | `1234.kartuliGrouped` |
+| `kartuliLowercased()` | `lowercased()` (removed: it was the same) |
+
+- Hidden: `NounStems`, `KartuliNoun.formEndings` (and the other stem tables), `Unicode.Scalar.mkhedruliEquivalent` (and the other `*Equivalent`), `StringCatalogReader`, `StringsFileReader`, `Placeholder`.
+- Fixed: `Money(-5, 30, .lari)` was -4.70, now -5.30; `minor` must be 0...99.
+
 - `KartuliGrammar`: `KartuliNoun` with cases (nominative, ergative, dative, genitive, instrumental, adverbial) and postpositions (-ში, -ზე, -თან, -დან, -მდე, -თვის) for nouns ending in -ი, -ა, -ე, -ო, -უ; vowel-losing stems from a built-in list (months) or `syncopatedStem:`, never guessed; plural with -ები; `kartuliCounted` (5 ფაილში, ხუთ ფაილში); `kartuliAttached` for Latin words and numbers (iPhone-ზე, 5-ში).
-- `KartuliSearch`: other forms of a noun match (`matchesWordForms`, on by default): „თბილისში“ finds „თბილისი“, „იანვარში“ finds „იანვრის“, „ფაილებში“ finds „ფაილი“, also from Latin queries (tbilisshi). Stems shorter than 3 letters are not used. `KartuliGrammar`: `kartuliNounStems`, `NounStems`.
+- `KartuliSearch`: other forms of a noun match (`matchesWordForms`, on by default): „თბილისში“ finds „თბილისი“, „იანვარში“ finds „იანვრის“, „ფაილებში“ finds „ფაილი“, also from Latin queries (tbilisshi). Stems shorter than 3 letters are not used. `KartuliGrammar`: `kartuliNounStems`.
 - Shared rules (start): `rules/` holds language-neutral JSON tables and test cases for the future TypeScript and Kotlin ports. Modules so far: `KartuliTranslit` (romanization table, keyboard layout), `KartuliNumbers` (number words, ordinals, money, alphabetic numerals), `KartuliDates` (month and weekday forms, dates, relative time, durations), `KartuliFormat` (prices, phone numbers), `KartuliGrammar` (noun forms, adjectives, stems; the forms now come from one table, `NounTables`, with the same output), `KartuliSearch` (query letters, scores), `KartuliTypography`, `KartuliCasing`, `KartuliCore`. The Swift tables are generated from the JSON (`Tools/RulesGenerator`), so rules change only in `rules/data`; CI checks the generated files are up to date. Swift tests read the cases and check that the Swift tables match the JSON. No change to the library API.
 
 ## 0.3.0 - 2026-11-30
