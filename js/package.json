@@ -1,6 +1,6 @@
 {
   "name": "kartulikit",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Georgian language support for JavaScript and TypeScript: scripts, Mtavruli, romanization, numbers in words, dates, grammar, search. Same rules and tests as the KartuliKit Swift package.",
   "keywords": [
     "georgian",

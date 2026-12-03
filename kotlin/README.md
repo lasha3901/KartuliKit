@@ -17,7 +17,7 @@ From [Maven Central](https://central.sonatype.com/artifact/com.lashasoft/kartuli
 
 ```kotlin
 dependencies {
-    implementation("com.lashasoft:kartulikit:0.1.0")
+    implementation("com.lashasoft:kartulikit:1.0.0")
 }
 ```
 

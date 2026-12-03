@@ -5,11 +5,6 @@
 
 **ქართული ენის მხარდაჭერა ვებისა და Node.js-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
-> [!WARNING]
-> **Experimental.** Below 1.0 the API can change in any minor release.
->
-> **ექსპერიმენტული.** 1.0-მდე API შეიძლება შეიცვალოს ნებისმიერ minor ვერსიაში.
-
 ```sh
 npm install kartulikit
 ```
