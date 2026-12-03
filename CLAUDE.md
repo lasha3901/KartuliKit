@@ -32,7 +32,8 @@ Open-source Swift package for Georgian language support, by Lasha Gogsadze (Lash
   zero runtime deps, package per module (`com.lashasoft.kartulikit.core`); Swift names as extensions
   (`"თბილისი".kartuliRomanized()`), labels become named parameters, enum cases UPPER_CASE (`KartuliScript.MKHEDRULI`).
 - Comments and DocC comments are **bilingual**: English line, then Georgian line.
-- License Apache-2.0. Experimental until 1.0.
+- License Apache-2.0. Stable since 1.0.0 on all three platforms (Swift tag 1.0.0; npm and Maven 1.0.0, Lasha 2026-12-03):
+  semantic versioning, no breaking API change before 2.0.
 
 ## Commands
 

@@ -6,11 +6,6 @@ noun cases, search, typography and a linter for your `.xcstrings`.
 
 **ქართული ენის მხარდაჭერა Swift-ის, TypeScript/JavaScript-ის და Kotlin-ისთვის.** [ქართული სექცია ↓](#ქართულად)
 
-> [!WARNING]
-> **Experimental.** KartuliKit is below 1.0. The API can change in any minor release.
->
-> **ექსპერიმენტული.** 1.0-მდე API შეიძლება შეიცვალოს ნებისმიერ minor ვერსიაში.
-
 One set of language rules, three libraries. The rules, data tables and test cases live once, as JSON, in
 [`rules/`](rules); every library is generated from the same tables and must pass the same test cases.
 
@@ -30,7 +25,7 @@ All three: **zero dependencies**, one module per area (import only what you need
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "0.3.0"),
+    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "1.0.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -58,7 +53,7 @@ From Maven Central ([`kotlin/`](kotlin)):
 
 ```kotlin
 dependencies {
-    implementation("com.lashasoft:kartulikit:0.1.0")
+    implementation("com.lashasoft:kartulikit:1.0.0")
 }
 ```
 
@@ -254,8 +249,8 @@ To change a language rule, change the JSON in `rules/` and regenerate all three 
 - **v0.3** - Dates, Format, lint build plugin
 - **v0.4** - Grammar, adjectives, search word forms
 - **v1.0** - Stable API, full DocC; language rules, data and test cases in shared JSON
-- **TypeScript** - npm `kartulikit` 0.1.0, all modules except the linter and SwiftUI
-- **Kotlin** - Maven Central `com.lashasoft:kartulikit` 0.1.0, all modules except the linter and SwiftUI
+- **TypeScript** - npm `kartulikit` 1.0.0, all modules except the linter and SwiftUI
+- **Kotlin** - Maven Central `com.lashasoft:kartulikit` 1.0.0, all modules except the linter and SwiftUI
 - **Later** - KartuliUI (font fallback, line height, language switcher)
 
 API design notes are in [docs/](docs); status and next steps in [docs/HANDOFF.md](docs/HANDOFF.md).
@@ -285,8 +280,6 @@ Made by Lasha Gogsadze ([LashaSoft](https://github.com/lasha3901)), author of Tv
 ოფიციალური რომანიზაცია, კლავიატურის განლაგების გასწორება, რიცხვები სიტყვებით, თარიღები, ფასები და ტელეფონის
 ნომრები, ბრუნვები, ძებნა, ტიპოგრაფია და linter ლოკალიზაციის ფაილებისთვის.
 
-> **ექსპერიმენტული:** 1.0-მდე API შეიძლება შეიცვალოს.
-
 ### ერთი წესები, სამი ბიბლიოთეკა
 
 ენის წესები, ცხრილები და ტესტები ერთხელ წერია, JSON-ად, [`rules/`](rules) საქაღალდეში. სამივე ბიბლიოთეკა
@@ -306,7 +299,7 @@ linter (`kartuli-lint`) და SwiftUI-ს დამხმარეები მ
   შემდეგ დაამატე საჭირო მოდული, მაგალითად `KartuliCasing`.
 - **TypeScript / JavaScript:** `npm install kartulikit`, შემდეგ `import { kartuliRomanized } from "kartulikit/translit"`.
 - **Kotlin (Android / JVM):** Maven Central-იდან, Gradle-ში:
-  `implementation("com.lashasoft:kartulikit:0.1.0")`.
+  `implementation("com.lashasoft:kartulikit:1.0.0")`.
 
 ### სახელები ყველგან ერთნაირია
 
@@ -349,8 +342,8 @@ kartuliRomanized("წყალტუბო");          // TypeScript: "tsqaltubo
 - **v0.3** - Dates, Format, lint build plugin
 - **v0.4** - Grammar, ზედსართავები, ძებნა სიტყვის ფორმებით
 - **v1.0** - სტაბილური API, DocC; ენის წესები, მონაცემები და ტესტები საერთო JSON-ში
-- **TypeScript** - npm `kartulikit` 0.1.0, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი
-- **Kotlin** - Maven Central `com.lashasoft:kartulikit` 0.1.0, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი
+- **TypeScript** - npm `kartulikit` 1.0.0, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი
+- **Kotlin** - Maven Central `com.lashasoft:kartulikit` 1.0.0, ყველა მოდული, გარდა linter-ისა და SwiftUI-სი
 - **მოგვიანებით** - KartuliUI (შრიფტები, სტრიქონის სიმაღლე, ენის გადამრთველი)
 
 ### წვლილის შეტანა

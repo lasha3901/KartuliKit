@@ -1,5 +1,9 @@
 # Changelog
 
+## npm and Kotlin 1.0.0 / npm და Kotlin 1.0.0
+
+- npm `kartulikit` and Maven `com.lashasoft:kartulikit` move from 0.1.0 to 1.0.0, so all three platforms are 1.0 (Swift since tag 1.0.0). The code and API are the same as in 0.1.0; from now on there are no breaking API changes before 2.0. `kartulikit-dictionary` stays 0.1.0. / npm და Kotlin 1.0.0-ზე გადავიდა, კოდი და API 0.1.0-ის იგივეა; 2.0-მდე API აღარ შეიცვლება შეუთავსებლად.
+
 ## Unreleased (after 1.0) / 1.0-ის შემდეგ
 
 ### KartuliDictionary (new, optional) / ახალი, არასავალდებულო
