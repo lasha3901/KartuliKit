@@ -94,6 +94,26 @@
       "note": "capital letter inside: stays Latin (D3)"
     },
     {
+      "input": "mSvenieri",
+      "expected": "მშვენიერი",
+      "note": "S = შ like Shift on the Georgian keyboard (Lasha 2026-12-01)"
+    },
+    {
+      "input": "saqarTvelo",
+      "expected": "საქართველო",
+      "note": "T = თ (Shift)"
+    },
+    {
+      "input": "ZaRli",
+      "expected": "ძაღლი",
+      "note": "Z = ძ, R = ღ (Shift)"
+    },
+    {
+      "input": "iTunes",
+      "expected": "iTunes",
+      "note": "only Shift letters inside but not in the list: stays Latin"
+    },
+    {
       "input": "MP3",
       "expected": "MP3",
       "note": "digit: stays Latin (D3)"

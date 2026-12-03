@@ -139,6 +139,7 @@ docs/HANDOFF.md           status and next steps
 - Informal Latin → Georgian (KartuliDictionary, D1-D5 on 2026-12-01): word list = Hunspell ka ∪ Irakli frequency
   forms seen ≥50 times (rules/data/dictionary/words.tsv, credits in NOTICE); letters as in search plus tch=ჭ;
   most frequent fitting word wins; not in list → letter by letter t→თ k→ქ p→პ ch→ჩ ts→ც tch→ჭ f→ფ; a word with a
-  digit or an inner capital (iPhone, MP3, OK) stays Latin; npm/Kotlin as separate packages `kartulikit-dictionary`;
+  digit or an inner capital (iPhone, MP3, OK) stays Latin, except Shift letters C J R S T W Z when the word is in the
+  list (mSvenieri → მშვენიერი, Lasha 2026-12-01; iTunes stays); npm/Kotlin as separate packages `kartulikit-dictionary`;
   hand-added forms in rules/data/dictionary/extra-words.json (ოკ for ok).
 - Alphabetic numerals: 1...10 000 (ა ... ჵ), Mkhedruli default, Asomtavruli option, no karagma.

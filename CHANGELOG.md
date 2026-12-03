@@ -9,6 +9,7 @@
 ### KartuliDictionary (new, optional) / ახალი, არასავალდებულო
 
 - `kartuliFromInformalLatin(dictionary:)` and `kartuliInformalCandidates(limit:dictionary:)`: Latin → Georgian with a bundled list of ~200k word forms and frequencies (`kudi` → ქუდი, `gamarjoba, rogor xar?` → „გამარჯობა, როგორ ხარ?“). Rules D1-D5 (Lasha, 2026-12-01), see `docs/API-v1.1-Dictionary.md`. Data from Hunspell ka and Irakli's frequency list, credits in `NOTICE`. Also as the npm package `kartulikit-dictionary` (`js/dictionary`) and the Maven artifact `com.lashasoft:kartulikit-dictionary` (`kotlin/dictionary`), not published yet. / ლათინურიდან ქართულად სიტყვების სიით.
+- Shift letters inside a Latin word work like on the Georgian keyboard (`mSvenieri` → მშვენიერი, `ZaRli` → ძაღლი) when the word is in the list; `iTunes`, `iPhone` stay Latin (Lasha, 2026-12-01). / Shift-ის ასოები სიტყვის შიგნით ქართული განლაგებით იკითხება.
 
 ## Unreleased (0.4.0)
 

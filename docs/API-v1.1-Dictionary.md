@@ -79,6 +79,10 @@ Kotlin: `"kudi".kartuliFromInformalLatin()`, `"kudi".kartuliInformalCandidates(l
 - D3: yes („კი“).
 - D4: separate packages („ცალკე“): npm `kartulikit-dictionary`, Maven `com.lashasoft:kartulikit-dictionary`.
 - D5: at least 50 („50“).
+- D3 addition (Lasha, 2026-12-01): Shift letters inside a word work like on the Georgian keyboard, as in
+  KartuliTranslit (`mSvenieri` → მშვენიერი). A word whose inner capitals are all C J R S T W Z is converted when a
+  list word fits; otherwise it stays Latin (`iTunes`). Other inner capitals still keep the word Latin (`iPhone`).
+  D3-ის დამატება: Shift-ის ასოები სიტყვის შიგნით ქართული განლაგებით იკითხება (`mSvenieri` → მშვენიერი), თუ სიტყვა სიაშია.
 
 Implementation notes / განხორციელება:
 - A Latin word may be split into units in every way (`ts` = ც/წ, or ტ/თ + ს), the list decides; `tch` also
