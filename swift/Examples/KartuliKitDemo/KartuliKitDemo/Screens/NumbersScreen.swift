@@ -17,7 +17,7 @@ struct NumbersScreen: View {
     var body: some View {
         Form {
             DemoSection("რიცხვი") {
-                InputField(title: "რიცხვი", text: $numberText)
+                InputField(title: "მთელი რიცხვი", text: $numberText)
                     #if os(iOS)
                     .keyboardType(.numbersAndPunctuation)
                     #endif
@@ -31,7 +31,7 @@ struct NumbersScreen: View {
                     Text("შეიყვანე მთელი რიცხვი").foregroundStyle(.secondary)
                 }
             }
-            DemoSection("თანხა") {
+            DemoSection("თანხა სიტყვებით") {
                 InputField(title: "თანხა", text: $amountText)
                     #if os(iOS)
                     .keyboardType(.numbersAndPunctuation)

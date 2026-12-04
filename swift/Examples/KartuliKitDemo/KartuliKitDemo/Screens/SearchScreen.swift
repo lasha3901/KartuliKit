@@ -46,7 +46,7 @@ struct SearchScreen: View {
         let search = configuredSearch
         let results = Self.items.kartuliSearch(query, using: search) { $0 }
         Form {
-            DemoSection("მოთხოვნა") {
+            DemoSection("საძიებო ტექსტი") {
                 InputField(title: "მაგალითად baghdati, wyaltubo, ბაგრატ", text: $query)
                 ResultRow("key(for: query)", search.key(for: query))
                 Toggle("matchesPrefix", isOn: $matchesPrefix).font(.callout.monospaced())
@@ -55,7 +55,7 @@ struct SearchScreen: View {
                 }
                 .font(.callout.monospaced())
             }
-            DemoSection("შედეგი: \(results.count)") {
+            DemoSection("ნაპოვნია: \(results.count)") {
                 ForEach(results, id: \.self) { item in
                     LabeledContent {
                         if let score = search.score(query, in: item) {

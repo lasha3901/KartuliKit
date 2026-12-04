@@ -1,5 +1,5 @@
-// KartuliTranslit: National romanization (2002) and keyboard layout fix.
-// KartuliTranslit: ეროვნული რომანიზაცია (2002) და კლავიატურის განლაგების გასწორება.
+// KartuliTranslit: Latin transliteration (2002 national standard) and keyboard layout fix.
+// KartuliTranslit: ლათინური ტრანსლიტერაცია (2002 წლის ეროვნული სტანდარტი) და კლავიატურის განლაგების გასწორება.
 
 import KartuliTranslit
 import SwiftUI
@@ -10,7 +10,7 @@ struct TranslitScreen: View {
 
     var body: some View {
         Form {
-            DemoSection("რომანიზაცია") {
+            DemoSection("ქართულიდან ლათინურად") {
                 InputField(title: "ქართული ტექსტი", text: $georgian)
                 ResultRow("kartuliRomanized()", georgian.kartuliRomanized())
                 ResultRow("kartuliRomanized(.nationalWithApostrophes)", georgian.kartuliRomanized(.nationalWithApostrophes))

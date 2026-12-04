@@ -16,7 +16,7 @@ struct TypographyScreen: View {
                 ResultRow("kartuliTypographyFixed()", text.kartuliTypographyFixed())
                 ResultRow("kartuliWordCount", String(text.kartuliWordCount))
             }
-            DemoSection("შეცდომები: \(issues.count)") {
+            DemoSection("გამოვლენილი შეცდომები: \(issues.count)") {
                 ForEach(Array(issues.enumerated()), id: \.offset) { _, issue in
                     LabeledContent {
                         Text("\(String(issue.found)) → \(issue.suggestion.map { String($0) } ?? "?")")

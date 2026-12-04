@@ -30,13 +30,13 @@ xcodebuild -project swift/Examples/KartuliKitDemo/KartuliKitDemo.xcodeproj -sche
 |---|---|
 | დამწერლობა | KartuliCore |
 | მთავრული | KartuliCasing |
-| რომანიზაცია | KartuliTranslit |
+| ტრანსლიტერაცია | KartuliTranslit |
 | რიცხვები | KartuliNumbers |
 | ძებნა | KartuliSearch |
 | ტიპოგრაფია | KartuliTypography |
 | თარიღი და დრო | KartuliDates |
 | ფასი და ტელეფონი | KartuliFormat |
-| თარგმანის შემოწმება | KartuliLint |
+| თარგმანების შემოწმება | KartuliLint |
 
 Every result row shows the API call above its value, so the screen doubles as a cheat sheet.
 შედეგის ყოველ სტრიქონში მნიშვნელობის ზემოთ API-ს გამოძახება წერია, ამიტომ ეკრანი შპარგალკადაც გამოდგება.

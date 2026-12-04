@@ -13,14 +13,14 @@ struct DatesScreen: View {
     var body: some View {
         Form {
             DemoSection("თარიღი") {
-                DatePicker("თარიღი", selection: $date)
+                DatePicker("თარიღი და დრო", selection: $date)
                 ResultRow("kartuliFormatted()", date.kartuliFormatted())
                 ResultRow("kartuliFormatted(includesTime: true)", date.kartuliFormatted(includesTime: true))
                 ResultRow("kartuliFormatted(.dayMonthYear)", date.kartuliFormatted(.dayMonthYear))
                 ResultRow("kartuliTime()", date.kartuliTime())
                 ResultRow("kartuliWeekday().name()", date.kartuliWeekday().name())
             }
-            DemoSection("ახლანდელ დროსთან შედარებით") {
+            DemoSection("მიმდინარე დროსთან მიმართებით") {
                 // Re-evaluated every few seconds so „ახლახან“ turns into „1 წუთის წინ“ on its own.
                 // ყოველ რამდენიმე წამში ახლდება, რომ „ახლახან“ თავისით გახდეს „1 წუთის წინ“.
                 TimelineView(.periodic(from: .now, by: 5)) { context in
