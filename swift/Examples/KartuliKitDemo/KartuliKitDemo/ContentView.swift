@@ -14,13 +14,13 @@ enum DemoModule: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .core: "დამწერლობა"
         case .casing: "მთავრული"
-        case .translit: "რომანიზაცია"
+        case .translit: "ტრანსლიტერაცია"
         case .numbers: "რიცხვები"
         case .search: "ძებნა"
         case .typography: "ტიპოგრაფია"
         case .dates: "თარიღი და დრო"
         case .format: "ფასი და ტელეფონი"
-        case .lint: "თარგმანის შემოწმება"
+        case .lint: "თარგმანების შემოწმება"
         }
     }
 

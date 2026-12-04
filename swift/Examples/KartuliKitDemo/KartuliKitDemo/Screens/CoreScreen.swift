@@ -23,7 +23,7 @@ struct CoreScreen: View {
                 ResultRow("containsGeorgian", String(text.containsGeorgian))
                 ResultRow("kartuliMixedScriptWords", text.kartuliMixedScriptWords.map(String.init).joined(separator: ", "))
             }
-            DemoSection("გადაყვანა") {
+            DemoSection("გარდაქმნა") {
                 ResultRow("kartuliConverted(to: .mtavruli)", text.kartuliConverted(to: .mtavruli))
                 ResultRow("kartuliConverted(to: .mkhedruli)", text.kartuliConverted(to: .mkhedruli))
                 ResultRow("kartuliConverted(to: .asomtavruli)", text.kartuliConverted(to: .asomtavruli))
