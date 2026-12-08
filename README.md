@@ -82,7 +82,7 @@ Add KartuliKit as a dependency in your `Package.swift` file, then include only t
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "1.0.0"),
+    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "1.1.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -142,13 +142,12 @@ Swift module, [js/README.md](js/README.md) and [kotlin/README.md](kotlin/README.
 | Lint | Translation checking of `.xcstrings` and `.strings` files with the `kartuli-lint` command-line tool and Xcode / SwiftPM plugins. | ✓ | | |
 | Dictionary (optional) | Optional dictionary-based conversion of Georgian text typed in Latin letters, using a word list of approximately 200,000 entries: `kudi` → ქუდი, `gamarjoba` → გამარჯობა. | ✓* | ✓* | ✓* |
 
-\* Dictionary is versioned separately from the 1.0.0 libraries:
-- TypeScript / JavaScript: the separate npm package `kartulikit-dictionary` (0.1.0, [`js/dictionary`](js/dictionary)):
+\* Dictionary is optional and kept out of the main libraries because the word list is large (~6 MB):
+- Swift: the `KartuliDictionary` product, from KartuliKit 1.1.0 (`from: "1.1.0"`).
+- TypeScript / JavaScript: the separate npm package `kartulikit-dictionary` (0.2.0, [`js/dictionary`](js/dictionary)):
   `npm install kartulikit-dictionary`.
-- Swift: the `KartuliDictionary` product is on the `main` branch and will ship in the next Swift release; it is not
-  part of the 1.0.0 tag.
-- Kotlin: the separate artifact `com.lashasoft:kartulikit-dictionary` ([`kotlin/dictionary`](kotlin/dictionary)) is
-  implemented but not yet published on Maven Central.
+- Kotlin: the separate artifact `com.lashasoft:kartulikit-dictionary` (0.2.0, [`kotlin/dictionary`](kotlin/dictionary)):
+  `implementation("com.lashasoft:kartulikit-dictionary:0.2.0")`.
 
 Each platform follows a consistent module naming convention:
 - Swift modules: `KartuliCore`, `KartuliCasing`, etc.
@@ -458,7 +457,7 @@ published; **In development** - work in progress; **Planned** - planned for the 
 | v1.0 | Stable public API, complete DocC documentation, and shared JSON files for language rules, data tables and test cases | Released (1.0.0) |
 | TypeScript / JavaScript | Published on npm as `kartulikit`. Supports the shared language modules for browsers and Node.js. | Released (1.0.0) |
 | Kotlin | Published on Maven Central as `com.lashasoft:kartulikit`. Supports the shared language modules for Android and JVM. | Released (1.0.0) |
-| KartuliDictionary | An optional dictionary-based module for converting Georgian text typed in Latin letters into Georgian script, using word frequency data to resolve ambiguous spellings. | npm: Released (0.1.0); Swift and Kotlin: Implemented |
+| KartuliDictionary | An optional dictionary-based module for converting Georgian text typed in Latin letters into Georgian script, using word frequency data to resolve ambiguous spellings. | Released (Swift 1.1.0, npm and Kotlin 0.2.0) |
 | KartuliUI | User interface utilities for Georgian language support, including font fallback, line height adjustment and language switching. | Planned |
 
 API design documentation and architectural decisions are available in [`docs/`](docs). The current development
@@ -600,7 +599,7 @@ KartuliKit ამ შესაძლებლობებს მრავალ�
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "1.0.0"),
+    .package(url: "https://github.com/lasha3901/KartuliKit.git", from: "1.1.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -660,13 +659,12 @@ dependencies {
 | Lint | `.xcstrings` და `.strings` ფაილებში თარგმანების შემოწმება ბრძანების სტრიქონიდან `kartuli-lint` ხელსაწყოს საშუალებით და Xcode-ისა და SwiftPM-ის გაფართოებებით. | ✓ | | |
 | Dictionary (დამატებითი) | დამატებითი ლექსიკონის მოდული ლათინური ასოებით აკრეფილი ქართული ტექსტის ქართულ დამწერლობაზე გადასაყვანად, დაახლოებით 200 000 სიტყვისგან შემდგარი ლექსიკონის გამოყენებით: `kudi` → ქუდი, `gamarjoba` → გამარჯობა. | ✓* | ✓* | ✓* |
 
-\* ლექსიკონის მოდულს 1.0.0 ბიბლიოთეკებისგან დამოუკიდებელი ვერსიები აქვს:
-- TypeScript / JavaScript: ცალკე npm პაკეტი `kartulikit-dictionary` (0.1.0, [`js/dictionary`](js/dictionary)):
+\* ლექსიკონი არასავალდებულოა და ძირითად ბიბლიოთეკებში არ შედის, რადგან სიტყვების სია დიდია (~6 MB):
+- Swift: `KartuliDictionary` პროდუქტი, KartuliKit 1.1.0-იდან (`from: "1.1.0"`).
+- TypeScript / JavaScript: ცალკე npm პაკეტი `kartulikit-dictionary` (0.2.0, [`js/dictionary`](js/dictionary)):
   `npm install kartulikit-dictionary`.
-- Swift: `KartuliDictionary` პროდუქტი `main` შტოშია და Swift-ის მომდევნო ვერსიაში გამოქვეყნდება; 1.0.0 ვერსიაში
-  ის არ შედის.
-- Kotlin: ცალკე პაკეტი `com.lashasoft:kartulikit-dictionary` ([`kotlin/dictionary`](kotlin/dictionary)) შექმნილია,
-  თუმცა Maven Central-ზე ჯერ არ გამოქვეყნებულა.
+- Kotlin: ცალკე პაკეტი `com.lashasoft:kartulikit-dictionary` (0.2.0, [`kotlin/dictionary`](kotlin/dictionary)):
+  `implementation("com.lashasoft:kartulikit-dictionary:0.2.0")`.
 
 თითოეულ პლატფორმაზე მოდულების სახელდება ერთიან წესს ემყარება:
 - Swift-ის მოდულები: `KartuliCore`, `KartuliCasing` და სხვ.
@@ -985,7 +983,7 @@ cd kotlin && ./gradlew check  # Kotlin
 | v1.0 | სტაბილური საჯარო API, სრულყოფილი DocC დოკუმენტაცია და საერთო JSON ფაილები ენობრივი წესების, მონაცემთა ცხრილებისა და სატესტო მაგალითებისთვის | გამოქვეყნებულია (1.0.0) |
 | TypeScript / JavaScript | გამოქვეყნებულია npm-ზე `kartulikit` სახელით. საერთო ენობრივი მოდულების მხარდაჭერა ბრაუზერებისა და Node.js-ისთვის. | გამოქვეყნებულია (1.0.0) |
 | Kotlin | გამოქვეყნებულია Maven Central-ზე `com.lashasoft:kartulikit` სახელით. საერთო ენობრივი მოდულების მხარდაჭერა Android-ისა და JVM-ისთვის. | გამოქვეყნებულია (1.0.0) |
-| KartuliDictionary | დამატებითი ლექსიკონის მოდული ლათინური ასოებით აკრეფილი ქართული ტექსტის ქართულ დამწერლობაზე გადასაყვანად. რამდენიმე შესაძლო ვარიანტიდან შესაბამისი სიტყვის შესარჩევად გამოიყენება სიტყვების გამოყენების სიხშირის მონაცემები. | npm: გამოქვეყნებულია (0.1.0); Swift და Kotlin: განხორციელებულია |
+| KartuliDictionary | დამატებითი ლექსიკონის მოდული ლათინური ასოებით აკრეფილი ქართული ტექსტის ქართულ დამწერლობაზე გადასაყვანად. რამდენიმე შესაძლო ვარიანტიდან შესაბამისი სიტყვის შესარჩევად გამოიყენება სიტყვების გამოყენების სიხშირის მონაცემები. | გამოქვეყნებულია (Swift 1.1.0, npm და Kotlin 0.2.0) |
 | KartuliUI | მომხმარებლის ინტერფეისში ქართული ენის მხარდამჭერი დამხმარე საშუალებები, მათ შორის ალტერნატიული შრიფტის ავტომატური შერჩევა, სტრიქონის სიმაღლის მართვა და ენის გადართვა. | დაგეგმილია |
 
 API-ის დაპროექტების დოკუმენტაცია და არქიტექტურული გადაწყვეტილებები განთავსებულია [`docs/`](docs) საქაღალდეში.
