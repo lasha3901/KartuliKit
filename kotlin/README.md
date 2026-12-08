@@ -81,10 +81,15 @@ The built-in `lowercase()` turns Mtavruli into Mkhedruli on Android 9+ (Unicode 
 
 ## Optional: Latin → Georgian / ლათინურიდან ქართულად
 
-A separate artifact `com.lashasoft:kartulikit-dictionary` (not published yet) bundles a ~6 MB list of about
+A separate artifact `com.lashasoft:kartulikit-dictionary` bundles a ~6 MB list of about
 200 000 word forms with frequencies (credits in `META-INF/NOTICE`):
 
-ცალკე artifact `com.lashasoft:kartulikit-dictionary` (ჯერ გამოუქვეყნებელი), დაახლოებით 200 000 ფორმის სიით:
+ცალკე artifact `com.lashasoft:kartulikit-dictionary`, დაახლოებით 200 000 ფორმის სიით:
+
+```kotlin
+// build.gradle.kts
+implementation("com.lashasoft:kartulikit-dictionary:0.2.0")
+```
 
 ```kotlin
 import com.lashasoft.kartulikit.dictionary.*

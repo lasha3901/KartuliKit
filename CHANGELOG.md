@@ -1,17 +1,27 @@
 # Changelog
 
+## 1.1.0 (Swift) and kartulikit-dictionary 0.2.0 (npm, Kotlin) / 1.1.0 და ლექსიკონი 0.2.0
+
+New optional module: Latin → Georgian with a word list. No change to the existing modules or their API.
+ახალი, არასავალდებულო მოდული: ლათინურიდან ქართულად სიტყვების სიით. არსებული მოდულები და მათი API არ შეცვლილა.
+
+- Swift: the `KartuliDictionary` product (`.package(url: "https://github.com/lasha3901/KartuliKit.git", from: "1.1.0")`).
+- npm: `kartulikit-dictionary` 0.2.0 (0.1.0 did not have the Shift letters below). / 0.1.0-ში Shift-ის ასოები არ იყო.
+- Kotlin: `com.lashasoft:kartulikit-dictionary:0.2.0`, first release on Maven Central (no 0.1.0, so the version matches npm). / პირველი გამოშვება, ვერსია npm-ს ემთხვევა.
+
+### KartuliDictionary (new, optional) / ახალი, არასავალდებულო
+
+- `kartuliFromInformalLatin(dictionary:)` and `kartuliInformalCandidates(limit:dictionary:)`: Latin → Georgian with a bundled list of ~200k word forms and frequencies (`kudi` → ქუდი, `gamarjoba, rogor xar?` → „გამარჯობა, როგორ ხარ?“). Rules D1-D5 (Lasha, 2026-12-01), see `docs/API-v1.1-Dictionary.md`. Data from Hunspell ka and Irakli's frequency list, credits in `NOTICE`. Also as the npm package `kartulikit-dictionary` (`js/dictionary`) and the Maven artifact `com.lashasoft:kartulikit-dictionary` (`kotlin/dictionary`). / ლათინურიდან ქართულად სიტყვების სიით.
+- Shift letters inside a Latin word work like on the Georgian keyboard (`mSvenieri` → მშვენიერი, `ZaRli` → ძაღლი) when the word is in the list; `iTunes`, `iPhone` stay Latin (Lasha, 2026-12-01). / Shift-ის ასოები სიტყვის შიგნით ქართული განლაგებით იკითხება.
+
 ## npm and Kotlin 1.0.0 / npm და Kotlin 1.0.0
 
 - npm `kartulikit` and Maven `com.lashasoft:kartulikit` move from 0.1.0 to 1.0.0, so all three platforms are 1.0 (Swift since tag 1.0.0). The code and API are the same as in 0.1.0; from now on there are no breaking API changes before 2.0. `kartulikit-dictionary` stays 0.1.0. / npm და Kotlin 1.0.0-ზე გადავიდა, კოდი და API 0.1.0-ის იგივეა; 2.0-მდე API აღარ შეიცვლება შეუთავსებლად.
 
-## Unreleased (after 1.0) / 1.0-ის შემდეგ
+## 1.0.0 - 2026-12-01
 
-### KartuliDictionary (new, optional) / ახალი, არასავალდებულო
-
-- `kartuliFromInformalLatin(dictionary:)` and `kartuliInformalCandidates(limit:dictionary:)`: Latin → Georgian with a bundled list of ~200k word forms and frequencies (`kudi` → ქუდი, `gamarjoba, rogor xar?` → „გამარჯობა, როგორ ხარ?“). Rules D1-D5 (Lasha, 2026-12-01), see `docs/API-v1.1-Dictionary.md`. Data from Hunspell ka and Irakli's frequency list, credits in `NOTICE`. Also as the npm package `kartulikit-dictionary` (`js/dictionary`) and the Maven artifact `com.lashasoft:kartulikit-dictionary` (`kotlin/dictionary`), not published yet. / ლათინურიდან ქართულად სიტყვების სიით.
-- Shift letters inside a Latin word work like on the Georgian keyboard (`mSvenieri` → მშვენიერი, `ZaRli` → ძაღლი) when the word is in the list; `iTunes`, `iPhone` stay Latin (Lasha, 2026-12-01). / Shift-ის ასოები სიტყვის შიგნით ქართული განლაგებით იკითხება.
-
-## Unreleased (0.4.0)
+The planned 0.4.0 was not released on its own; 1.0.0 includes everything below.
+დაგეგმილი 0.4.0 ცალკე არ გამოსულა; 1.0.0 ქვემოთ ჩამოთვლილ ყველაფერს შეიცავს.
 
 ### Repository layout / რეპოზიტორიის სტრუქტურა
 
